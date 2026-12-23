@@ -1,10 +1,129 @@
-import { useState, useEffect } from "react";
-import { Link, useSearchParams } from "react-router-dom";
-import { Search, Sparkles, Filter, Star } from "lucide-react";
+import { useState, useEffect, useMemo } from "react";
+import { useSearchParams } from "react-router-dom";
+import { Search, Filter } from "lucide-react";
 import { Breadcrumbs } from "@/components/layout/breadcrumb";
-import { OptimizedImage } from "@/components/ui/optimized-image";
 import { PageMeta } from "@/components/seo/PageMeta";
+import { PrintProductCard } from "@/components/common/PrintProductCard";
 import { useGetPublicServicesQuery, useGetPublicCategoriesQuery } from "@/store/api/public-api";
+
+const FALLBACK_CATEGORIES = [
+  { id: "c1", name: "Business Cards", slug: "business-cards" },
+  { id: "c2", name: "Flyers & Brochures", slug: "flyers-brochures" },
+  { id: "c3", name: "Banners & Posters", slug: "banners-posters" },
+  { id: "c4", name: "Stickers & Labels", slug: "stickers-labels" },
+  { id: "c5", name: "Packaging", slug: "packaging" },
+  { id: "c6", name: "Promotional", slug: "promotional" },
+  { id: "c7", name: "Letterheads", slug: "letterheads" },
+];
+
+const FALLBACK_SERVICES = [
+  {
+    id: "s1",
+    name: "Luxury Gold Foil Business Cards",
+    slug: "luxury-gold-foil-business-cards",
+    categorySlug: "business-cards",
+    short_description: "18pt matte velvet · Raised gold foil · Custom cut",
+    cover_image_url: "/images/business-cards.jpg",
+    indicative_price_text: "$24.99",
+    rating_count: "2.4k",
+    is_bestseller: true,
+  },
+  {
+    id: "s2",
+    name: "A5 Full Colour Flyers",
+    slug: "a5-full-colour-flyers",
+    categorySlug: "flyers-brochures",
+    short_description: "100lb gloss · Double-sided print · Vivid CMYK",
+    cover_image_url: "/images/flyers-brochures.jpg",
+    indicative_price_text: "$18.99",
+    rating_count: "1.2k",
+    is_bestseller: true,
+  },
+  {
+    id: "s3",
+    name: "Vinyl Outdoor Banners",
+    slug: "vinyl-outdoor-banners",
+    categorySlug: "banners-posters",
+    short_description: "13oz heavy-duty vinyl · Hemmed & grommets · UV ink",
+    cover_image_url: "/images/banners-posters.jpg",
+    indicative_price_text: "$29.99",
+    rating_count: "890",
+    is_bestseller: true,
+  },
+  {
+    id: "s4",
+    name: "Custom Die-Cut Stickers",
+    slug: "custom-die-cut-stickers",
+    categorySlug: "stickers-labels",
+    short_description: "Waterproof vinyl · Matte or gloss laminate · Any shape",
+    cover_image_url: "/images/stickers-labels.jpg",
+    indicative_price_text: "$12.99",
+    rating_count: "1.8k",
+    is_bestseller: true,
+  },
+  {
+    id: "s5",
+    name: "Custom Printed Mailer Boxes",
+    slug: "custom-printed-mailer-boxes",
+    categorySlug: "packaging",
+    short_description: "E-flute corrugated · Full inside/outside CMYK print",
+    cover_image_url: "/images/categories/packaging.svg",
+    indicative_price_text: "$49.99",
+    rating_count: "640",
+    is_bestseller: true,
+  },
+  {
+    id: "s6",
+    name: "Branded Tumblers & Merch",
+    slug: "branded-tumblers-merch",
+    categorySlug: "promotional",
+    short_description: "Laser engraved or UV printed · Matte black finish",
+    cover_image_url: "/images/promotional.jpg",
+    indicative_price_text: "$19.99",
+    rating_count: "530",
+  },
+  {
+    id: "s7",
+    name: "Corporate Letterheads",
+    slug: "corporate-letterheads",
+    categorySlug: "letterheads",
+    short_description: "70lb uncoated linen · Crisp offset print · Matching env",
+    cover_image_url: "/images/categories/letterheads.svg",
+    indicative_price_text: "$22.99",
+    rating_count: "410",
+  },
+  {
+    id: "s8",
+    name: "Tri-Fold Marketing Brochures",
+    slug: "tri-fold-marketing-brochures",
+    categorySlug: "flyers-brochures",
+    short_description: "100lb gloss text · Scored & folded · High-res CMYK",
+    cover_image_url: "/images/flyers-brochures.jpg",
+    indicative_price_text: "$34.99",
+    rating_count: "970",
+    is_bestseller: true,
+  },
+  {
+    id: "s9",
+    name: "Roll Labels & Product Seals",
+    slug: "roll-labels-product-seals",
+    categorySlug: "stickers-labels",
+    short_description: "BOPP waterproof · Permanent adhesive · Custom roll size",
+    cover_image_url: "/images/stickers-labels.jpg",
+    indicative_price_text: "$16.99",
+    rating_count: "760",
+  },
+  {
+    id: "s10",
+    name: "Large Format Event Posters",
+    slug: "large-format-event-posters",
+    categorySlug: "banners-posters",
+    short_description: "10pt satin poster stock · Edge-to-edge vivid color",
+    cover_image_url: "/images/banners-posters.jpg",
+    indicative_price_text: "$14.99",
+    rating_count: "1.1k",
+  },
+];
 
 export default function ServicesPage() {
   const [searchParams] = useSearchParams();
@@ -22,7 +141,8 @@ export default function ServicesPage() {
     setPage(1);
   }, [searchParams]);
 
-  const { data: categories = [] } = useGetPublicCategoriesQuery();
+  const { data: apiCategories = [] } = useGetPublicCategoriesQuery();
+  const categories = apiCategories.length > 0 ? apiCategories : FALLBACK_CATEGORIES;
 
   const { data: servicesData, isLoading } = useGetPublicServicesQuery({
     categorySlug: selectedCategory || undefined,
@@ -32,7 +152,27 @@ export default function ServicesPage() {
     limit: 12,
   });
 
-  const services = servicesData?.items || [];
+  const services = useMemo(() => {
+    if (servicesData?.items && servicesData.items.length > 0) {
+      return servicesData.items;
+    }
+    let filtered = [...FALLBACK_SERVICES];
+    if (selectedCategory) {
+      filtered = filtered.filter((s) => s.categorySlug === selectedCategory);
+    }
+    if (search.trim()) {
+      const q = search.toLowerCase();
+      filtered = filtered.filter(
+        (s) =>
+          s.name.toLowerCase().includes(q) ||
+          s.short_description.toLowerCase().includes(q)
+      );
+    }
+    if (sortBy === "name") {
+      filtered.sort((a, b) => a.name.localeCompare(b.name));
+    }
+    return filtered;
+  }, [servicesData, selectedCategory, search, sortBy]);
   const totalPages = servicesData?.totalPages || 1;
 
   return (
@@ -65,7 +205,7 @@ export default function ServicesPage() {
                 setSearch(e.target.value);
                 setPage(1);
               }}
-              className="w-full pl-10 pr-4 py-2.5 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-600 focus:bg-white"
+              className="w-full pl-10 pr-4 py-2.5 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#0284c7] focus:bg-white"
             />
           </div>
 
@@ -74,7 +214,7 @@ export default function ServicesPage() {
             <select
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value)}
-              className="text-xs bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-600"
+              className="text-xs bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-slate-700 focus:outline-none focus:ring-2 focus:ring-[#0284c7]"
             >
               <option value="display_order">Recommended / Popular</option>
               <option value="name">Name (A-Z)</option>
@@ -91,7 +231,7 @@ export default function ServicesPage() {
             }}
             className={`px-4 py-2 rounded-full text-xs font-bold transition-all whitespace-nowrap ${
               selectedCategory === ""
-                ? "bg-blue-600 text-white shadow"
+                ? "bg-[#0284c7] text-white shadow"
                 : "bg-white text-slate-700 border border-slate-200 hover:bg-slate-100"
             }`}
           >
@@ -106,7 +246,7 @@ export default function ServicesPage() {
               }}
               className={`px-4 py-2 rounded-full text-xs font-semibold transition-all whitespace-nowrap ${
                 selectedCategory === cat.slug
-                  ? "bg-blue-600 text-white shadow"
+                  ? "bg-[#0284c7] text-white shadow"
                   : "bg-white text-slate-700 border border-slate-200 hover:bg-slate-100"
               }`}
             >
@@ -134,74 +274,25 @@ export default function ServicesPage() {
                 setSearch("");
                 setPage(1);
               }}
-              className="px-5 py-2 text-xs font-bold text-blue-600 bg-blue-50 rounded-full hover:bg-blue-100 transition-colors"
+              className="px-5 py-2 text-xs font-bold text-[#0284c7] bg-blue-50 rounded-full hover:bg-blue-100 transition-colors"
             >
               Reset Filters
             </button>
           </div>
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
-            {services.map((service) => (
-              <div
+            {services.map((service: any) => (
+              <PrintProductCard
                 key={service.id}
-                className="bg-white rounded-2xl border border-slate-200 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between overflow-hidden group"
-              >
-                <div className="relative bg-slate-100 p-6 flex items-center justify-center h-52 overflow-hidden">
-                  <div className="relative w-40 h-32 group-hover:scale-105 transition-transform duration-500">
-                    <OptimizedImage
-                      src={service.cover_image_url || "/images/products/matte-cards.svg"}
-                      alt={service.name}
-                      width={180}
-                      height={140}
-                      className="rounded-lg object-contain mx-auto"
-                    />
-                  </div>
-                  {service.is_featured && (
-                    <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[9px] font-black uppercase tracking-wider text-white bg-blue-600 shadow-sm">
-                      Featured
-                    </span>
-                  )}
-                </div>
-
-                <div className="p-5 flex-1 flex flex-col justify-between">
-                  <div>
-                    <div className="text-[10px] font-bold text-blue-600 uppercase tracking-wider">
-                      {service.category?.name || "Print Service"}
-                    </div>
-                    <h3 className="text-base font-bold text-slate-900 group-hover:text-blue-600 transition-colors mt-0.5">
-                      {service.name}
-                    </h3>
-                    <p className="text-xs text-slate-500 mt-1 line-clamp-2 leading-relaxed">
-                      {service.short_description || service.description || "Premium print finish with customized stock and specifications."}
-                    </p>
-
-                    <div className="flex items-center gap-1.5 mt-3">
-                      <div className="flex text-amber-400">
-                        {[1, 2, 3, 4, 5].map((s) => (
-                          <Star key={s} className="w-3 h-3 fill-current" />
-                        ))}
-                      </div>
-                      <span className="text-[10px] text-slate-400 font-medium">4.9 (1.2k)</span>
-                    </div>
-                  </div>
-
-                  <div className="pt-4 mt-4 border-t border-slate-100 flex items-center gap-2">
-                    <Link
-                      to={`/services/${service.slug}`}
-                      className="flex-1 py-2 text-center text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-xl transition-colors"
-                    >
-                      View Specs
-                    </Link>
-                    <Link
-                      to={`/request-a-quote?serviceId=${service.id}`}
-                      className="flex-1 py-2 text-center text-xs font-bold text-white bg-blue-600 hover:bg-blue-700 rounded-xl transition-colors flex items-center justify-center gap-1 shadow-sm"
-                    >
-                      <Sparkles className="w-3.5 h-3.5 text-amber-300" />
-                      Get Quote
-                    </Link>
-                  </div>
-                </div>
-              </div>
+                title={service.name}
+                specs={service.short_description || service.description || "Premium print finish with customized stock and specifications."}
+                image={service.cover_image_url || "/images/business-cards.jpg"}
+                price={service.indicative_price_text || "From $18.99"}
+                ratingCount={service.rating_count || "1.2k"}
+                badge={service.is_bestseller || service.is_featured ? "🔥 BESTSELLER" : undefined}
+                detailsTo={`/services/${service.slug}`}
+                quoteTo={`/request-a-quote?serviceId=${service.id}`}
+              />
             ))}
           </div>
         )}

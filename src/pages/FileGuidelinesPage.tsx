@@ -38,7 +38,7 @@ export default function FileGuidelinesPage() {
             <div className="p-4 bg-slate-50 rounded-2xl border border-slate-100 space-y-2 text-xs">
               <div className="flex items-center justify-between font-bold text-slate-800">
                 <span>Exterior Bleed:</span>
-                <span className="text-blue-600">3mm on all 4 sides</span>
+                <span className="text-[#0284c7]">3mm on all 4 sides</span>
               </div>
               <div className="flex items-center justify-between font-bold text-slate-800">
                 <span>Interior Safe Zone:</span>
@@ -100,7 +100,7 @@ export default function FileGuidelinesPage() {
           </div>
         </div>
 
-        <div className="p-8 rounded-3xl bg-blue-600 text-white flex flex-col sm:flex-row items-center justify-between gap-6 mb-16">
+        <div className="p-8 rounded-3xl bg-[#0284c7] text-white flex flex-col sm:flex-row items-center justify-between gap-6 mb-16">
           <div>
             <h3 className="text-xl font-bold">Unsure if your file is print-ready?</h3>
             <p className="text-xs text-blue-100 mt-1">
@@ -109,7 +109,7 @@ export default function FileGuidelinesPage() {
           </div>
           <Link
             to="/request-a-quote"
-            className="px-6 py-3 rounded-full bg-white text-blue-600 font-bold text-xs hover:bg-slate-100 transition-colors shadow shrink-0"
+            className="px-6 py-3 rounded-full bg-white text-[#0284c7] font-bold text-xs hover:bg-slate-100 transition-colors shadow shrink-0"
           >
             Submit for Free Prepress Check →
           </Link>

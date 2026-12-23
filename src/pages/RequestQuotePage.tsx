@@ -17,6 +17,7 @@ import {
 } from "lucide-react";
 import { Breadcrumbs } from "@/components/layout/breadcrumb";
 import { PageMeta } from "@/components/seo/PageMeta";
+import { SearchableSelect } from "@/components/common/SearchableSelect";
 import { quoteRequestSchema, QuoteRequestInput } from "@/validators";
 import {
   useSubmitQuoteRequestMutation,
@@ -182,24 +183,24 @@ export default function RequestQuotePage() {
 
         <div className="my-8 max-w-4xl mx-auto">
           <div className="flex items-center justify-between text-xs font-semibold relative">
-            <div className="flex items-center gap-2 text-blue-600">
-              <span className="w-7 h-7 rounded-full bg-blue-600 text-white flex items-center justify-center font-bold text-xs shadow">
+            <div className="flex items-center gap-2 text-[#0284c7]">
+              <span className="w-7 h-7 rounded-full bg-[#0284c7] text-white flex items-center justify-center font-bold text-xs shadow">
                 1
               </span>
               <span className="hidden sm:inline">Contact Details</span>
             </div>
             <div className="flex-1 h-0.5 bg-slate-200 mx-3" />
 
-            <div className="flex items-center gap-2 text-blue-600">
-              <span className="w-7 h-7 rounded-full bg-blue-600 text-white flex items-center justify-center font-bold text-xs shadow">
+            <div className="flex items-center gap-2 text-[#0284c7]">
+              <span className="w-7 h-7 rounded-full bg-[#0284c7] text-white flex items-center justify-center font-bold text-xs shadow">
                 2
               </span>
               <span className="hidden sm:inline">Print Requirements</span>
             </div>
             <div className="flex-1 h-0.5 bg-slate-200 mx-3" />
 
-            <div className="flex items-center gap-2 text-blue-600">
-              <span className="w-7 h-7 rounded-full bg-blue-600 text-white flex items-center justify-center font-bold text-xs shadow">
+            <div className="flex items-center gap-2 text-[#0284c7]">
+              <span className="w-7 h-7 rounded-full bg-[#0284c7] text-white flex items-center justify-center font-bold text-xs shadow">
                 3
               </span>
               <span className="hidden sm:inline">Artwork Upload</span>
@@ -221,7 +222,7 @@ export default function RequestQuotePage() {
               <CheckCircle2 className="w-9 h-9" />
             </div>
 
-            <span className="inline-block px-3 py-1 rounded-full bg-blue-50 text-blue-600 text-[11px] font-black uppercase tracking-wider mb-2">
+            <span className="inline-block px-3 py-1 rounded-full bg-blue-50 text-[#0284c7] text-[11px] font-black uppercase tracking-wider mb-2">
               QUOTE REQUEST SUBMITTED
             </span>
 
@@ -236,7 +237,7 @@ export default function RequestQuotePage() {
               <span className="text-xs text-slate-400 font-bold uppercase tracking-wider block mb-1">
                 Your Unique Quote Reference Number
               </span>
-              <div className="text-2xl font-black text-blue-600 tracking-wider flex items-center justify-center gap-3">
+              <div className="text-2xl font-black text-[#0284c7] tracking-wider flex items-center justify-center gap-3">
                 {submissionSuccess.reference_number}
                 <button
                   onClick={copyReference}
@@ -255,7 +256,7 @@ export default function RequestQuotePage() {
 
             <div className="text-left bg-blue-50/70 p-5 rounded-2xl border border-blue-100 text-xs text-slate-700 space-y-2 mb-8">
               <h4 className="font-bold text-blue-900 flex items-center gap-1.5">
-                <Clock className="w-4 h-4 text-blue-600" />
+                <Clock className="w-4 h-4 text-[#0284c7]" />
                 What happens next?
               </h4>
               <ul className="list-disc pl-5 space-y-1 text-slate-600">
@@ -278,7 +279,7 @@ export default function RequestQuotePage() {
               </button>
               <Link
                 to="/services"
-                className="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-xl bg-blue-600 text-white text-xs font-bold hover:bg-blue-700 transition-colors shadow"
+                className="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-xl bg-[#0284c7] text-white text-xs font-bold hover:bg-[#0369a1] transition-colors shadow"
               >
                 Browse More Services
               </Link>
@@ -296,7 +297,7 @@ export default function RequestQuotePage() {
 
               <div className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-5">
                 <div className="flex items-center gap-3 pb-3 border-b border-slate-100">
-                  <span className="w-7 h-7 rounded-full bg-blue-600 text-white font-black text-xs flex items-center justify-center">
+                  <span className="w-7 h-7 rounded-full bg-[#0284c7] text-white font-black text-xs flex items-center justify-center">
                     1
                   </span>
                   <h3 className="text-lg font-bold text-slate-900">Contact Information</h3>
@@ -312,7 +313,7 @@ export default function RequestQuotePage() {
                       placeholder="e.g. Alexandra Chen"
                       {...register("customer_name")}
                       className={`w-full px-3.5 py-2.5 text-xs rounded-xl border bg-slate-50/50 focus:bg-white focus:outline-none focus:ring-2 ${
-                        errors.customer_name ? "border-red-400 ring-red-400" : "border-slate-200 focus:ring-blue-600"
+                        errors.customer_name ? "border-red-400 ring-red-400" : "border-slate-200 focus:ring-[#0284c7]"
                       }`}
                     />
                     {errors.customer_name && (
@@ -329,7 +330,7 @@ export default function RequestQuotePage() {
                       placeholder="alex.chen@studio.com"
                       {...register("customer_email")}
                       className={`w-full px-3.5 py-2.5 text-xs rounded-xl border bg-slate-50/50 focus:bg-white focus:outline-none focus:ring-2 ${
-                        errors.customer_email ? "border-red-400 ring-red-400" : "border-slate-200 focus:ring-blue-600"
+                        errors.customer_email ? "border-red-400 ring-red-400" : "border-slate-200 focus:ring-[#0284c7]"
                       }`}
                     />
                     {errors.customer_email && (
@@ -346,7 +347,7 @@ export default function RequestQuotePage() {
                       placeholder="+61 400 123 456"
                       {...register("customer_phone")}
                       className={`w-full px-3.5 py-2.5 text-xs rounded-xl border bg-slate-50/50 focus:bg-white focus:outline-none focus:ring-2 ${
-                        errors.customer_phone ? "border-red-400 ring-red-400" : "border-slate-200 focus:ring-blue-600"
+                        errors.customer_phone ? "border-red-400 ring-red-400" : "border-slate-200 focus:ring-[#0284c7]"
                       }`}
                     />
                     {errors.customer_phone && (
@@ -362,7 +363,7 @@ export default function RequestQuotePage() {
                       type="text"
                       placeholder="e.g. Chen Studio Design"
                       {...register("company_name")}
-                      className="w-full px-3.5 py-2.5 text-xs rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-600"
+                      className="w-full px-3.5 py-2.5 text-xs rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0284c7]"
                     />
                   </div>
                 </div>
@@ -370,7 +371,7 @@ export default function RequestQuotePage() {
 
               <div className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-5">
                 <div className="flex items-center gap-3 pb-3 border-b border-slate-100">
-                  <span className="w-7 h-7 rounded-full bg-blue-600 text-white font-black text-xs flex items-center justify-center">
+                  <span className="w-7 h-7 rounded-full bg-[#0284c7] text-white font-black text-xs flex items-center justify-center">
                     2
                   </span>
                   <h3 className="text-lg font-bold text-slate-900">Printing Requirements</h3>
@@ -379,25 +380,38 @@ export default function RequestQuotePage() {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
                     <label className="text-[11px] font-bold text-slate-700 uppercase tracking-wider block mb-1.5">
-                      Product / Service *
+                      Product / Service <span className="text-red-500">*</span>
                     </label>
-                    <select
-                      {...register("service_name")}
-                      onChange={(e) => {
-                        const name = e.target.value;
-                        setValue("service_name", name);
+                    <SearchableSelect
+                      value={watch("service_name") || ""}
+                      onChange={(name) => {
+                        setValue("service_name", name, { shouldValidate: true });
                         const match = services.find((s) => s.name === name);
                         if (match) setValue("service_id", match.id);
                       }}
-                      className="w-full px-3.5 py-2.5 text-xs rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-600 text-slate-800"
-                    >
-                      {services.map((svc) => (
-                        <option key={svc.id} value={svc.name}>
-                          {svc.name}
-                        </option>
-                      ))}
-                      <option value="Custom Bespoke Printing">Other Custom Printing Job</option>
-                    </select>
+                      placeholder="Select a product or service..."
+                      searchPlaceholder="Search print products..."
+                      options={[
+                        ...(services.length > 0
+                          ? services.map((svc) => ({ value: svc.name, label: svc.name }))
+                          : [
+                              { value: "Business Cards", label: "Business Cards" },
+                              { value: "A5 Full Colour Flyers", label: "A5 Full Colour Flyers" },
+                              { value: "Tri-Fold Marketing Brochures", label: "Tri-Fold Marketing Brochures" },
+                              { value: "Vinyl Outdoor Banners", label: "Vinyl Outdoor Banners" },
+                              { value: "Custom Die-Cut Stickers", label: "Custom Die-Cut Stickers" },
+                              { value: "Custom Printed Mailer Boxes", label: "Custom Printed Mailer Boxes" },
+                              { value: "Branded Tumblers & Merch", label: "Branded Tumblers & Merch" },
+                              { value: "Corporate Letterheads", label: "Corporate Letterheads" },
+                            ]),
+                        { value: "Custom Bespoke Printing", label: "Other Custom Printing Job" },
+                      ]}
+                    />
+                    {errors.service_name && (
+                      <p className="text-[11px] text-red-500 mt-1 font-medium">
+                        {errors.service_name.message}
+                      </p>
+                    )}
                   </div>
 
                   <div>
@@ -408,7 +422,7 @@ export default function RequestQuotePage() {
                       type="number"
                       placeholder="e.g. 250"
                       {...register("quantity")}
-                      className="w-full px-3.5 py-2.5 text-xs rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-600"
+                      className="w-full px-3.5 py-2.5 text-xs rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0284c7]"
                     />
                   </div>
 
@@ -420,7 +434,7 @@ export default function RequestQuotePage() {
                       type="text"
                       placeholder="e.g. 16pt Matte, 18pt Gloss, 100gsm Bond"
                       {...register("material_option")}
-                      className="w-full px-3.5 py-2.5 text-xs rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-600"
+                      className="w-full px-3.5 py-2.5 text-xs rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0284c7]"
                     />
                   </div>
 
@@ -428,32 +442,35 @@ export default function RequestQuotePage() {
                     <label className="text-[11px] font-bold text-slate-700 uppercase tracking-wider block mb-1.5">
                       Printing Sides
                     </label>
-                    <select
-                      {...register("printing_sides")}
-                      className="w-full px-3.5 py-2.5 text-xs rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-600 text-slate-800"
-                    >
-                      <option value="double_sided">Double-Sided (Both Sides Print)</option>
-                      <option value="single_sided">Single-Sided (Front Side Only)</option>
-                      <option value="custom">Custom Multi-Page Book / Folder</option>
-                    </select>
+                    <SearchableSelect
+                      value={watch("printing_sides") || "double_sided"}
+                      onChange={(val) => setValue("printing_sides", val as any, { shouldValidate: true })}
+                      placeholder="Select printing sides..."
+                      searchPlaceholder="Search printing sides..."
+                      options={[
+                        { value: "double_sided", label: "Double-Sided (Both Sides Print)" },
+                        { value: "single_sided", label: "Single-Sided (Front Side Only)" },
+                        { value: "custom", label: "Custom Multi-Page Book / Folder" },
+                      ]}
+                    />
                   </div>
 
                   <div>
                     <label className="text-[11px] font-bold text-slate-700 uppercase tracking-wider block mb-1.5">
-                      Custom Dimensions (Width × Height)
+                      Custom Dimensions (Width × Height) <span className="text-red-500">*</span>
                     </label>
                     <div className="flex gap-2">
                       <input
                         type="number"
                         placeholder="Width"
                         {...register("width")}
-                        className="w-1/2 px-3 py-2 text-xs rounded-xl border border-slate-200 bg-slate-50/50"
+                        className="w-1/2 px-3 py-2 text-xs rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0284c7]"
                       />
                       <input
                         type="number"
                         placeholder="Height"
                         {...register("height")}
-                        className="w-1/2 px-3 py-2 text-xs rounded-xl border border-slate-200 bg-slate-50/50"
+                        className="w-1/2 px-3 py-2 text-xs rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0284c7]"
                       />
                       <select
                         {...register("measurement_unit")}
@@ -464,20 +481,28 @@ export default function RequestQuotePage() {
                         <option value="in">in</option>
                       </select>
                     </div>
+                    {(errors.width || errors.height) && (
+                      <p className="text-[11px] text-red-500 mt-1 font-medium">
+                        {errors.width?.message || errors.height?.message}
+                      </p>
+                    )}
                   </div>
 
                   <div>
                     <label className="text-[11px] font-bold text-slate-700 uppercase tracking-wider block mb-1.5">
                       Colour Preference
                     </label>
-                    <select
-                      {...register("colour_preference")}
-                      className="w-full px-3.5 py-2.5 text-xs rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-600"
-                    >
-                      <option value="Full Colour CMYK">Full Colour CMYK</option>
-                      <option value="Black & White">Black & White / Greyscale</option>
-                      <option value="Pantone Spot Colour">Pantone Spot Colour(s)</option>
-                    </select>
+                    <SearchableSelect
+                      value={watch("colour_preference") || "Full Colour CMYK"}
+                      onChange={(val) => setValue("colour_preference", val, { shouldValidate: true })}
+                      placeholder="Select colour preference..."
+                      searchPlaceholder="Search colour options..."
+                      options={[
+                        { value: "Full Colour CMYK", label: "Full Colour CMYK" },
+                        { value: "Black & White", label: "Black & White / Greyscale" },
+                        { value: "Pantone Spot Colour", label: "Pantone Spot Colour(s)" },
+                      ]}
+                    />
                   </div>
                 </div>
 
@@ -504,7 +529,7 @@ export default function RequestQuotePage() {
                           onClick={() => toggleFinishing(finish)}
                           className={`p-2.5 rounded-xl border text-center transition-all ${
                             isChecked
-                              ? "border-blue-600 bg-blue-50/80 text-blue-800 font-bold ring-1 ring-blue-600"
+                              ? "border-[#0284c7] bg-blue-50/80 text-blue-800 font-bold ring-1 ring-[#0284c7]"
                               : "border-slate-200 hover:border-slate-300 text-slate-700"
                           }`}
                         >
@@ -518,7 +543,7 @@ export default function RequestQuotePage() {
 
               <div className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-5">
                 <div className="flex items-center gap-3 pb-3 border-b border-slate-100">
-                  <span className="w-7 h-7 rounded-full bg-blue-600 text-white font-black text-xs flex items-center justify-center">
+                  <span className="w-7 h-7 rounded-full bg-[#0284c7] text-white font-black text-xs flex items-center justify-center">
                     3
                   </span>
                   <h3 className="text-lg font-bold text-slate-900">Artwork & Fulfilment</h3>
@@ -541,7 +566,7 @@ export default function RequestQuotePage() {
                       disabled={isUploading}
                       className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
                     />
-                    <UploadCloud className="w-8 h-8 text-blue-600 mx-auto mb-2" />
+                    <UploadCloud className="w-8 h-8 text-[#0284c7] mx-auto mb-2" />
                     <span className="text-xs font-bold text-slate-800 block">
                       {isUploading ? "Uploading & Checking File..." : "Click or drag artwork files to upload"}
                     </span>
@@ -565,7 +590,7 @@ export default function RequestQuotePage() {
                           className="flex items-center justify-between p-2.5 rounded-xl bg-slate-100 border border-slate-200 text-xs text-slate-800"
                         >
                           <div className="flex items-center gap-2 overflow-hidden">
-                            <FileText className="w-4 h-4 text-blue-600 shrink-0" />
+                            <FileText className="w-4 h-4 text-[#0284c7] shrink-0" />
                             <span className="truncate max-w-xs font-medium">{f.originalFilename}</span>
                             <span className="text-[10px] text-slate-400">({formatBytes(f.sizeBytes)})</span>
                           </div>
@@ -627,11 +652,11 @@ export default function RequestQuotePage() {
                     <input
                       type="checkbox"
                       {...register("privacy_acknowledged")}
-                      className="mt-0.5 rounded text-blue-600 focus:ring-blue-500"
+                      className="mt-0.5 rounded text-[#0284c7] focus:ring-blue-500"
                     />
                     <span className="text-xs text-slate-600">
                       I acknowledge the{" "}
-                      <Link to="/privacy-policy" target="_blank" className="text-blue-600 underline">
+                      <Link to="/privacy-policy" target="_blank" className="text-[#0284c7] underline">
                         Idea Print Privacy Policy
                       </Link>{" "}
                       and confirm my details are accurate for receiving this quotation.
@@ -648,7 +673,7 @@ export default function RequestQuotePage() {
               <div className="sticky top-28 bg-white rounded-3xl p-6 sm:p-7 border border-slate-200 shadow-xl space-y-5">
                 <div className="flex items-center justify-between pb-3 border-b border-slate-100">
                   <h4 className="text-base font-bold text-slate-900">Quote Summary</h4>
-                  <span className="text-[11px] font-semibold text-blue-600 bg-blue-50 px-2 py-0.5 rounded-full">
+                  <span className="text-[11px] font-semibold text-[#0284c7] bg-blue-50 px-2 py-0.5 rounded-full">
                     No Payment Required
                   </span>
                 </div>
@@ -690,7 +715,7 @@ export default function RequestQuotePage() {
                 <button
                   type="submit"
                   disabled={isSubmitting || isUploading}
-                  className="w-full py-4 rounded-2xl bg-blue-600 hover:bg-blue-700 disabled:opacity-60 text-white font-bold text-sm shadow-xl hover:shadow-2xl transition-all glow-blue flex items-center justify-center gap-2 group cursor-pointer"
+                  className="w-full py-4 rounded-2xl bg-[#0284c7] hover:bg-[#0369a1] disabled:opacity-60 text-white font-bold text-sm shadow-xl hover:shadow-2xl transition-all glow-blue flex items-center justify-center gap-2 group cursor-pointer"
                 >
                   <Sparkles className="w-4 h-4 text-amber-300 group-hover:scale-110 transition-transform" />
                   {isSubmitting ? "Submitting Quote Request..." : "Submit Quote Request"}

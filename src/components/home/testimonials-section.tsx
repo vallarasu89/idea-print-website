@@ -13,7 +13,7 @@ export function TestimonialsSection() {
       testimonial_text:
         "The quality absolutely blew us away. The matte finish on our business cards is so premium — every client we hand them to comments on how professional they feel. Reordered 4 times and counting.",
       rating: 5,
-      avatarColor: "bg-blue-600",
+      avatarColor: "bg-[#0284c7]",
       initials: "SM",
     },
     {
@@ -55,7 +55,7 @@ export function TestimonialsSection() {
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {items.map((item: any, idx: number) => {
-            const colors = ["bg-blue-600", "bg-pink-600", "bg-amber-600"];
+            const colors = ["bg-[#0284c7]", "bg-pink-600", "bg-amber-600"];
             const color = colors[idx % colors.length];
             const initials =
               item.initials ||

@@ -2,6 +2,7 @@ import { PageMeta } from "@/components/seo/PageMeta";
 import { HeroSection } from "@/components/home/hero-section";
 import { FeatureStrip } from "@/components/home/feature-strip";
 import { CategoryGrid } from "@/components/home/category-grid";
+import { FeaturedPrintCards } from "@/components/home/FeaturedPrintCards";
 import { ProcessSection } from "@/components/home/process-section";
 import { FeaturedServices } from "@/components/home/featured-services";
 import { TestimonialsSection } from "@/components/home/testimonials-section";
@@ -37,6 +38,7 @@ export default function HomePage() {
       <HeroSection />
       <FeatureStrip />
       <CategoryGrid />
+      <FeaturedPrintCards />
       <ProcessSection />
       <FeaturedServices />
       <TestimonialsSection />

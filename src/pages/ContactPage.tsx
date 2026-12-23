@@ -96,7 +96,7 @@ export default function ContactPage() {
                     type="text"
                     placeholder="Alexandra Chen"
                     {...register("name")}
-                    className="w-full px-3.5 py-2.5 text-xs rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-600"
+                    className="w-full px-3.5 py-2.5 text-xs rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0284c7]"
                   />
                   {errors.name && <p className="text-[10px] text-red-500 mt-1">{errors.name.message}</p>}
                 </div>
@@ -109,7 +109,7 @@ export default function ContactPage() {
                     type="email"
                     placeholder="alex@studio.com"
                     {...register("email")}
-                    className="w-full px-3.5 py-2.5 text-xs rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-600"
+                    className="w-full px-3.5 py-2.5 text-xs rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0284c7]"
                   />
                   {errors.email && <p className="text-[10px] text-red-500 mt-1">{errors.email.message}</p>}
                 </div>
@@ -124,7 +124,7 @@ export default function ContactPage() {
                     type="tel"
                     placeholder="+61 400 000 000"
                     {...register("phone")}
-                    className="w-full px-3.5 py-2.5 text-xs rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-600"
+                    className="w-full px-3.5 py-2.5 text-xs rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0284c7]"
                   />
                 </div>
 
@@ -136,7 +136,7 @@ export default function ContactPage() {
                     type="text"
                     placeholder="e.g. Enquiry about custom foil finishes"
                     {...register("subject")}
-                    className="w-full px-3.5 py-2.5 text-xs rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-600"
+                    className="w-full px-3.5 py-2.5 text-xs rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0284c7]"
                   />
                   {errors.subject && <p className="text-[10px] text-red-500 mt-1">{errors.subject.message}</p>}
                 </div>
@@ -150,7 +150,7 @@ export default function ContactPage() {
                   rows={4}
                   placeholder="Tell us about your requirements, timeline, or questions..."
                   {...register("message")}
-                  className="w-full px-3.5 py-2 text-xs rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-600"
+                  className="w-full px-3.5 py-2 text-xs rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0284c7]"
                 />
                 {errors.message && <p className="text-[10px] text-red-500 mt-1">{errors.message.message}</p>}
               </div>
@@ -158,7 +158,7 @@ export default function ContactPage() {
               <button
                 type="submit"
                 disabled={isLoading}
-                className="inline-flex items-center justify-center gap-2 px-7 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 disabled:opacity-60 text-white font-bold text-xs shadow-md transition-all cursor-pointer"
+                className="inline-flex items-center justify-center gap-2 px-7 py-3 rounded-xl bg-[#0284c7] hover:bg-[#0369a1] disabled:opacity-60 text-white font-bold text-xs shadow-md transition-all cursor-pointer"
               >
                 <Send className="w-4 h-4" />
                 {isLoading ? "Sending Enquiry..." : "Send Message"}
@@ -172,7 +172,7 @@ export default function ContactPage() {
 
               <div className="space-y-4 text-xs text-slate-600">
                 <div className="flex items-start gap-3">
-                  <div className="w-9 h-9 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
+                  <div className="w-9 h-9 rounded-xl bg-blue-50 text-[#0284c7] flex items-center justify-center shrink-0">
                     <Phone className="w-4 h-4" />
                   </div>
                   <div>

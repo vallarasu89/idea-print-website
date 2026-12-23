@@ -36,7 +36,7 @@ export function HeroSection() {
             <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
               <Link
                 to="/request-a-quote"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-3.5 rounded-full text-sm font-bold text-white bg-blue-600 hover:bg-blue-700 shadow-xl hover:shadow-2xl transition-all glow-blue group"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-3.5 rounded-full text-sm font-bold text-white bg-[#0284c7] hover:bg-[#0369a1] shadow-xl hover:shadow-2xl transition-all glow-blue group"
               >
                 <Sparkles className="w-4 h-4 text-amber-300 group-hover:scale-110 transition-transform" />
                 Request a Quote
@@ -107,7 +107,7 @@ export function HeroSection() {
                   </div>
                 </div>
 
-                <div className="self-end inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-blue-600 text-[10px] font-bold text-white shadow">
+                <div className="self-end inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#0284c7] text-[10px] font-bold text-white shadow">
                   16pt PREMIUM STOCK
                 </div>
               </div>

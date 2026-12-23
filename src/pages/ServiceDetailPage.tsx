@@ -23,8 +23,43 @@ export default function ServiceDetailPage() {
   const { slug = "" } = useParams<{ slug: string }>();
   const navigate = useNavigate();
 
-  const { data: service, isLoading, isError } = useGetServiceBySlugQuery(slug, { skip: !slug });
+  const { data: apiService, isLoading } = useGetServiceBySlugQuery(slug, { skip: !slug });
   const { data: relatedData } = useGetPublicServicesQuery({ limit: 4 });
+
+  const formatSlugTitle = (s: string) =>
+    s
+      .split("-")
+      .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+      .join(" ");
+
+  const getFallbackImage = (s: string) => {
+    if (s.includes("card")) return "/images/business-cards.jpg";
+    if (s.includes("flyer") || s.includes("brochure")) return "/images/flyers-brochures.jpg";
+    if (s.includes("banner") || s.includes("poster")) return "/images/banners-posters.jpg";
+    if (s.includes("sticker") || s.includes("label")) return "/images/stickers-labels.jpg";
+    if (s.includes("packaging") || s.includes("box")) return "/images/categories/packaging.svg";
+    if (s.includes("tumbler") || s.includes("merch") || s.includes("promo")) return "/images/promotional.jpg";
+    if (s.includes("letterhead")) return "/images/categories/letterheads.svg";
+    return "/images/business-cards.jpg";
+  };
+
+  const service =
+    apiService ||
+    (slug
+      ? {
+          id: slug,
+          name: formatSlugTitle(slug),
+          slug,
+          short_description:
+            "Premium commercial offset & digital CMYK printing with custom sizes, stocks, and finishing.",
+          description:
+            "High-precision commercial printing tailored for brands, agencies, and businesses. Choose your preferred size, paper stock, quantity, and turnaround.",
+          cover_image_url: getFallbackImage(slug),
+          indicative_price_text: "From $18.99",
+          category: { name: "Print Products", slug: "business-cards" },
+          is_bestseller: true,
+        }
+      : null);
 
   const [selectedSize, setSelectedSize] = useState('3.5" × 2" Standard');
   const [selectedStock, setSelectedStock] = useState("16pt Matte");
@@ -44,7 +79,7 @@ export default function ServiceDetailPage() {
     );
   }
 
-  if (isError || !service) {
+  if (!service) {
     return <NotFoundPage />;
   }
 
@@ -146,7 +181,7 @@ export default function ServiceDetailPage() {
                   onClick={() => setActiveTab("specs")}
                   className={`px-5 py-3.5 transition-colors ${
                     activeTab === "specs"
-                      ? "bg-white text-blue-600 border-b-2 border-blue-600 font-bold"
+                      ? "bg-white text-[#0284c7] border-b-2 border-[#0284c7] font-bold"
                       : "text-slate-600 hover:text-slate-900"
                   }`}
                 >
@@ -156,7 +191,7 @@ export default function ServiceDetailPage() {
                   onClick={() => setActiveTab("files")}
                   className={`px-5 py-3.5 transition-colors ${
                     activeTab === "files"
-                      ? "bg-white text-blue-600 border-b-2 border-blue-600 font-bold"
+                      ? "bg-white text-[#0284c7] border-b-2 border-[#0284c7] font-bold"
                       : "text-slate-600 hover:text-slate-900"
                   }`}
                 >
@@ -166,7 +201,7 @@ export default function ServiceDetailPage() {
                   onClick={() => setActiveTab("reviews")}
                   className={`px-5 py-3.5 transition-colors ${
                     activeTab === "reviews"
-                      ? "bg-white text-blue-600 border-b-2 border-blue-600 font-bold"
+                      ? "bg-white text-[#0284c7] border-b-2 border-[#0284c7] font-bold"
                       : "text-slate-600 hover:text-slate-900"
                   }`}
                 >
@@ -176,7 +211,7 @@ export default function ServiceDetailPage() {
                   onClick={() => setActiveTab("faq")}
                   className={`px-5 py-3.5 transition-colors ${
                     activeTab === "faq"
-                      ? "bg-white text-blue-600 border-b-2 border-blue-600 font-bold"
+                      ? "bg-white text-[#0284c7] border-b-2 border-[#0284c7] font-bold"
                       : "text-slate-600 hover:text-slate-900"
                   }`}
                 >
@@ -342,7 +377,7 @@ export default function ServiceDetailPage() {
           <div className="lg:col-span-5">
             <div className="sticky top-28 bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-xl space-y-6">
               <div>
-                <div className="flex items-center gap-2 text-[10px] font-bold text-blue-600 uppercase tracking-widest">
+                <div className="flex items-center gap-2 text-[10px] font-bold text-[#0284c7] uppercase tracking-widest">
                   <span>• {service.category?.name || "CATALOGUE"}</span>
                   <span>• PREMIUM RANGE</span>
                 </div>
@@ -374,7 +409,7 @@ export default function ServiceDetailPage() {
               <div>
                 <div className="flex items-center justify-between text-xs font-bold text-slate-800 mb-2">
                   <span>SIZE</span>
-                  <Link to="/file-guidelines" className="text-blue-600 hover:underline font-normal text-[11px]">
+                  <Link to="/file-guidelines" className="text-[#0284c7] hover:underline font-normal text-[11px]">
                     View size guide →
                   </Link>
                 </div>
@@ -387,7 +422,7 @@ export default function ServiceDetailPage() {
                         onClick={() => setSelectedSize(size)}
                         className={`py-2 px-3 text-xs font-medium rounded-xl border text-center transition-all ${
                           selectedSize === size
-                            ? "border-blue-600 bg-blue-50/70 text-blue-700 font-bold shadow-sm"
+                            ? "border-[#0284c7] bg-blue-50/70 text-blue-700 font-bold shadow-sm"
                             : "border-slate-200 hover:border-slate-300 text-slate-700"
                         }`}
                       >
@@ -408,7 +443,7 @@ export default function ServiceDetailPage() {
                       onClick={() => setSelectedStock(stock)}
                       className={`py-2 px-3 text-xs font-medium rounded-xl border text-center transition-all ${
                         selectedStock === stock
-                          ? "border-blue-600 bg-blue-50/70 text-blue-700 font-bold shadow-sm"
+                          ? "border-[#0284c7] bg-blue-50/70 text-blue-700 font-bold shadow-sm"
                           : "border-slate-200 hover:border-slate-300 text-slate-700"
                       }`}
                     >
@@ -438,12 +473,12 @@ export default function ServiceDetailPage() {
                       onClick={() => setSelectedQty(q.qty)}
                       className={`py-2.5 px-2 text-center rounded-xl border transition-all relative ${
                         selectedQty === q.qty
-                          ? "border-blue-600 bg-blue-50/80 text-blue-800 font-black shadow-sm ring-1 ring-blue-600"
+                          ? "border-[#0284c7] bg-blue-50/80 text-blue-800 font-black shadow-sm ring-1 ring-[#0284c7]"
                           : "border-slate-200 hover:border-slate-300 text-slate-700"
                       }`}
                     >
                       {q.tag && (
-                        <span className="absolute -top-2 left-1/2 -translate-x-1/2 px-1.5 py-0.2 bg-blue-600 text-white text-[8px] font-black rounded-full uppercase">
+                        <span className="absolute -top-2.5 left-1/2 -translate-x-1/2 px-2 py-0.5 bg-[#0284c7] text-white text-[8px] font-black rounded-full uppercase whitespace-nowrap">
                           {q.tag}
                         </span>
                       )}
@@ -477,7 +512,7 @@ export default function ServiceDetailPage() {
                       onClick={() => setSelectedTurnaround(t.id)}
                       className={`w-full p-3 rounded-xl border text-left flex items-center justify-between transition-all ${
                         selectedTurnaround === t.id
-                          ? "border-blue-600 bg-blue-50/50"
+                          ? "border-[#0284c7] bg-blue-50/50"
                           : "border-slate-200 hover:border-slate-300"
                       }`}
                     >
@@ -494,7 +529,7 @@ export default function ServiceDetailPage() {
               </div>
 
               <div className="p-3.5 bg-slate-50 rounded-2xl border border-dashed border-slate-300 text-center">
-                <UploadCloud className="w-5 h-5 text-blue-600 mx-auto mb-1" />
+                <UploadCloud className="w-5 h-5 text-[#0284c7] mx-auto mb-1" />
                 <div className="text-xs font-bold text-slate-800">Have Artwork Ready?</div>
                 <p className="text-[11px] text-slate-500 mt-0.5">
                   You can attach PDF, AI, PSD, or PNG files directly in the quote form.
@@ -520,14 +555,14 @@ export default function ServiceDetailPage() {
                 </div>
                 <div className="border-t border-slate-200 pt-2 mt-2 flex justify-between items-center text-slate-900 font-bold">
                   <span>Quote Estimate:</span>
-                  <span className="text-blue-600 font-black">Provided upon submission</span>
+                  <span className="text-[#0284c7] font-black">Provided upon submission</span>
                 </div>
               </div>
 
               <button
                 type="button"
                 onClick={handleStartQuote}
-                className="w-full py-4 px-6 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm shadow-xl hover:shadow-2xl transition-all glow-blue flex items-center justify-center gap-2 group cursor-pointer"
+                className="w-full py-4 px-6 rounded-2xl bg-[#0284c7] hover:bg-[#0369a1] text-white font-bold text-sm shadow-xl hover:shadow-2xl transition-all glow-blue flex items-center justify-center gap-2 group cursor-pointer"
               >
                 <Sparkles className="w-4 h-4 text-amber-300 group-hover:scale-110 transition-transform" />
                 Request a Quote with These Specs
@@ -539,7 +574,7 @@ export default function ServiceDetailPage() {
                   SSL Secure
                 </span>
                 <span className="flex items-center gap-1">
-                  <FileCheck className="w-3.5 h-3.5 text-blue-600" />
+                  <FileCheck className="w-3.5 h-3.5 text-[#0284c7]" />
                   Free Prepress Proof
                 </span>
                 <span className="flex items-center gap-1">
@@ -555,9 +590,9 @@ export default function ServiceDetailPage() {
           <div className="mt-20 pt-12 border-t border-slate-200">
             <div className="flex items-center justify-between mb-8">
               <h3 className="text-2xl font-black text-slate-900 tracking-tight">
-                You Might <span className="text-blue-600">Also Need</span>
+                You Might <span className="text-[#0284c7]">Also Need</span>
               </h3>
-              <Link to="/services" className="text-xs font-bold text-blue-600 hover:underline">
+              <Link to="/services" className="text-xs font-bold text-[#0284c7] hover:underline">
                 View all products →
               </Link>
             </div>
@@ -579,7 +614,7 @@ export default function ServiceDetailPage() {
                     />
                   </div>
                   <div>
-                    <h4 className="text-xs font-bold text-slate-900 group-hover:text-blue-600 transition-colors">
+                    <h4 className="text-xs font-bold text-slate-900 group-hover:text-[#0284c7] transition-colors">
                       {rel.name}
                     </h4>
                     <div className="flex items-center gap-1 text-amber-400 mt-1">

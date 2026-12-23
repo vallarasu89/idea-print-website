@@ -43,7 +43,7 @@ export default function TermsPage() {
         <div className="bg-white rounded-2xl border border-slate-200 shadow-xs p-6 sm:p-10 space-y-8 text-slate-700 leading-relaxed text-sm sm:text-base">
           <section>
             <h2 className="text-xl font-bold text-slate-900 mb-3 flex items-center gap-2">
-              <span className="w-6 h-6 rounded-md bg-blue-600 text-white flex items-center justify-center text-xs font-bold">1</span>
+              <span className="w-6 h-6 rounded-md bg-[#0284c7] text-white flex items-center justify-center text-xs font-bold">1</span>
               Quotations & Pricing Validity
             </h2>
             <p className="mb-2">
@@ -58,7 +58,7 @@ export default function TermsPage() {
 
           <section>
             <h2 className="text-xl font-bold text-slate-900 mb-3 flex items-center gap-2">
-              <span className="w-6 h-6 rounded-md bg-blue-600 text-white flex items-center justify-center text-xs font-bold">2</span>
+              <span className="w-6 h-6 rounded-md bg-[#0284c7] text-white flex items-center justify-center text-xs font-bold">2</span>
               Artwork, Prepress & Customer Proofs
             </h2>
             <p className="mb-2">
@@ -67,7 +67,7 @@ export default function TermsPage() {
             <ul className="list-disc pl-5 space-y-1.5 text-slate-600 text-sm">
               <li>
                 Files must adhere strictly to our published{" "}
-                <Link to="/file-guidelines" className="text-blue-600 font-medium hover:underline">
+                <Link to="/file-guidelines" className="text-[#0284c7] font-medium hover:underline">
                   File Preparation Guidelines
                 </Link>{" "}
                 (CMYK colour space, 3mm bleed, minimum 300 DPI at 100% scale, embedded fonts).
@@ -79,7 +79,7 @@ export default function TermsPage() {
 
           <section>
             <h2 className="text-xl font-bold text-slate-900 mb-3 flex items-center gap-2">
-              <span className="w-6 h-6 rounded-md bg-blue-600 text-white flex items-center justify-center text-xs font-bold">3</span>
+              <span className="w-6 h-6 rounded-md bg-[#0284c7] text-white flex items-center justify-center text-xs font-bold">3</span>
               Intellectual Property & Content Indemnity
             </h2>
             <p className="mb-2">
@@ -92,7 +92,7 @@ export default function TermsPage() {
 
           <section>
             <h2 className="text-xl font-bold text-slate-900 mb-3 flex items-center gap-2">
-              <span className="w-6 h-6 rounded-md bg-blue-600 text-white flex items-center justify-center text-xs font-bold">4</span>
+              <span className="w-6 h-6 rounded-md bg-[#0284c7] text-white flex items-center justify-center text-xs font-bold">4</span>
               Production Tolerances & Variations
             </h2>
             <p className="mb-2">
@@ -107,7 +107,7 @@ export default function TermsPage() {
 
           <section>
             <h2 className="text-xl font-bold text-slate-900 mb-3 flex items-center gap-2">
-              <span className="w-6 h-6 rounded-md bg-blue-600 text-white flex items-center justify-center text-xs font-bold">5</span>
+              <span className="w-6 h-6 rounded-md bg-[#0284c7] text-white flex items-center justify-center text-xs font-bold">5</span>
               Cancellations & Claims
             </h2>
             <p className="mb-2">
@@ -127,7 +127,7 @@ export default function TermsPage() {
             </div>
             <Link
               to="/contact"
-              className="text-xs text-blue-600 font-semibold hover:underline flex items-center gap-1"
+              className="text-xs text-[#0284c7] font-semibold hover:underline flex items-center gap-1"
             >
               <HelpCircle className="w-4 h-4" /> Questions? Contact Estimating
             </Link>
