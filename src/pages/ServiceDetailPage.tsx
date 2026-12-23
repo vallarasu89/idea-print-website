@@ -65,7 +65,7 @@ export default function ServiceDetailPage() {
   const [selectedStock, setSelectedStock] = useState("16pt Matte");
   const [selectedQty, setSelectedQty] = useState("250");
   const [selectedTurnaround, setSelectedTurnaround] = useState("Standard");
-  const [activeTab, setActiveTab] = useState<"specs" | "files" | "reviews" | "faq">("specs");
+  const [activeTab, setActiveTab] = useState<"specs" | "files" | "faq">("specs");
 
   if (isLoading) {
     return (
@@ -211,16 +211,6 @@ export default function ServiceDetailPage() {
                   File Guidelines
                 </button>
                 <button
-                  onClick={() => setActiveTab("reviews")}
-                  className={`px-5 py-3.5 transition-colors ${
-                    activeTab === "reviews"
-                      ? "bg-white text-[#0284c7] border-b-2 border-[#0284c7] font-bold"
-                      : "text-slate-600 hover:text-slate-900"
-                  }`}
-                >
-                  Reviews (1.2k)
-                </button>
-                <button
                   onClick={() => setActiveTab("faq")}
                   className={`px-5 py-3.5 transition-colors ${
                     activeTab === "faq"
@@ -335,38 +325,6 @@ export default function ServiceDetailPage() {
                   </div>
                 )}
 
-                {activeTab === "reviews" && (
-                  <div className="space-y-4">
-                    <div className="p-4 rounded-xl bg-slate-50 border border-slate-100">
-                      <div className="flex items-center gap-1 text-amber-400 mb-1">
-                        {[1, 2, 3, 4, 5].map((s) => (
-                          <Star key={s} className="w-3.5 h-3.5 fill-current" />
-                        ))}
-                      </div>
-                      <p className="text-xs text-slate-700 italic">
-                        &ldquo;Absolutely stunning quality. The matte finish is so premium — our clients always comment on how professional they feel.&rdquo;
-                      </p>
-                      <span className="text-[10px] text-slate-500 font-bold block mt-2">
-                        Sarah M. — Studio Owner ✓ Verified Customer
-                      </span>
-                    </div>
-
-                    <div className="p-4 rounded-xl bg-slate-50 border border-slate-100">
-                      <div className="flex items-center gap-1 text-amber-400 mb-1">
-                        {[1, 2, 3, 4, 5].map((s) => (
-                          <Star key={s} className="w-3.5 h-3.5 fill-current" />
-                        ))}
-                      </div>
-                      <p className="text-xs text-slate-700 italic">
-                        &ldquo;Colours matched my Illustrator CMYK file perfectly. The bleed check caught an alignment mistake before printing.&rdquo;
-                      </p>
-                      <span className="text-[10px] text-slate-500 font-bold block mt-2">
-                        James K. — Graphic Designer ✓ Verified Customer
-                      </span>
-                    </div>
-                  </div>
-                )}
-
                 {activeTab === "faq" && (
                   <div className="space-y-3 text-xs text-slate-600">
                     <div>
@@ -405,7 +363,6 @@ export default function ServiceDetailPage() {
                     ))}
                   </div>
                   <span className="text-xs font-bold text-slate-700">4.9</span>
-                  <span className="text-xs text-slate-400">· 1,247 reviews</span>
                   <span className="px-2 py-0.5 rounded-full bg-pink-100 text-pink-700 text-[10px] font-bold">
                     🔥 Bestseller
                   </span>

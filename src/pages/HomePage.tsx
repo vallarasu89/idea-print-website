@@ -5,7 +5,6 @@ import { CategoryGrid } from "@/components/home/category-grid";
 import { FeaturedPrintCards } from "@/components/home/FeaturedPrintCards";
 import { ProcessSection } from "@/components/home/process-section";
 import { FeaturedServices } from "@/components/home/featured-services";
-import { TestimonialsSection } from "@/components/home/testimonials-section";
 import { CtaBanner } from "@/components/home/cta-banner";
 
 const HOME_JSON_LD = {
@@ -41,7 +40,6 @@ export default function HomePage() {
       <FeaturedPrintCards />
       <ProcessSection />
       <FeaturedServices />
-      <TestimonialsSection />
       <CtaBanner />
     </>
   );
