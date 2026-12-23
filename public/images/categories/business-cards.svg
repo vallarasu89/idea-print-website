@@ -1,0 +1,13 @@
+<svg width='300' height='200' viewBox='0 0 300 200' fill='none' xmlns='http://www.w3.org/2000/svg'>
+  <rect width='300' height='200' rx='16' fill='#0B132B'/>
+  <!-- Back orange card -->
+  <rect x='60' y='65' width='140' height='85' rx='8' transform='rotate(-8 60 65)' fill='#F97316' opacity='0.9'/>
+  <!-- Front card white matte -->
+  <rect x='95' y='45' width='145' height='90' rx='8' fill='#FFFFFF' stroke='#E2E8F0' stroke-width='1.5'/>
+  <rect x='110' y='60' width='50' height='4' rx='2' fill='#1E56ED'/>
+  <rect x='165' y='60' width='25' height='4' rx='2' fill='#EC4899'/>
+  <rect x='110' y='74' width='70' height='7' rx='3' fill='#0F172A'/>
+  <rect x='110' y='86' width='95' height='5' rx='2.5' fill='#94A3B8'/>
+  <circle cx='215' cy='112' r='10' fill='#0284C7'/>
+  <text x='215' y='115' font-size='8' fill='#FFFFFF' font-weight='bold' text-anchor='middle'>16pt</text>
+</svg>
