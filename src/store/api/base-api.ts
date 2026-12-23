@@ -1,5 +1,6 @@
 import { createApi, BaseQueryFn } from "@reduxjs/toolkit/query/react";
 import { apiClient } from "@/services/api";
+import { handleMockPublicRequest } from "@/data/mockDb";
 
 interface AxiosBaseQueryArgs {
   url: string;
@@ -8,20 +9,26 @@ interface AxiosBaseQueryArgs {
   params?: Record<string, unknown>;
 }
 
-const axiosBaseQuery: BaseQueryFn<string | AxiosBaseQueryArgs, unknown, unknown> = async (
+const USE_MOCK_API = import.meta.env.VITE_USE_MOCK_API !== "false";
+
+const hybridBaseQuery: BaseQueryFn<string | AxiosBaseQueryArgs, unknown, unknown> = async (
   args
 ) => {
-  try {
-    const reqConfig =
-      typeof args === "string"
-        ? { url: args, method: "GET" as const }
-        : {
-            url: args.url,
-            method: args.method || "GET",
-            data: args.body,
-            params: args.params,
-          };
+  const reqConfig =
+    typeof args === "string"
+      ? { url: args, method: "GET" as const }
+      : {
+          url: args.url,
+          method: args.method || "GET",
+          data: args.body,
+          params: args.params,
+        };
 
+  if (USE_MOCK_API) {
+    return handleMockPublicRequest(reqConfig.url, reqConfig.method, reqConfig.data);
+  }
+
+  try {
     const isFormData =
       typeof FormData !== "undefined" && reqConfig.data instanceof FormData;
 
@@ -46,7 +53,7 @@ const axiosBaseQuery: BaseQueryFn<string | AxiosBaseQueryArgs, unknown, unknown>
 
 export const baseApi = createApi({
   reducerPath: "api",
-  baseQuery: axiosBaseQuery,
+  baseQuery: hybridBaseQuery,
   tagTypes: [
     "Category",
     "Service",
