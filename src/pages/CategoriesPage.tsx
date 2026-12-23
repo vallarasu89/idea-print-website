@@ -51,7 +51,7 @@ export default function CategoriesPage() {
                     />
                   </div>
 
-                  <h3 className="text-xl font-bold text-slate-900 group-hover:text-blue-600 transition-colors">
+                  <h3 className="text-xl font-bold text-slate-900 group-hover:text-[#0284c7] transition-colors">
                     {cat.name}
                   </h3>
                   <p className="text-xs text-slate-500 mt-2 leading-relaxed">
@@ -59,7 +59,7 @@ export default function CategoriesPage() {
                   </p>
                 </div>
 
-                <div className="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-blue-600">
+                <div className="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-[#0284c7]">
                   <span>Browse Products ({cat.services?.length || 0})</span>
                   <span className="group-hover:translate-x-1 transition-transform">→</span>
                 </div>

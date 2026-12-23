@@ -42,7 +42,7 @@ export default function UploadArtworkPage() {
                   { ext: "PNG", desc: "Lossless raster graphics" },
                 ].map((item) => (
                   <div key={item.ext} className="p-3 bg-slate-50 rounded-xl border border-slate-100">
-                    <span className="text-xs font-black text-blue-600 block">{item.ext}</span>
+                    <span className="text-xs font-black text-[#0284c7] block">{item.ext}</span>
                     <span className="text-[10px] text-slate-500 leading-tight block mt-0.5">{item.desc}</span>
                   </div>
                 ))}
@@ -88,7 +88,7 @@ export default function UploadArtworkPage() {
 
           <div className="lg:col-span-5">
             <div className="bg-white rounded-3xl p-8 border border-slate-200 shadow-xl text-center space-y-6 sticky top-28">
-              <div className="w-16 h-16 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center mx-auto shadow-inner">
+              <div className="w-16 h-16 rounded-2xl bg-blue-50 text-[#0284c7] flex items-center justify-center mx-auto shadow-inner">
                 <UploadCloud className="w-8 h-8" />
               </div>
 
@@ -116,7 +116,7 @@ export default function UploadArtworkPage() {
 
               <Link
                 to="/request-a-quote"
-                className="w-full py-3.5 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs shadow-xl transition-all flex items-center justify-center gap-2 glow-blue"
+                className="w-full py-3.5 rounded-2xl bg-[#0284c7] hover:bg-[#0369a1] text-white font-bold text-xs shadow-xl transition-all flex items-center justify-center gap-2 glow-blue"
               >
                 Proceed to Quote & Upload Form
                 <ArrowRight className="w-4 h-4" />

@@ -30,7 +30,7 @@ export default function AboutPage() {
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
           <div className="bg-white rounded-3xl p-8 border border-slate-200 shadow-sm space-y-3">
-            <div className="w-12 h-12 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center">
+            <div className="w-12 h-12 rounded-2xl bg-blue-50 text-[#0284c7] flex items-center justify-center">
               <Trophy className="w-6 h-6" />
             </div>
             <h3 className="text-lg font-bold text-slate-900">Uncompromising Quality</h3>
@@ -70,7 +70,7 @@ export default function AboutPage() {
 
           <Link
             to="/request-a-quote"
-            className="px-8 py-3.5 rounded-full bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs shadow-xl transition-all glow-blue shrink-0"
+            className="px-8 py-3.5 rounded-full bg-[#0284c7] hover:bg-[#0369a1] text-white font-bold text-xs shadow-xl transition-all glow-blue shrink-0"
           >
             Request a Quote Today
           </Link>

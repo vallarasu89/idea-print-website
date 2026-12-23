@@ -41,7 +41,7 @@ export function Logo({
             textLight ? "text-white" : "text-slate-900"
           }`}
         >
-          idea<span className="text-blue-600">print</span>
+          idea<span className="text-[#0284c7]">print</span>
         </span>
         {showTagline && (
           <span
