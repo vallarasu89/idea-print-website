@@ -13,15 +13,15 @@ const HOME_JSON_LD = {
   name: "Idea Print Australia",
   description:
     "Commercial printing services in Australia. Business cards, flyers, banners, stickers, packaging, and stationery with vivid CMYK offset & digital printing.",
-  telephone: "1300 000 892",
-  email: "quotes@ideaprint.com.au",
+  telephone: "(713) 555-0192",
+  email: "quotes@ideaprint.com",
   address: {
     "@type": "PostalAddress",
     streetAddress: "Level 4, 120 Design District",
-    addressLocality: "Sydney",
-    addressRegion: "NSW",
+    addressLocality: "Houston",
+    addressRegion: "TX",
     postalCode: "2000",
-    addressCountry: "AU",
+    addressCountry: "US",
   },
 };
 

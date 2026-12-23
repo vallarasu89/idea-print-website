@@ -629,8 +629,8 @@ export default function RequestQuotePage() {
                     >
                       <option value="Standard Australia-Wide Delivery">Standard Courier Delivery (Free over $50)</option>
                       <option value="Express Courier Delivery">Express Courier Delivery</option>
-                      <option value="Sydney Store Pickup">Sydney Workshop Collection</option>
-                      <option value="Melbourne Store Pickup">Melbourne Workshop Collection</option>
+                      <option value="Houston Store Pickup">Houston Workshop Collection</option>
+                      <option value="Austin Store Pickup">Austin Workshop Collection</option>
                     </select>
                   </div>
                 </div>

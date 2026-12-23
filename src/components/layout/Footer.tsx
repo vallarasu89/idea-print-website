@@ -20,15 +20,15 @@ export function Footer() {
             <div className="space-y-2 text-xs text-slate-400 pt-2">
               <div className="flex items-center gap-2">
                 <Phone className="w-4 h-4 text-blue-400 shrink-0" />
-                <span>1300 000 892 (Mon-Fri 8:30am - 5:30pm AEST)</span>
+                <span>(713) 555-0192 (Mon-Fri 8:30am - 5:30pm AEST)</span>
               </div>
               <div className="flex items-center gap-2">
                 <Mail className="w-4 h-4 text-cyan-400 shrink-0" />
-                <span>quotes@ideaprint.com.au</span>
+                <span>quotes@ideaprint.com</span>
               </div>
               <div className="flex items-center gap-2">
                 <MapPin className="w-4 h-4 text-pink-400 shrink-0" />
-                <span>Level 4, 120 Design District, Sydney NSW 2000</span>
+                <span>Level 4, 120 Design District, Houston TX 2000</span>
               </div>
             </div>
           </div>

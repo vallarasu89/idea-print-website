@@ -40,7 +40,7 @@ export default function MyOrdersPage() {
   };
 
   const handleTryDemo = () => {
-    const demoEmail = "sarah@studiomitchell.com.au";
+    const demoEmail = "sarah@studiomitchell.com";
     setQueryInput(demoEmail);
     triggerLookup(demoEmail);
     setHasSearched(true);
@@ -101,7 +101,7 @@ export default function MyOrdersPage() {
               onClick={handleTryDemo}
               className="text-cyan-400 hover:text-cyan-300 font-semibold underline cursor-pointer"
             >
-              Try Demo: sarah@studiomitchell.com.au
+              Try Demo: sarah@studiomitchell.com
             </button>
           </div>
         </div>

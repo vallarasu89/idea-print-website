@@ -54,7 +54,7 @@ export default function CheckoutPage() {
   const [street, setStreet] = useState("");
   const [venueOrApt, setVenueOrApt] = useState("");
   const [city, setCity] = useState("");
-  const [stateCode, setStateCode] = useState("NSW");
+  const [stateCode, setStateCode] = useState("TX");
   const [postcode, setPostcode] = useState("");
   const [deliveryNotes, setDeliveryNotes] = useState("");
 
@@ -384,7 +384,7 @@ export default function CheckoutPage() {
                     <input
                       type="text"
                       required
-                      placeholder="Sydney"
+                      placeholder="Houston"
                       value={city}
                       onChange={(e) => setCity(e.target.value)}
                       className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50/50"
@@ -401,7 +401,7 @@ export default function CheckoutPage() {
                         onChange={(e) => setStateCode(e.target.value)}
                         className="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50/50"
                       >
-                        {["NSW", "VIC", "QLD", "WA", "SA", "TAS", "ACT", "NT"].map((st) => (
+                        {["TX", "TX", "QLD", "WA", "SA", "TAS", "ACT", "NT"].map((st) => (
                           <option key={st} value={st}>
                             {st}
                           </option>

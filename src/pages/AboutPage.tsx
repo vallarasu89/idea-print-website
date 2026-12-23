@@ -8,7 +8,7 @@ export default function AboutPage() {
     <div className="bg-slate-50 min-h-screen py-8">
       <PageMeta
         title="About Us | Idea Print Commercial Printing Australia"
-        description="Learn about Idea Print's Heidelberg offset presses, HP Indigo digital presses, FSC-certified sustainable stocks, and prepress hubs in Sydney & Melbourne."
+        description="Learn about Idea Print's Heidelberg offset presses, HP Indigo digital presses, FSC-certified sustainable stocks, and prepress hubs in Houston & Austin."
         canonicalPath="/about"
       />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -62,7 +62,7 @@ export default function AboutPage() {
 
         <div className="bg-white rounded-3xl p-8 sm:p-12 border border-slate-200 shadow-sm mb-16 flex flex-col md:flex-row items-center justify-between gap-8">
           <div className="max-w-xl space-y-2">
-            <h3 className="text-2xl font-black text-slate-900">Dual Production Hubs in Sydney & Melbourne</h3>
+            <h3 className="text-2xl font-black text-slate-900">Dual Production Hubs in Houston & Austin</h3>
             <p className="text-xs text-slate-500 leading-relaxed">
               With production hubs strategically located on the east coast, we offer prompt courier dispatch and local click-and-collect across metropolitan and regional Australia.
             </p>

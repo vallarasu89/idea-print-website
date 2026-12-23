@@ -39,14 +39,14 @@ export default function PrivacyPolicyPage() {
           <section className="space-y-2">
             <h2 className="text-sm font-bold text-slate-900">3. Data Retention and Deletion</h2>
             <p>
-              Quote records and temporary artwork attachments are retained for a standard commercial period of 90 days to facilitate reorders and historical reference, after which unconfirmed request attachments may be purged according to server storage policies. You may request permanent deletion of your data at any time by contacting quotes@ideaprint.com.au.
+              Quote records and temporary artwork attachments are retained for a standard commercial period of 90 days to facilitate reorders and historical reference, after which unconfirmed request attachments may be purged according to server storage policies. You may request permanent deletion of your data at any time by contacting quotes@ideaprint.com.
             </p>
           </section>
 
           <section className="space-y-2">
             <h2 className="text-sm font-bold text-slate-900">4. Contacting Customer Care</h2>
             <p>
-              For privacy enquiries or to exercise data access rights, please contact our Privacy Officer at quotes@ideaprint.com.au or write to Idea Print Australia, Level 4, 120 Design District, Sydney NSW 2000.
+              For privacy enquiries or to exercise data access rights, please contact our Privacy Officer at quotes@ideaprint.com or write to Idea Print Australia, Level 4, 120 Design District, Houston TX 2000.
             </p>
           </section>
         </div>

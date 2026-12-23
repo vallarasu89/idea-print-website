@@ -18,7 +18,7 @@ export function HeroSection() {
           >
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-500/10 border border-cyan-400/30 text-cyan-400 text-xs font-semibold tracking-wide">
               <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse"></span>
-              AUSTRALIA&apos;S #1 ONLINE PRINT SHOP
+              UNITED STATES&apos; #1 ONLINE PRINT SHOP
             </div>
 
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-[1.1]">
@@ -30,7 +30,7 @@ export function HeroSection() {
             </h1>
 
             <p className="text-base sm:text-lg text-slate-300 max-w-xl mx-auto lg:mx-0 leading-relaxed font-normal">
-              Premium quality printing for businesses, brands, and creatives. Tell us what you need, share your artwork, and receive a fast, personalized quote from our Melbourne & Sydney prepress teams.
+              Premium quality printing for businesses, brands, and creatives. Tell us what you need, share your artwork, and receive a fast, personalized quote from our Austin & Houston prepress teams.
             </p>
 
             <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">

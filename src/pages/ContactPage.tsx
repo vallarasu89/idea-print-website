@@ -43,7 +43,7 @@ export default function ContactPage() {
     <div className="bg-slate-50 min-h-screen py-8">
       <PageMeta
         title="Contact Us | Idea Print Australia"
-        description="Contact Idea Print's Sydney & Melbourne print consultants for custom paper stocks, rush timelines, or special finishing enquiries."
+        description="Contact Idea Print's Houston & Austin print consultants for custom paper stocks, rush timelines, or special finishing enquiries."
         canonicalPath="/contact"
       />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -58,7 +58,7 @@ export default function ContactPage() {
               We&apos;re Here to Help Your Brand Shine
             </h1>
             <p className="text-sm text-slate-300 mt-2 leading-relaxed">
-              Have a question regarding custom paper stocks, rush timelines, or special finishing? Reach out to our Melbourne and Sydney print consultants today.
+              Have a question regarding custom paper stocks, rush timelines, or special finishing? Reach out to our Austin and Houston print consultants today.
             </p>
           </div>
         </div>
@@ -177,7 +177,7 @@ export default function ContactPage() {
                   </div>
                   <div>
                     <strong className="block text-slate-900 text-xs">Telephone</strong>
-                    <span>1300 000 892 (Toll Free Australia-Wide)</span>
+                    <span>(713) 555-0192 (Toll Free Australia-Wide)</span>
                   </div>
                 </div>
 
@@ -187,7 +187,7 @@ export default function ContactPage() {
                   </div>
                   <div>
                     <strong className="block text-slate-900 text-xs">Email Enquiries</strong>
-                    <span>quotes@ideaprint.com.au</span>
+                    <span>quotes@ideaprint.com</span>
                   </div>
                 </div>
 
@@ -206,8 +206,8 @@ export default function ContactPage() {
                     <MapPin className="w-4 h-4" />
                   </div>
                   <div>
-                    <strong className="block text-slate-900 text-xs">Sydney Production Facility</strong>
-                    <span>Level 4, 120 Design District, Sydney NSW 2000</span>
+                    <strong className="block text-slate-900 text-xs">Houston Production Facility</strong>
+                    <span>Level 4, 120 Design District, Houston TX 2000</span>
                   </div>
                 </div>
               </div>
