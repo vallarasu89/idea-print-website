@@ -1,11 +1,21 @@
 import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
-import { Search, Menu, X, FileUp, ChevronDown, PackageSearch } from "lucide-react";
+import { Link, useLocation, useNavigate } from "react-router-dom";
+import {
+  Search,
+  Menu,
+  X,
+  FileUp,
+  ChevronDown,
+  PackageSearch,
+  ArrowRight,
+  Layers,
+} from "lucide-react";
 import { Logo } from "../ui/logo";
 import { useGetPublicCategoriesQuery } from "@/store/api/public-api";
 
 export function Navbar() {
   const navigate = useNavigate();
+  const { pathname } = useLocation();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const [categoriesOpen, setCategoriesOpen] = useState(false);
@@ -20,18 +30,25 @@ export function Navbar() {
     }
   };
 
+  const navLinkClass = (active: boolean) =>
+    `px-3 py-2 rounded-lg text-[13.5px] font-medium transition-colors whitespace-nowrap ${
+      active
+        ? "text-[#0284c7] bg-sky-50/80 font-semibold"
+        : "text-slate-600 hover:text-slate-900 hover:bg-slate-100/70"
+    }`;
+
   return (
-    <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200 transition-all">
+    <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-[0_1px_12px_-2px_rgba(15,23,42,0.06)] transition-all">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-18 gap-4">
-          <Logo />
+        <div className="flex items-center justify-between h-20 gap-6">
+          {/* Brand Logo */}
+          <div className="flex-shrink-0">
+            <Logo />
+          </div>
 
           {/* Single-row Desktop Navigation */}
-          <nav className="hidden lg:flex items-center gap-1 text-xs font-medium text-slate-700">
-            <Link
-              to="/services"
-              className="px-3 py-1.5 rounded-md hover:text-[#0284c7] hover:bg-blue-50 font-semibold text-[#0284c7] transition-colors whitespace-nowrap"
-            >
+          <nav className="hidden lg:flex items-center gap-1">
+            <Link to="/services" className={navLinkClass(pathname === "/services")}>
               All Services
             </Link>
 
@@ -42,83 +59,132 @@ export function Navbar() {
             >
               <Link
                 to="/categories"
-                className="inline-flex items-center gap-1 px-3 py-1.5 rounded-md hover:text-[#0284c7] hover:bg-slate-50 transition-colors whitespace-nowrap"
+                className={`inline-flex items-center gap-1.5 ${navLinkClass(
+                  pathname.startsWith("/categories")
+                )}`}
               >
                 Categories
-                <ChevronDown className="w-3 h-3 text-slate-400" />
+                <ChevronDown
+                  className={`w-3.5 h-3.5 transition-transform duration-200 ${
+                    categoriesOpen ? "rotate-180 text-[#0284c7]" : "text-slate-400"
+                  }`}
+                />
               </Link>
 
               {categoriesOpen && categories.length > 0 && (
-                <div className="absolute top-full left-0 w-64 bg-white shadow-xl rounded-xl border border-slate-100 py-2 z-50">
-                  <div className="px-3 py-1 text-[11px] font-semibold text-slate-400 uppercase tracking-wider">
-                    Print Categories
+                <div className="absolute top-full left-0 pt-2.5 w-[560px] z-50">
+                  <div className="bg-white rounded-2xl shadow-2xl shadow-slate-900/10 border border-slate-200/80 overflow-hidden">
+                    <div className="px-4 py-2.5 bg-slate-50/80 border-b border-slate-100 flex items-center justify-between">
+                      <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider flex items-center gap-1.5">
+                        <Layers className="w-3.5 h-3.5 text-[#0284c7]" />
+                        Print Categories
+                      </span>
+                      <span className="text-[11px] text-slate-400">
+                        {categories.length} collections
+                      </span>
+                    </div>
+
+                    <div className="p-2.5 grid grid-cols-2 gap-1.5">
+                      {categories.map((cat) => (
+                        <Link
+                          key={cat.id}
+                          to={`/categories/${cat.slug}`}
+                          onClick={() => setCategoriesOpen(false)}
+                          className="group flex items-center gap-3 p-2 rounded-xl hover:bg-sky-50/70 border border-transparent hover:border-sky-100 transition-all"
+                        >
+                          <div className="w-11 h-11 rounded-lg bg-slate-50 border border-slate-200/70 overflow-hidden flex-shrink-0 flex items-center justify-center p-1 group-hover:bg-white group-hover:border-sky-200 transition-colors">
+                            {cat.image_url ? (
+                              <img
+                                src={cat.image_url}
+                                alt={cat.name}
+                                className="w-full h-full object-contain"
+                                loading="lazy"
+                              />
+                            ) : (
+                              <Layers className="w-5 h-5 text-slate-400" />
+                            )}
+                          </div>
+                          <div className="min-w-0 flex-1">
+                            <div className="text-[13px] font-semibold text-slate-800 group-hover:text-[#0284c7] truncate transition-colors">
+                              {cat.name}
+                            </div>
+                            {cat.short_description && (
+                              <div className="text-[11px] text-slate-500 truncate">
+                                {cat.short_description}
+                              </div>
+                            )}
+                          </div>
+                        </Link>
+                      ))}
+                    </div>
+
+                    <div className="px-4 py-2.5 bg-slate-50/80 border-t border-slate-100 flex items-center justify-between">
+                      <span className="text-[11px] text-slate-500">
+                        Need custom specs or bulk pricing?
+                      </span>
+                      <Link
+                        to="/categories"
+                        onClick={() => setCategoriesOpen(false)}
+                        className="inline-flex items-center gap-1 text-xs font-semibold text-[#0284c7] hover:text-[#0369a1]"
+                      >
+                        View all categories
+                        <ArrowRight className="w-3.5 h-3.5" />
+                      </Link>
+                    </div>
                   </div>
-                  {categories.map((cat) => (
-                    <Link
-                      key={cat.id}
-                      to={`/categories/${cat.slug}`}
-                      onClick={() => setCategoriesOpen(false)}
-                      className="block px-3 py-1.5 text-xs text-slate-700 hover:bg-blue-50 hover:text-[#0284c7] transition-colors"
-                    >
-                      {cat.name}
-                    </Link>
-                  ))}
                 </div>
               )}
             </div>
 
             <Link
               to="/file-guidelines"
-              className="px-3 py-1.5 rounded-md hover:text-[#0284c7] hover:bg-slate-50 transition-colors whitespace-nowrap"
+              className={navLinkClass(pathname === "/file-guidelines")}
             >
               File Guidelines
             </Link>
 
-            <Link
-              to="/about"
-              className="px-3 py-1.5 rounded-md hover:text-[#0284c7] hover:bg-slate-50 transition-colors whitespace-nowrap"
-            >
+            <Link to="/about" className={navLinkClass(pathname === "/about")}>
               About Us
             </Link>
 
-            <Link
-              to="/contact"
-              className="px-3 py-1.5 rounded-md hover:text-[#0284c7] hover:bg-slate-50 transition-colors whitespace-nowrap"
-            >
+            <Link to="/contact" className={navLinkClass(pathname === "/contact")}>
               Contact
             </Link>
           </nav>
 
-          {/* Compact Search Bar */}
-          <form
-            onSubmit={handleSearchSubmit}
-            className="hidden xl:flex items-center flex-1 max-w-xs relative"
-          >
-            <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
-            <input
-              type="text"
-              placeholder="Search print products..."
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-9 pr-4 py-1.5 text-xs bg-slate-50 border border-slate-200 rounded-full focus:outline-none focus:ring-2 focus:ring-[#0284c7] focus:bg-white transition-all text-slate-800 placeholder:text-slate-400"
-            />
-          </form>
+          {/* Search & Actions */}
+          <div className="hidden sm:flex items-center gap-2.5 flex-1 justify-end max-w-md">
+            <form
+              onSubmit={handleSearchSubmit}
+              className="hidden xl:flex items-center flex-1 max-w-[230px] relative"
+            >
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 pointer-events-none" />
+              <input
+                type="text"
+                placeholder="Search products..."
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                className="w-full pl-9 pr-3 py-2 text-[13px] bg-slate-100/80 border border-slate-200/80 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#0284c7]/25 focus:border-[#0284c7] focus:bg-white transition-all text-slate-800 placeholder:text-slate-400"
+              />
+            </form>
 
-          {/* Right Actions (My Orders + Upload Artwork only) */}
-          <div className="hidden sm:flex items-center gap-2.5">
             <Link
               to="/my-orders"
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-full transition-colors whitespace-nowrap"
+              className={`inline-flex items-center gap-1.5 px-3.5 py-2 text-[13px] font-semibold rounded-lg border transition-colors whitespace-nowrap ${
+                pathname === "/my-orders"
+                  ? "bg-sky-50 text-[#0284c7] border-sky-200"
+                  : "bg-white text-slate-700 border-slate-200 hover:bg-slate-50 hover:border-slate-300"
+              }`}
             >
-              <PackageSearch className="w-3.5 h-3.5 text-[#0284c7]" />
+              <PackageSearch className="w-4 h-4 text-[#0284c7]" />
               My Orders
             </Link>
 
             <Link
               to="/upload-artwork"
-              className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-bold text-white bg-[#0284c7] hover:bg-[#0369a1] rounded-full shadow-sm transition-colors whitespace-nowrap"
+              className="inline-flex items-center gap-1.5 px-4 py-2 text-[13px] font-semibold text-white bg-[#0284c7] hover:bg-[#0369a1] rounded-lg shadow-sm shadow-sky-600/20 transition-all whitespace-nowrap"
             >
-              <FileUp className="w-3.5 h-3.5" />
+              <FileUp className="w-4 h-4" />
               Upload Artwork
             </Link>
           </div>
@@ -148,12 +214,13 @@ export function Navbar() {
             />
           </form>
 
-          <div className="grid grid-cols-2 gap-2 pt-2">
+          <div className="grid grid-cols-2 gap-2 pt-1">
             <Link
               to="/my-orders"
               onClick={() => setIsMobileMenuOpen(false)}
               className="flex items-center justify-center gap-1.5 px-4 py-2.5 text-xs font-semibold text-slate-700 bg-slate-100 rounded-lg text-center"
             >
+              <PackageSearch className="w-3.5 h-3.5 text-[#0284c7]" />
               My Orders
             </Link>
             <Link
@@ -161,11 +228,12 @@ export function Navbar() {
               onClick={() => setIsMobileMenuOpen(false)}
               className="flex items-center justify-center gap-1.5 px-4 py-2.5 text-xs font-bold text-white bg-[#0284c7] rounded-lg text-center shadow"
             >
+              <FileUp className="w-3.5 h-3.5" />
               Upload Artwork
             </Link>
           </div>
 
-          <div className="border-t border-slate-100 pt-3 space-y-1">
+          <div className="border-t border-slate-100 pt-3 space-y-1.5">
             <div className="text-[11px] font-bold text-slate-400 uppercase tracking-wider px-2 pb-1">
               Printing Categories
             </div>
@@ -176,16 +244,29 @@ export function Navbar() {
             >
               All Printing Services
             </Link>
-            {categories.map((cat) => (
-              <Link
-                key={cat.id}
-                to={`/categories/${cat.slug}`}
-                onClick={() => setIsMobileMenuOpen(false)}
-                className="block px-2 py-2 text-sm text-slate-700 hover:bg-slate-50 rounded-lg"
-              >
-                {cat.name}
-              </Link>
-            ))}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+              {categories.map((cat) => (
+                <Link
+                  key={cat.id}
+                  to={`/categories/${cat.slug}`}
+                  onClick={() => setIsMobileMenuOpen(false)}
+                  className="flex items-center gap-2.5 px-2 py-1.5 text-sm text-slate-700 hover:bg-slate-50 rounded-lg"
+                >
+                  <div className="w-8 h-8 rounded-md bg-slate-50 border border-slate-200/70 p-1 flex-shrink-0 flex items-center justify-center">
+                    {cat.image_url ? (
+                      <img
+                        src={cat.image_url}
+                        alt={cat.name}
+                        className="w-full h-full object-contain"
+                      />
+                    ) : (
+                      <Layers className="w-4 h-4 text-slate-400" />
+                    )}
+                  </div>
+                  <span className="truncate font-medium">{cat.name}</span>
+                </Link>
+              ))}
+            </div>
           </div>
 
           <div className="border-t border-slate-100 pt-3 space-y-1 text-sm text-slate-600">
