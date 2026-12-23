@@ -1,0 +1,6 @@
+<svg width='300' height='200' viewBox='0 0 300 200' fill='none' xmlns='http://www.w3.org/2000/svg'>
+  <rect width='300' height='200' rx='16' fill='#1A1305'/>
+  <rect x='105' y='60' width='90' height='80' rx='8' fill='#F59E0B'/>
+  <path d='M105 85L150 105L195 85' stroke='#D97706' stroke-width='3'/>
+  <line x1='150' y1='105' x2='150' y2='140' stroke='#D97706' stroke-width='3'/>
+</svg>

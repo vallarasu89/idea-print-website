@@ -1,151 +1,157 @@
-import React from 'react';
-import { Link } from 'react-router-dom';
-import { Mail, Phone, MapPin } from 'lucide-react';
+import { Link } from "react-router-dom";
+import { Logo } from "../ui/logo";
+import { Phone, Mail, MapPin } from "lucide-react";
 
-export const Footer: React.FC = () => {
+const ADMIN_URL = import.meta.env.VITE_ADMIN_URL || "http://localhost:5174";
+
+export function Footer() {
   return (
-    <footer className="border-t border-gray-200 bg-white">
-      <div className="grid grid-cols-1 lg:grid-cols-12">
-        {/* Left Brand & Address Panel (Warm Stone) */}
-        <div className="lg:col-span-4 bg-[#efe7e2] text-ink-900 px-8 sm:px-12 py-14 flex flex-col justify-between space-y-6">
-          <div className="space-y-5">
-            <Link to="/" className="inline-block bg-white rounded-xl px-3 py-2 shadow-xs">
-              <img
-                src="/images/idea-print-logo.avif"
-                alt="Idea Print"
-                className="h-9 w-auto object-contain"
-              />
-            </Link>
+    <footer className="bg-[#0b0f19] text-white pt-0 pb-12 mt-auto border-t border-slate-800">
+      <div className="cmyk-bar" />
 
-            <div className="space-y-1.5 text-sm text-ink-700 leading-relaxed">
-              <p className="font-display font-bold text-base text-ink-900">IDEA PRINT</p>
-              <p className="flex items-start gap-2">
-                <MapPin className="w-4 h-4 text-accent-500 shrink-0 mt-1" />
-                <span>
-                  2617 S Main St
-                  <br />
-                  Stafford, TX 77477
-                  <br />
-                  United States
-                </span>
-              </p>
-            </div>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 pb-12 border-b border-slate-800/80">
+          <div className="lg:col-span-2 space-y-4 pr-4">
+            <Logo isDark={true} />
+            <p className="text-sm text-slate-400 max-w-sm leading-relaxed">
+              Premium quality printing for businesses and creatives across Australia. Fast turnaround, vivid offset & digital colours, and guaranteed satisfaction — every single time.
+            </p>
 
-            <div className="space-y-1.5 text-sm text-ink-900 pt-2">
-              <p className="flex items-center gap-2">
-                <Phone className="w-4 h-4 text-brand-600 shrink-0" />
-                <span>
-                  Call:{' '}
-                  <a href="tel:+12812361368" className="font-semibold hover:text-brand-600">
-                    +1 (281) 236-1368
-                  </a>
-                </span>
-              </p>
-              <p className="flex items-center gap-2">
-                <Mail className="w-4 h-4 text-brand-600 shrink-0" />
-                <span>
-                  Email:{' '}
-                  <a
-                    href="mailto:ideaprinthouston@gmail.com"
-                    className="font-semibold hover:text-brand-600"
-                  >
-                    ideaprinthouston@gmail.com
-                  </a>
-                </span>
-              </p>
+            <div className="space-y-2 text-xs text-slate-400 pt-2">
+              <div className="flex items-center gap-2">
+                <Phone className="w-4 h-4 text-blue-400 shrink-0" />
+                <span>1300 000 892 (Mon-Fri 8:30am - 5:30pm AEST)</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <Mail className="w-4 h-4 text-cyan-400 shrink-0" />
+                <span>quotes@ideaprint.com.au</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <MapPin className="w-4 h-4 text-pink-400 shrink-0" />
+                <span>Level 4, 120 Design District, Sydney NSW 2000</span>
+              </div>
             </div>
+          </div>
+
+          <div>
+            <h4 className="text-xs font-bold text-slate-200 uppercase tracking-wider mb-4">
+              Products
+            </h4>
+            <ul className="space-y-2.5 text-xs text-slate-400">
+              <li>
+                <Link to="/services?categorySlug=business-cards" className="hover:text-blue-400 transition-colors">
+                  Business Cards
+                </Link>
+              </li>
+              <li>
+                <Link to="/services?categorySlug=flyers-brochures" className="hover:text-blue-400 transition-colors">
+                  Flyers & Brochures
+                </Link>
+              </li>
+              <li>
+                <Link to="/services?categorySlug=banners-posters" className="hover:text-blue-400 transition-colors">
+                  Banners & Posters
+                </Link>
+              </li>
+              <li>
+                <Link to="/services?categorySlug=stickers-labels" className="hover:text-blue-400 transition-colors">
+                  Stickers & Labels
+                </Link>
+              </li>
+              <li>
+                <Link to="/services?categorySlug=packaging" className="hover:text-blue-400 transition-colors">
+                  Packaging
+                </Link>
+              </li>
+              <li>
+                <Link to="/services?categorySlug=letterheads" className="hover:text-blue-400 transition-colors">
+                  Letterheads
+                </Link>
+              </li>
+              <li>
+                <Link to="/services?categorySlug=promotional" className="hover:text-blue-400 transition-colors">
+                  Promotional Merch
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h4 className="text-xs font-bold text-slate-200 uppercase tracking-wider mb-4">
+              Support
+            </h4>
+            <ul className="space-y-2.5 text-xs text-slate-400">
+              <li>
+                <Link to="/file-guidelines" className="hover:text-blue-400 transition-colors">
+                  File Preparation Guide
+                </Link>
+              </li>
+              <li>
+                <Link to="/upload-artwork" className="hover:text-blue-400 transition-colors">
+                  Upload Artwork
+                </Link>
+              </li>
+              <li>
+                <Link to="/request-a-quote" className="hover:text-blue-400 transition-colors">
+                  Request a Quote
+                </Link>
+              </li>
+              <li>
+                <Link to="/contact" className="hover:text-blue-400 transition-colors">
+                  Contact Customer Care
+                </Link>
+              </li>
+              <li>
+                <Link to="/about" className="hover:text-blue-400 transition-colors">
+                  Eco & FSC Printing
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h4 className="text-xs font-bold text-slate-200 uppercase tracking-wider mb-4">
+              Company
+            </h4>
+            <ul className="space-y-2.5 text-xs text-slate-400">
+              <li>
+                <Link to="/about" className="hover:text-blue-400 transition-colors">
+                  About Idea Print
+                </Link>
+              </li>
+              <li>
+                <Link to="/privacy-policy" className="hover:text-blue-400 transition-colors">
+                  Privacy Policy
+                </Link>
+              </li>
+              <li>
+                <Link to="/terms" className="hover:text-blue-400 transition-colors">
+                  Terms of Service
+                </Link>
+              </li>
+              <li>
+                <a
+                  href={`${ADMIN_URL}/login`}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="hover:text-amber-400 transition-colors font-medium"
+                >
+                  Staff / Admin Login
+                </a>
+              </li>
+            </ul>
           </div>
         </div>
 
-        {/* Right Navigation Panel (Soft Sky Blue #1A97CB tint) */}
-        <div className="lg:col-span-8 bg-[#cdecf8] text-ink-900 px-8 sm:px-14 py-14">
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-10 max-w-4xl">
-            {/* Shop */}
-            <div>
-              <h3 className="font-display font-bold text-base text-ink-900 mb-4">Shop</h3>
-              <ul className="space-y-2.5 text-sm text-ink-700">
-                {[
-                  { label: 'Promotional materials', to: '/products?category=promotional-products' },
-                  { label: 'Banners', to: '/products?category=banners-large-format' },
-                  { label: 'Standee', to: '/products?category=trade-show-displays' },
-                  { label: 'Signage', to: '/products?category=sign-boards' },
-                  { label: 'Road sign', to: '/products?category=sign-boards' },
-                  { label: 'Floor stickers', to: '/products?category=stickers-labels' },
-                  { label: 'Business Cards', to: '/products?category=business-cards' },
-                ].map((link) => (
-                  <li key={link.label}>
-                    <Link to={link.to} className="hover:text-brand-700 hover:underline transition">
-                      {link.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            {/* Our office */}
-            <div>
-              <h3 className="font-display font-bold text-base text-ink-900 mb-4">Our office</h3>
-              <ul className="space-y-2.5 text-sm text-ink-700">
-                {[
-                  { label: 'About Us', to: '/about' },
-                  { label: 'Custom Printing', to: '/custom-printing' },
-                  { label: 'Services', to: '/services' },
-                  { label: 'Track Order', to: '/track-order' },
-                  { label: 'Contact Us', to: '/contact' },
-                ].map((link) => (
-                  <li key={link.label}>
-                    <Link to={link.to} className="hover:text-brand-700 hover:underline transition">
-                      {link.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            {/* Terms & Conditions */}
-            <div>
-              <h3 className="font-display font-bold text-base text-ink-900 mb-4">
-                Terms &amp; Conditions
-              </h3>
-              <ul className="space-y-2.5 text-sm text-ink-700">
-                <li>
-                  <Link to="/services" className="hover:text-brand-700 hover:underline transition">
-                    Store Policy
-                  </Link>
-                </li>
-                <li>
-                  <Link to="/contact" className="hover:text-brand-700 hover:underline transition">
-                    Shipping &amp; Returns
-                  </Link>
-                </li>
-                <li>
-                  <Link to="/checkout" className="hover:text-brand-700 hover:underline transition">
-                    Payment Methods
-                  </Link>
-                </li>
-                <li>
-                  <a
-                    href="http://localhost:5174"
-                    target="_blank"
-                    rel="noreferrer"
-                    className="font-semibold text-brand-700 hover:underline transition"
-                  >
-                    Admin Console ↗
-                  </a>
-                </li>
-              </ul>
-            </div>
+        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-4">
+          <p>© 2026 Idea Print Australia. All rights reserved. ABN 12 345 678 901.</p>
+          <div className="flex gap-6">
+            <Link to="/privacy-policy" className="hover:text-slate-400">Privacy Policy</Link>
+            <Link to="/terms" className="hover:text-slate-400">Terms of Service</Link>
+            <Link to="/file-guidelines" className="hover:text-slate-400">Artwork Guidelines</Link>
           </div>
-        </div>
-      </div>
-
-      {/* Bottom Copyright Strip */}
-      <div className="bg-ink-900 text-gray-400 text-xs py-4 px-8">
-        <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
-          <p>© {new Date().getFullYear()} Idea Print Houston. All rights reserved.</p>
-          <p>2617 S Main St, Stafford, TX 77477 • Print your imagination</p>
         </div>
       </div>
     </footer>
   );
-};
+}

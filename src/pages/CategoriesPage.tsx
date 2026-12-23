@@ -1,63 +1,73 @@
-import React, { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
-import { ArrowRight } from 'lucide-react';
-import { apiRequest } from '../lib/api';
-import type { Category } from '../types';
+import { Link } from "react-router-dom";
+import { Breadcrumbs } from "@/components/layout/breadcrumb";
+import { OptimizedImage } from "@/components/ui/optimized-image";
+import { PageMeta } from "@/components/seo/PageMeta";
+import { useGetPublicCategoriesQuery } from "@/store/api/public-api";
 
-export const CategoriesPage: React.FC = () => {
-  const [categories, setCategories] = useState<Category[]>([]);
-
-  useEffect(() => {
-    apiRequest<Category[]>('/categories').then(setCategories).catch(() => {});
-  }, []);
+export default function CategoriesPage() {
+  const { data: categories = [], isLoading } = useGetPublicCategoriesQuery();
 
   return (
-    <div className="bg-gray-50 min-h-screen py-14">
+    <div className="bg-slate-50 min-h-screen py-8">
+      <PageMeta
+        title="Print Service Categories | Idea Print Australia"
+        description="Browse our specialized commercial print departments: business cards, flyers, banners, stickers, packaging, letterheads, and promotional merch."
+        canonicalPath="/categories"
+      />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="max-w-2xl mb-12">
-          <span className="text-xs font-bold uppercase tracking-[0.2em] text-brand-600">
-            All Print Solutions
-          </span>
-          <h1 className="font-display font-bold text-4xl text-ink-900 mt-2">
-            Explore All {categories.length} Printing Categories
+        <Breadcrumbs items={[{ label: "Print Categories" }]} />
+
+        <div className="my-8">
+          <h1 className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight">
+            Print Service Categories
           </h1>
-          <p className="text-ink-500 mt-2">
-            Select a category to browse standard & custom-configurable commercial print products.
+          <p className="text-sm text-slate-500 mt-2 max-w-2xl leading-relaxed">
+            Browse through our specialized print departments. We offer commercial offset printing, high-speed digital short runs, wide-format displays, custom packaging, and branded merchandise.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {categories.map((cat) => (
-            <Link
-              key={cat.id}
-              to={`/products?category=${cat.slug}`}
-              className="group bg-white border border-gray-200 rounded-xl overflow-hidden hover:shadow-lg transition flex flex-col"
-            >
-              <div className="aspect-[16/9] bg-gray-100 overflow-hidden">
-                <img
-                  src={cat.imageUrl}
-                  alt={cat.name}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                />
-              </div>
-              <div className="p-6 flex-1 flex flex-col">
-                <div className="flex items-center justify-between">
-                  <h2 className="font-display font-bold text-lg text-ink-900 group-hover:text-brand-600 transition">
+        {isLoading ? (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {[1, 2, 3, 4, 5, 6].map((i) => (
+              <div key={i} className="h-64 bg-white rounded-2xl animate-pulse border border-slate-200" />
+            ))}
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {categories.map((cat) => (
+              <Link
+                key={cat.id}
+                to={`/categories/${cat.slug}`}
+                className="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between group overflow-hidden"
+              >
+                <div>
+                  <div className="relative h-44 bg-slate-100 rounded-2xl p-4 flex items-center justify-center mb-5 overflow-hidden">
+                    <OptimizedImage
+                      src={cat.image_url || "/images/categories/business-cards.svg"}
+                      alt={cat.name}
+                      width={180}
+                      height={120}
+                      className="object-contain group-hover:scale-105 transition-transform duration-500"
+                    />
+                  </div>
+
+                  <h3 className="text-xl font-bold text-slate-900 group-hover:text-blue-600 transition-colors">
                     {cat.name}
-                  </h2>
-                  <span className="text-xs font-mono bg-gray-100 px-2 py-0.5 rounded text-ink-600">
-                    {cat.productCount || 1}+
-                  </span>
+                  </h3>
+                  <p className="text-xs text-slate-500 mt-2 leading-relaxed">
+                    {cat.short_description || cat.description}
+                  </p>
                 </div>
-                <p className="text-sm text-ink-500 mt-2 flex-1">{cat.description}</p>
-                <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-600">
-                  Explore Category <ArrowRight className="w-4 h-4" />
-                </span>
-              </div>
-            </Link>
-          ))}
-        </div>
+
+                <div className="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-blue-600">
+                  <span>Browse Products ({cat.services?.length || 0})</span>
+                  <span className="group-hover:translate-x-1 transition-transform">→</span>
+                </div>
+              </Link>
+            ))}
+          </div>
+        )}
       </div>
     </div>
   );
-};
+}

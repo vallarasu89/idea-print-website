@@ -1,0 +1,15 @@
+<svg width='300' height='200' viewBox='0 0 300 200' fill='none' xmlns='http://www.w3.org/2000/svg'>
+  <rect width='300' height='200' rx='16' fill='#0C131F'/>
+  <rect x='105' y='35' width='90' height='130' rx='4' fill='#FFFFFF'/>
+  <path d='M105 35H195V55H105Z' fill='url(#lhGrad)'/>
+  <defs>
+    <linearGradient id='lhGrad' x1='105' y1='35' x2='195' y2='55' gradientUnits='userSpaceOnUse'>
+      <stop stop-color='#00C8FF'/>
+      <stop offset='1' stop-color='#EC4899'/>
+    </linearGradient>
+  </defs>
+  <rect x='115' y='68' width='45' height='4' rx='2' fill='#64748B'/>
+  <rect x='115' y='78' width='70' height='3' rx='1.5' fill='#CBD5E1'/>
+  <rect x='115' y='86' width='65' height='3' rx='1.5' fill='#CBD5E1'/>
+  <rect x='115' y='94' width='68' height='3' rx='1.5' fill='#CBD5E1'/>
+</svg>

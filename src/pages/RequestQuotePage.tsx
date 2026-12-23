@@ -1,0 +1,715 @@
+import React, { useState, useEffect } from "react";
+import { Link, useSearchParams } from "react-router-dom";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import {
+  Sparkles,
+  CheckCircle2,
+  UploadCloud,
+  FileText,
+  X,
+  ShieldCheck,
+  Eye,
+  Clock,
+  AlertCircle,
+  Copy,
+  Printer,
+} from "lucide-react";
+import { Breadcrumbs } from "@/components/layout/breadcrumb";
+import { PageMeta } from "@/components/seo/PageMeta";
+import { quoteRequestSchema, QuoteRequestInput } from "@/validators";
+import {
+  useSubmitQuoteRequestMutation,
+  useUploadArtworkMutation,
+  useGetPublicServicesQuery,
+} from "@/store/api/public-api";
+import { formatBytes } from "@/utils";
+
+interface UploadedFileMeta {
+  assetId: string;
+  originalFilename: string;
+  sizeBytes: number;
+  mimeType: string;
+}
+
+export default function RequestQuotePage() {
+  const [searchParams] = useSearchParams();
+  const prefilledServiceId = searchParams.get("serviceId") || "";
+  const prefilledServiceName = searchParams.get("serviceName") || "";
+  const prefilledStock = searchParams.get("stock") || "";
+  const prefilledQty = searchParams.get("quantity") || "";
+
+  const { data: servicesData } = useGetPublicServicesQuery({ limit: 50 });
+  const services = servicesData?.items || [];
+
+  const [submitQuote, { isLoading: isSubmitting }] = useSubmitQuoteRequestMutation();
+  const [uploadArtwork, { isLoading: isUploading }] = useUploadArtworkMutation();
+
+  const [uploadedFiles, setUploadedFiles] = useState<UploadedFileMeta[]>([]);
+  const [uploadError, setUploadError] = useState<string | null>(null);
+  const [submissionSuccess, setSubmissionSuccess] = useState<any | null>(null);
+  const [submitError, setSubmitError] = useState<string | null>(null);
+  const [copiedRef, setCopiedRef] = useState(false);
+
+  const {
+    register,
+    handleSubmit,
+    setValue,
+    watch,
+    formState: { errors },
+  } = useForm<QuoteRequestInput>({
+    resolver: zodResolver(quoteRequestSchema),
+    defaultValues: {
+      customer_name: "",
+      customer_email: "",
+      customer_phone: "",
+      company_name: "",
+      service_id: prefilledServiceId || undefined,
+      service_name: prefilledServiceName || (services[0]?.name ?? "Commercial Printing"),
+      quantity: prefilledQty ? parseInt(prefilledQty.replace(/,/g, ""), 10) : 250,
+      material_option: prefilledStock || "16pt Matte Stock",
+      printing_sides: "double_sided",
+      colour_preference: "Full Colour CMYK",
+      measurement_unit: "mm",
+      finishing_options: ["Matte Lamination"],
+      privacy_acknowledged: true,
+      attachment_ids: [],
+    },
+  });
+
+  const watchServiceName = watch("service_name");
+  const watchQty = watch("quantity");
+  const watchStock = watch("material_option");
+  const watchFinishing = watch("finishing_options") || [];
+
+  useEffect(() => {
+    if (prefilledServiceId && services.length > 0) {
+      const match = services.find((s) => s.id === prefilledServiceId);
+      if (match) {
+        setValue("service_id", match.id);
+        setValue("service_name", match.name);
+      }
+    }
+  }, [prefilledServiceId, services, setValue]);
+
+  const handleFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const files = e.target.files;
+    if (!files || files.length === 0) return;
+
+    if (uploadedFiles.length + files.length > 5) {
+      setUploadError("Maximum 5 artwork attachments per quote request.");
+      return;
+    }
+
+    setUploadError(null);
+    const formData = new FormData();
+    for (let i = 0; i < files.length; i++) {
+      formData.append("files", files[i]);
+    }
+
+    try {
+      const response = await uploadArtwork(formData).unwrap();
+      if (response && response.data) {
+        const newFiles = response.data;
+        const updated = [...uploadedFiles, ...newFiles];
+        setUploadedFiles(updated);
+        setValue(
+          "attachment_ids",
+          updated.map((f) => f.assetId)
+        );
+      }
+    } catch (err: any) {
+      setUploadError(err?.data?.message || "File upload failed. Please verify format and size.");
+    }
+  };
+
+  const removeFile = (assetId: string) => {
+    const updated = uploadedFiles.filter((f) => f.assetId !== assetId);
+    setUploadedFiles(updated);
+    setValue(
+      "attachment_ids",
+      updated.map((f) => f.assetId)
+    );
+  };
+
+  const toggleFinishing = (option: string) => {
+    const current = watchFinishing || [];
+    if (current.includes(option)) {
+      setValue(
+        "finishing_options",
+        current.filter((item) => item !== option)
+      );
+    } else {
+      setValue("finishing_options", [...current, option]);
+    }
+  };
+
+  const onSubmit = async (data: QuoteRequestInput) => {
+    setSubmitError(null);
+    try {
+      const payload = {
+        ...data,
+        attachment_ids: uploadedFiles.map((f) => f.assetId),
+        idempotency_key: `quote-${Date.now()}-${Math.random().toString(36).substring(7)}`,
+      };
+      const result = await submitQuote(payload).unwrap();
+      setSubmissionSuccess(result.data);
+    } catch (err: any) {
+      setSubmitError(
+        err?.data?.message ||
+          "Unable to process your quote submission. Please check all required fields and try again."
+      );
+    }
+  };
+
+  const copyReference = () => {
+    if (submissionSuccess?.reference_number) {
+      navigator.clipboard.writeText(submissionSuccess.reference_number);
+      setCopiedRef(true);
+      setTimeout(() => setCopiedRef(false), 2500);
+    }
+  };
+
+  return (
+    <div className="bg-slate-50 min-h-screen py-8">
+      <PageMeta
+        title="Request a Quote | Idea Print Australia"
+        description="Submit your commercial print specifications and upload artwork for a fast, obligation-free quotation and free digital soft proof."
+        canonicalPath="/request-a-quote"
+      />
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <Breadcrumbs items={[{ label: "Request a Quote" }]} />
+
+        <div className="my-8 max-w-4xl mx-auto">
+          <div className="flex items-center justify-between text-xs font-semibold relative">
+            <div className="flex items-center gap-2 text-blue-600">
+              <span className="w-7 h-7 rounded-full bg-blue-600 text-white flex items-center justify-center font-bold text-xs shadow">
+                1
+              </span>
+              <span className="hidden sm:inline">Contact Details</span>
+            </div>
+            <div className="flex-1 h-0.5 bg-slate-200 mx-3" />
+
+            <div className="flex items-center gap-2 text-blue-600">
+              <span className="w-7 h-7 rounded-full bg-blue-600 text-white flex items-center justify-center font-bold text-xs shadow">
+                2
+              </span>
+              <span className="hidden sm:inline">Print Requirements</span>
+            </div>
+            <div className="flex-1 h-0.5 bg-slate-200 mx-3" />
+
+            <div className="flex items-center gap-2 text-blue-600">
+              <span className="w-7 h-7 rounded-full bg-blue-600 text-white flex items-center justify-center font-bold text-xs shadow">
+                3
+              </span>
+              <span className="hidden sm:inline">Artwork Upload</span>
+            </div>
+            <div className="flex-1 h-0.5 bg-slate-200 mx-3" />
+
+            <div className="flex items-center gap-2 text-slate-400">
+              <span className="w-7 h-7 rounded-full bg-slate-200 text-slate-600 flex items-center justify-center font-bold text-xs">
+                4
+              </span>
+              <span className="hidden sm:inline">Quote Confirmation</span>
+            </div>
+          </div>
+        </div>
+
+        {submissionSuccess ? (
+          <div className="max-w-2xl mx-auto my-12 bg-white rounded-3xl p-8 sm:p-12 border border-slate-200 shadow-2xl text-center">
+            <div className="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto mb-6 shadow-inner">
+              <CheckCircle2 className="w-9 h-9" />
+            </div>
+
+            <span className="inline-block px-3 py-1 rounded-full bg-blue-50 text-blue-600 text-[11px] font-black uppercase tracking-wider mb-2">
+              QUOTE REQUEST SUBMITTED
+            </span>
+
+            <h2 className="text-3xl font-black text-slate-900 tracking-tight">
+              We&apos;ve Received Your Requirements!
+            </h2>
+            <p className="text-sm text-slate-500 mt-2 max-w-lg mx-auto leading-relaxed">
+              Thank you, <strong>{submissionSuccess.customer_name}</strong>. Our prepress and production specialists are reviewing your specifications and uploaded artwork.
+            </p>
+
+            <div className="my-8 p-6 bg-slate-50 rounded-2xl border border-slate-200 max-w-md mx-auto">
+              <span className="text-xs text-slate-400 font-bold uppercase tracking-wider block mb-1">
+                Your Unique Quote Reference Number
+              </span>
+              <div className="text-2xl font-black text-blue-600 tracking-wider flex items-center justify-center gap-3">
+                {submissionSuccess.reference_number}
+                <button
+                  onClick={copyReference}
+                  title="Copy Reference Number"
+                  className="p-1.5 rounded-lg hover:bg-slate-200 text-slate-600 transition-colors"
+                >
+                  <Copy className="w-4 h-4" />
+                </button>
+              </div>
+              {copiedRef && (
+                <span className="text-[11px] text-emerald-600 font-semibold block mt-1">
+                  ✓ Copied to clipboard!
+                </span>
+              )}
+            </div>
+
+            <div className="text-left bg-blue-50/70 p-5 rounded-2xl border border-blue-100 text-xs text-slate-700 space-y-2 mb-8">
+              <h4 className="font-bold text-blue-900 flex items-center gap-1.5">
+                <Clock className="w-4 h-4 text-blue-600" />
+                What happens next?
+              </h4>
+              <ul className="list-disc pl-5 space-y-1 text-slate-600">
+                <li>
+                  A confirmation email was dispatched to <strong>{submissionSuccess.customer_email}</strong>.
+                </li>
+                <li>Our prepress team validates file dimensions, CMYK gamut, and 3mm bleed.</li>
+                <li>You will receive your finalized quote and digital soft proof in 1–2 business hours.</li>
+                <li>No printing commences until you formally approve the digital soft proof.</li>
+              </ul>
+            </div>
+
+            <div className="flex flex-col sm:flex-row gap-3 justify-center">
+              <button
+                onClick={() => window.print()}
+                className="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-xl border border-slate-200 text-xs font-bold text-slate-700 hover:bg-slate-50 transition-colors"
+              >
+                <Printer className="w-4 h-4" />
+                Print Confirmation
+              </button>
+              <Link
+                to="/services"
+                className="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-xl bg-blue-600 text-white text-xs font-bold hover:bg-blue-700 transition-colors shadow"
+              >
+                Browse More Services
+              </Link>
+            </div>
+          </div>
+        ) : (
+          <form onSubmit={handleSubmit(onSubmit)} className="grid grid-cols-1 lg:grid-cols-12 gap-8 my-6">
+            <div className="lg:col-span-8 space-y-6">
+              {submitError && (
+                <div className="p-4 bg-red-50 border border-red-200 rounded-2xl flex items-center gap-3 text-xs text-red-700">
+                  <AlertCircle className="w-5 h-5 text-red-600 shrink-0" />
+                  <span>{submitError}</span>
+                </div>
+              )}
+
+              <div className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-5">
+                <div className="flex items-center gap-3 pb-3 border-b border-slate-100">
+                  <span className="w-7 h-7 rounded-full bg-blue-600 text-white font-black text-xs flex items-center justify-center">
+                    1
+                  </span>
+                  <h3 className="text-lg font-bold text-slate-900">Contact Information</h3>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label className="text-[11px] font-bold text-slate-700 uppercase tracking-wider block mb-1.5">
+                      Full Name *
+                    </label>
+                    <input
+                      type="text"
+                      placeholder="e.g. Alexandra Chen"
+                      {...register("customer_name")}
+                      className={`w-full px-3.5 py-2.5 text-xs rounded-xl border bg-slate-50/50 focus:bg-white focus:outline-none focus:ring-2 ${
+                        errors.customer_name ? "border-red-400 ring-red-400" : "border-slate-200 focus:ring-blue-600"
+                      }`}
+                    />
+                    {errors.customer_name && (
+                      <p className="text-[10px] text-red-500 mt-1">{errors.customer_name.message}</p>
+                    )}
+                  </div>
+
+                  <div>
+                    <label className="text-[11px] font-bold text-slate-700 uppercase tracking-wider block mb-1.5">
+                      Email Address *
+                    </label>
+                    <input
+                      type="email"
+                      placeholder="alex.chen@studio.com"
+                      {...register("customer_email")}
+                      className={`w-full px-3.5 py-2.5 text-xs rounded-xl border bg-slate-50/50 focus:bg-white focus:outline-none focus:ring-2 ${
+                        errors.customer_email ? "border-red-400 ring-red-400" : "border-slate-200 focus:ring-blue-600"
+                      }`}
+                    />
+                    {errors.customer_email && (
+                      <p className="text-[10px] text-red-500 mt-1">{errors.customer_email.message}</p>
+                    )}
+                  </div>
+
+                  <div>
+                    <label className="text-[11px] font-bold text-slate-700 uppercase tracking-wider block mb-1.5">
+                      Phone Number *
+                    </label>
+                    <input
+                      type="tel"
+                      placeholder="+61 400 123 456"
+                      {...register("customer_phone")}
+                      className={`w-full px-3.5 py-2.5 text-xs rounded-xl border bg-slate-50/50 focus:bg-white focus:outline-none focus:ring-2 ${
+                        errors.customer_phone ? "border-red-400 ring-red-400" : "border-slate-200 focus:ring-blue-600"
+                      }`}
+                    />
+                    {errors.customer_phone && (
+                      <p className="text-[10px] text-red-500 mt-1">{errors.customer_phone.message}</p>
+                    )}
+                  </div>
+
+                  <div>
+                    <label className="text-[11px] font-bold text-slate-700 uppercase tracking-wider block mb-1.5">
+                      Company / Organization (Optional)
+                    </label>
+                    <input
+                      type="text"
+                      placeholder="e.g. Chen Studio Design"
+                      {...register("company_name")}
+                      className="w-full px-3.5 py-2.5 text-xs rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-600"
+                    />
+                  </div>
+                </div>
+              </div>
+
+              <div className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-5">
+                <div className="flex items-center gap-3 pb-3 border-b border-slate-100">
+                  <span className="w-7 h-7 rounded-full bg-blue-600 text-white font-black text-xs flex items-center justify-center">
+                    2
+                  </span>
+                  <h3 className="text-lg font-bold text-slate-900">Printing Requirements</h3>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label className="text-[11px] font-bold text-slate-700 uppercase tracking-wider block mb-1.5">
+                      Product / Service *
+                    </label>
+                    <select
+                      {...register("service_name")}
+                      onChange={(e) => {
+                        const name = e.target.value;
+                        setValue("service_name", name);
+                        const match = services.find((s) => s.name === name);
+                        if (match) setValue("service_id", match.id);
+                      }}
+                      className="w-full px-3.5 py-2.5 text-xs rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-600 text-slate-800"
+                    >
+                      {services.map((svc) => (
+                        <option key={svc.id} value={svc.name}>
+                          {svc.name}
+                        </option>
+                      ))}
+                      <option value="Custom Bespoke Printing">Other Custom Printing Job</option>
+                    </select>
+                  </div>
+
+                  <div>
+                    <label className="text-[11px] font-bold text-slate-700 uppercase tracking-wider block mb-1.5">
+                      Quantity Required
+                    </label>
+                    <input
+                      type="number"
+                      placeholder="e.g. 250"
+                      {...register("quantity")}
+                      className="w-full px-3.5 py-2.5 text-xs rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-600"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="text-[11px] font-bold text-slate-700 uppercase tracking-wider block mb-1.5">
+                      Paper Stock / Material
+                    </label>
+                    <input
+                      type="text"
+                      placeholder="e.g. 16pt Matte, 18pt Gloss, 100gsm Bond"
+                      {...register("material_option")}
+                      className="w-full px-3.5 py-2.5 text-xs rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-600"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="text-[11px] font-bold text-slate-700 uppercase tracking-wider block mb-1.5">
+                      Printing Sides
+                    </label>
+                    <select
+                      {...register("printing_sides")}
+                      className="w-full px-3.5 py-2.5 text-xs rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-600 text-slate-800"
+                    >
+                      <option value="double_sided">Double-Sided (Both Sides Print)</option>
+                      <option value="single_sided">Single-Sided (Front Side Only)</option>
+                      <option value="custom">Custom Multi-Page Book / Folder</option>
+                    </select>
+                  </div>
+
+                  <div>
+                    <label className="text-[11px] font-bold text-slate-700 uppercase tracking-wider block mb-1.5">
+                      Custom Dimensions (Width × Height)
+                    </label>
+                    <div className="flex gap-2">
+                      <input
+                        type="number"
+                        placeholder="Width"
+                        {...register("width")}
+                        className="w-1/2 px-3 py-2 text-xs rounded-xl border border-slate-200 bg-slate-50/50"
+                      />
+                      <input
+                        type="number"
+                        placeholder="Height"
+                        {...register("height")}
+                        className="w-1/2 px-3 py-2 text-xs rounded-xl border border-slate-200 bg-slate-50/50"
+                      />
+                      <select
+                        {...register("measurement_unit")}
+                        className="px-2 py-2 text-xs rounded-xl border border-slate-200 bg-slate-50/50"
+                      >
+                        <option value="mm">mm</option>
+                        <option value="cm">cm</option>
+                        <option value="in">in</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div>
+                    <label className="text-[11px] font-bold text-slate-700 uppercase tracking-wider block mb-1.5">
+                      Colour Preference
+                    </label>
+                    <select
+                      {...register("colour_preference")}
+                      className="w-full px-3.5 py-2.5 text-xs rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-600"
+                    >
+                      <option value="Full Colour CMYK">Full Colour CMYK</option>
+                      <option value="Black & White">Black & White / Greyscale</option>
+                      <option value="Pantone Spot Colour">Pantone Spot Colour(s)</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div className="pt-3">
+                  <label className="text-[11px] font-bold text-slate-700 uppercase tracking-wider block mb-2">
+                    Finishing Options & Treatments
+                  </label>
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
+                    {[
+                      "Matte Lamination",
+                      "Gloss Lamination",
+                      "Soft Touch Velvet",
+                      "Spot UV Varnish",
+                      "Gold/Silver Foil",
+                      "Embossing",
+                      "Machine Folded",
+                      "Rounded Corners",
+                    ].map((finish) => {
+                      const isChecked = watchFinishing.includes(finish);
+                      return (
+                        <button
+                          key={finish}
+                          type="button"
+                          onClick={() => toggleFinishing(finish)}
+                          className={`p-2.5 rounded-xl border text-center transition-all ${
+                            isChecked
+                              ? "border-blue-600 bg-blue-50/80 text-blue-800 font-bold ring-1 ring-blue-600"
+                              : "border-slate-200 hover:border-slate-300 text-slate-700"
+                          }`}
+                        >
+                          {finish}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              </div>
+
+              <div className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-5">
+                <div className="flex items-center gap-3 pb-3 border-b border-slate-100">
+                  <span className="w-7 h-7 rounded-full bg-blue-600 text-white font-black text-xs flex items-center justify-center">
+                    3
+                  </span>
+                  <h3 className="text-lg font-bold text-slate-900">Artwork & Fulfilment</h3>
+                </div>
+
+                <div>
+                  <label className="text-[11px] font-bold text-slate-700 uppercase tracking-wider block mb-1.5">
+                    Attach Artwork / Reference Documents (Optional)
+                  </label>
+                  <p className="text-[11px] text-slate-500 mb-3">
+                    Upload your PDF, AI, PSD, EPS, TIFF, or PNG files (max 20MB per file, up to 5 files).
+                  </p>
+
+                  <div className="border-2 border-dashed border-slate-300 hover:border-blue-500 rounded-2xl p-6 text-center bg-slate-50/60 transition-colors relative">
+                    <input
+                      type="file"
+                      multiple
+                      accept=".pdf,.png,.jpg,.jpeg,.webp,.svg,.eps,.ai,.psd,.tiff"
+                      onChange={handleFileUpload}
+                      disabled={isUploading}
+                      className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
+                    />
+                    <UploadCloud className="w-8 h-8 text-blue-600 mx-auto mb-2" />
+                    <span className="text-xs font-bold text-slate-800 block">
+                      {isUploading ? "Uploading & Checking File..." : "Click or drag artwork files to upload"}
+                    </span>
+                    <span className="text-[10px] text-slate-400 mt-0.5 block">
+                      Automatic bleed & resolution check will be performed by prepress
+                    </span>
+                  </div>
+
+                  {uploadError && (
+                    <p className="text-xs text-red-500 mt-2 font-medium">⚠️ {uploadError}</p>
+                  )}
+
+                  {uploadedFiles.length > 0 && (
+                    <div className="mt-4 space-y-2">
+                      <span className="text-[11px] font-bold text-slate-600 uppercase">
+                        Attached Files ({uploadedFiles.length}):
+                      </span>
+                      {uploadedFiles.map((f) => (
+                        <div
+                          key={f.assetId}
+                          className="flex items-center justify-between p-2.5 rounded-xl bg-slate-100 border border-slate-200 text-xs text-slate-800"
+                        >
+                          <div className="flex items-center gap-2 overflow-hidden">
+                            <FileText className="w-4 h-4 text-blue-600 shrink-0" />
+                            <span className="truncate max-w-xs font-medium">{f.originalFilename}</span>
+                            <span className="text-[10px] text-slate-400">({formatBytes(f.sizeBytes)})</span>
+                          </div>
+                          <button
+                            type="button"
+                            onClick={() => removeFile(f.assetId)}
+                            className="p-1 text-slate-400 hover:text-red-500 transition-colors"
+                          >
+                            <X className="w-4 h-4" />
+                          </button>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                  <div>
+                    <label className="text-[11px] font-bold text-slate-700 uppercase tracking-wider block mb-1.5">
+                      Preferred Completion Date (Optional)
+                    </label>
+                    <input
+                      type="date"
+                      {...register("preferred_completion_date")}
+                      className="w-full px-3.5 py-2.5 text-xs rounded-xl border border-slate-200 bg-slate-50/50"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="text-[11px] font-bold text-slate-700 uppercase tracking-wider block mb-1.5">
+                      Fulfilment Preference
+                    </label>
+                    <select
+                      {...register("fulfilment_preference")}
+                      className="w-full px-3.5 py-2.5 text-xs rounded-xl border border-slate-200 bg-slate-50/50"
+                    >
+                      <option value="Standard Australia-Wide Delivery">Standard Courier Delivery (Free over $50)</option>
+                      <option value="Express Courier Delivery">Express Courier Delivery</option>
+                      <option value="Sydney Store Pickup">Sydney Workshop Collection</option>
+                      <option value="Melbourne Store Pickup">Melbourne Workshop Collection</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div>
+                  <label className="text-[11px] font-bold text-slate-700 uppercase tracking-wider block mb-1.5">
+                    Additional Requirements or Custom Notes
+                  </label>
+                  <textarea
+                    rows={3}
+                    placeholder="Tell us about special die-lines, split deliveries, target event dates, or specific colour tolerances..."
+                    {...register("additional_requirements")}
+                    className="w-full px-3.5 py-2 text-xs rounded-xl border border-slate-200 bg-slate-50/50"
+                  />
+                </div>
+
+                <div className="pt-2">
+                  <label className="flex items-start gap-2.5 cursor-pointer">
+                    <input
+                      type="checkbox"
+                      {...register("privacy_acknowledged")}
+                      className="mt-0.5 rounded text-blue-600 focus:ring-blue-500"
+                    />
+                    <span className="text-xs text-slate-600">
+                      I acknowledge the{" "}
+                      <Link to="/privacy-policy" target="_blank" className="text-blue-600 underline">
+                        Idea Print Privacy Policy
+                      </Link>{" "}
+                      and confirm my details are accurate for receiving this quotation.
+                    </span>
+                  </label>
+                  {errors.privacy_acknowledged && (
+                    <p className="text-[10px] text-red-500 mt-1">{errors.privacy_acknowledged.message}</p>
+                  )}
+                </div>
+              </div>
+            </div>
+
+            <div className="lg:col-span-4">
+              <div className="sticky top-28 bg-white rounded-3xl p-6 sm:p-7 border border-slate-200 shadow-xl space-y-5">
+                <div className="flex items-center justify-between pb-3 border-b border-slate-100">
+                  <h4 className="text-base font-bold text-slate-900">Quote Summary</h4>
+                  <span className="text-[11px] font-semibold text-blue-600 bg-blue-50 px-2 py-0.5 rounded-full">
+                    No Payment Required
+                  </span>
+                </div>
+
+                <div className="p-3 bg-slate-50 rounded-2xl border border-slate-100 space-y-1 text-xs">
+                  <div className="font-bold text-slate-900">{watchServiceName || "Custom Print Service"}</div>
+                  <div className="text-slate-500 text-[11px]">
+                    Quantity: <strong>{watchQty || "250"}</strong> · {watchStock || "Standard"}
+                  </div>
+                </div>
+
+                <div className="p-3 bg-amber-50/70 border border-amber-200/80 rounded-2xl flex items-start gap-2 text-xs text-amber-900">
+                  <Eye className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
+                  <div>
+                    <strong className="block text-[11px]">Free Soft Proof Included</strong>
+                    <span className="text-[10px] text-amber-800 leading-snug block">
+                      Our prepress team will email you a digital soft proof within 1 hour before printing.
+                    </span>
+                  </div>
+                </div>
+
+                <div className="space-y-2 text-xs text-slate-600 border-t border-slate-100 pt-3">
+                  <div className="flex justify-between">
+                    <span>Artwork Files:</span>
+                    <span className="font-semibold text-slate-900">
+                      {uploadedFiles.length > 0 ? `${uploadedFiles.length} file(s) attached` : "To be supplied"}
+                    </span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span>Prepress Inspection:</span>
+                    <span className="font-semibold text-emerald-600">FREE</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span>Standard Shipping:</span>
+                    <span className="font-semibold text-emerald-600">FREE (Orders $50+)</span>
+                  </div>
+                </div>
+
+                <button
+                  type="submit"
+                  disabled={isSubmitting || isUploading}
+                  className="w-full py-4 rounded-2xl bg-blue-600 hover:bg-blue-700 disabled:opacity-60 text-white font-bold text-sm shadow-xl hover:shadow-2xl transition-all glow-blue flex items-center justify-center gap-2 group cursor-pointer"
+                >
+                  <Sparkles className="w-4 h-4 text-amber-300 group-hover:scale-110 transition-transform" />
+                  {isSubmitting ? "Submitting Quote Request..." : "Submit Quote Request"}
+                </button>
+
+                <div className="space-y-2 text-[11px] text-slate-400 text-center pt-2">
+                  <div className="flex items-center justify-center gap-1.5 text-slate-500 font-medium">
+                    <ShieldCheck className="w-4 h-4 text-emerald-600" />
+                    256-bit SSL encrypted · Your data is always safe
+                  </div>
+                  <p className="text-[10px]">
+                    This is a formal quotation request. You will receive an itemized estimate with no obligation to purchase.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </form>
+        )}
+      </div>
+    </div>
+  );
+}
