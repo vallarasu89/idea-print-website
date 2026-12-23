@@ -6,6 +6,17 @@ import { PageMeta } from "@/components/seo/PageMeta";
 import { PrintProductCard } from "@/components/common/PrintProductCard";
 import { useGetPublicServicesQuery, useGetPublicCategoriesQuery } from "@/store/api/public-api";
 
+const getServiceImage = (slug: string) => {
+  if (slug.includes("card")) return "/images/business-cards.jpg";
+  if (slug.includes("flyer") || slug.includes("brochure")) return "/images/flyers-brochures.jpg";
+  if (slug.includes("banner") || slug.includes("poster")) return "/images/banners-posters.jpg";
+  if (slug.includes("sticker") || slug.includes("label")) return "/images/stickers-labels.jpg";
+  if (slug.includes("packaging") || slug.includes("box")) return "/images/categories/packaging.svg";
+  if (slug.includes("tumbler") || slug.includes("merch") || slug.includes("promo")) return "/images/promotional.jpg";
+  if (slug.includes("letterhead")) return "/images/categories/letterheads.svg";
+  return "/images/business-cards.jpg";
+};
+
 const FALLBACK_CATEGORIES = [
   { id: "c1", name: "Business Cards", slug: "business-cards" },
   { id: "c2", name: "Flyers & Brochures", slug: "flyers-brochures" },
@@ -286,7 +297,7 @@ export default function ServicesPage() {
                 key={service.id}
                 title={service.name}
                 specs={service.short_description || service.description || "Premium print finish with customized stock and specifications."}
-                image={service.cover_image_url || "/images/business-cards.jpg"}
+                image={getServiceImage(service.slug)}
                 price={service.indicative_price_text || "From $18.99"}
                 ratingCount={service.rating_count || "1.2k"}
                 badge={service.is_bestseller || service.is_featured ? "🔥 BESTSELLER" : undefined}
