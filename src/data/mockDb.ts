@@ -287,6 +287,40 @@ interface MockDbState {
   media: MediaAsset[];
 }
 
+const SEED_QUOTES: QuoteRequest[] = [
+  {
+    id: "q-demo-1",
+    reference_number: "IP-2026-6FHZB",
+    customer_name: "Sarah Mitchell",
+    customer_email: "sarah@studiomitchell.com.au",
+    customer_phone: "+61 412 345 678",
+    company_name: "Studio Mitchell Design",
+    service_name_snapshot: "16pt Matte Business Cards",
+    quantity: 500,
+    material_option: "16pt Matte",
+    printing_sides: "double_sided",
+    colour_preference: "Full Colour CMYK",
+    finishing_options: ["Matte Lamination", "Spot UV Varnish"],
+    fulfilment_preference: "Standard Australia-Wide Delivery",
+    status: "confirmed",
+    order_type: "order",
+    payment_method: "bank_transfer",
+    payment_reference: "UTR9081726354",
+    payment_receipt_filename: "bank-receipt-500cards.pdf",
+    payment_amount: 49.99,
+    email_verified: true,
+    delivery_address: {
+      street: "42 Collins Street",
+      venue_or_apt: "Suite 8",
+      city: "Melbourne",
+      state: "VIC",
+      postcode: "3000",
+    },
+    created_at: new Date(Date.now() - 86400000 * 2).toISOString(),
+    updated_at: new Date(Date.now() - 86400000).toISOString(),
+  },
+];
+
 function loadState(): MockDbState {
   if (typeof window !== "undefined") {
     try {
@@ -300,7 +334,7 @@ function loadState(): MockDbState {
     categories: SEED_CATEGORIES,
     services: SEED_SERVICES,
     testimonials: SEED_TESTIMONIALS,
-    quotes: [],
+    quotes: SEED_QUOTES,
     enquiries: [],
     media: [],
   };
@@ -448,14 +482,15 @@ export async function handleMockPublicRequest(url: string, method = "GET", body?
     };
   }
 
-  // Submit quote request
+  // Submit quote request or direct checkout order
   if (pathPart === "/public/quote-requests" && method === "POST") {
     const ref = generateRef();
+    const isOrder = body.order_type === "order";
     const quote: QuoteRequest = {
       id: crypto.randomUUID ? crypto.randomUUID() : `quote-${Date.now()}`,
       reference_number: ref,
       customer_name: body.customer_name,
-      customer_email: body.customer_email,
+      customer_email: (body.customer_email || "").toLowerCase(),
       customer_phone: body.customer_phone,
       company_name: body.company_name || null,
       service_id: body.service_id || null,
@@ -471,7 +506,14 @@ export async function handleMockPublicRequest(url: string, method = "GET", body?
       preferred_completion_date: body.preferred_completion_date || null,
       fulfilment_preference: body.fulfilment_preference || null,
       additional_requirements: body.additional_requirements || null,
-      status: "new",
+      status: isOrder ? "paid" : "new",
+      order_type: isOrder ? "order" : "quote",
+      delivery_address: body.delivery_address || null,
+      payment_method: body.payment_method || null,
+      payment_reference: body.payment_reference || null,
+      payment_receipt_filename: body.payment_receipt_filename || null,
+      payment_amount: body.payment_amount ?? null,
+      email_verified: Boolean(body.email_verified),
       created_at: new Date().toISOString(),
       updated_at: new Date().toISOString(),
     };
@@ -480,11 +522,29 @@ export async function handleMockPublicRequest(url: string, method = "GET", body?
     return {
       data: {
         success: true,
-        message: `Quote request ${ref} submitted successfully`,
+        message: isOrder
+          ? `Order ${ref} submitted & payment proof received`
+          : `Quote request ${ref} submitted successfully`,
         data: quote,
         meta: {},
       },
     };
+  }
+
+  // Passwordless customer lookup by email or phone (/public/my-orders?query=...)
+  if (pathPart === "/public/my-orders" && method === "GET") {
+    const q = (params.get("query") || "").trim().toLowerCase();
+    if (!q) {
+      return { data: { success: true, message: "OK", data: [], meta: {} } };
+    }
+    const cleanQ = q.replace(/\s+/g, "");
+    const matches = state.quotes.filter((item) => {
+      const emailMatch = (item.customer_email || "").toLowerCase() === q;
+      const phoneMatch = (item.customer_phone || "").replace(/\s+/g, "").toLowerCase().includes(cleanQ);
+      const refMatch = (item.reference_number || "").toLowerCase() === q;
+      return emailMatch || phoneMatch || refMatch;
+    });
+    return { data: { success: true, message: "OK", data: matches, meta: {} } };
   }
 
   // Submit contact enquiry

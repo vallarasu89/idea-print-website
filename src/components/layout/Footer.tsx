@@ -92,6 +92,16 @@ export function Footer() {
                 </Link>
               </li>
               <li>
+                <Link to="/my-orders" className="hover:text-blue-400 transition-colors">
+                  My Orders & Tracking
+                </Link>
+              </li>
+              <li>
+                <Link to="/checkout" className="hover:text-blue-400 transition-colors">
+                  Order & Pay Online
+                </Link>
+              </li>
+              <li>
                 <Link to="/request-a-quote" className="hover:text-blue-400 transition-colors">
                   Request a Quote
                 </Link>

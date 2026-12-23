@@ -110,6 +110,12 @@ export const publicApi = baseApi.injectEndpoints({
       }),
       invalidatesTags: [{ type: "Media", id: "LIST" }],
     }),
+
+    lookupMyOrders: builder.query<any[], string>({
+      query: (query) => `/public/my-orders?query=${encodeURIComponent(query)}`,
+      transformResponse: (response: ApiResponse<any[]>) => response.data,
+      providesTags: [{ type: "QuoteRequest", id: "LIST" }],
+    }),
   }),
 });
 
@@ -122,4 +128,5 @@ export const {
   useSubmitQuoteRequestMutation,
   useSubmitContactEnquiryMutation,
   useUploadArtworkMutation,
+  useLazyLookupMyOrdersQuery,
 } = publicApi;

@@ -48,6 +48,19 @@ export default function ServiceDetailPage() {
     return <NotFoundPage />;
   }
 
+  const handleOrderNow = () => {
+    const query = new URLSearchParams({
+      serviceId: service.id,
+      serviceName: service.name,
+      size: selectedSize,
+      stock: selectedStock,
+      quantity: selectedQty,
+      turnaround: selectedTurnaround,
+    }).toString();
+
+    navigate(`/checkout?${query}`);
+  };
+
   const handleStartQuote = () => {
     const query = new URLSearchParams({
       serviceId: service.id,
@@ -524,14 +537,24 @@ export default function ServiceDetailPage() {
                 </div>
               </div>
 
-              <button
-                type="button"
-                onClick={handleStartQuote}
-                className="w-full py-4 px-6 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm shadow-xl hover:shadow-2xl transition-all glow-blue flex items-center justify-center gap-2 group cursor-pointer"
-              >
-                <Sparkles className="w-4 h-4 text-amber-300 group-hover:scale-110 transition-transform" />
-                Request a Quote with These Specs
-              </button>
+              <div className="space-y-2.5">
+                <button
+                  type="button"
+                  onClick={handleOrderNow}
+                  className="w-full py-4 px-6 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm shadow-xl hover:shadow-2xl transition-all glow-blue flex items-center justify-center gap-2 group cursor-pointer"
+                >
+                  <Sparkles className="w-4 h-4 text-amber-300 group-hover:scale-110 transition-transform" />
+                  Order & Pay Now
+                </button>
+
+                <button
+                  type="button"
+                  onClick={handleStartQuote}
+                  className="w-full py-3 px-6 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs transition-all flex items-center justify-center gap-2 cursor-pointer"
+                >
+                  Request a Custom Quote
+                </button>
+              </div>
 
               <div className="pt-2 flex items-center justify-center gap-4 text-[11px] text-slate-500">
                 <span className="flex items-center gap-1">

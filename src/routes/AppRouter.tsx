@@ -15,6 +15,8 @@ const ContactPage = lazy(() => import("@/pages/ContactPage"));
 const FileGuidelinesPage = lazy(() => import("@/pages/FileGuidelinesPage"));
 const PrivacyPolicyPage = lazy(() => import("@/pages/PrivacyPolicyPage"));
 const TermsPage = lazy(() => import("@/pages/TermsPage"));
+const CheckoutPage = lazy(() => import("@/pages/CheckoutPage"));
+const MyOrdersPage = lazy(() => import("@/pages/MyOrdersPage"));
 const NotFoundPage = lazy(() => import("@/pages/NotFoundPage"));
 
 function ScrollToTop() {
@@ -53,6 +55,8 @@ export function AppRouter() {
             <Route path="/file-guidelines" element={<FileGuidelinesPage />} />
             <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
             <Route path="/terms" element={<TermsPage />} />
+            <Route path="/checkout" element={<CheckoutPage />} />
+            <Route path="/my-orders" element={<MyOrdersPage />} />
           </Route>
 
           <Route path="*" element={<NotFoundPage />} />

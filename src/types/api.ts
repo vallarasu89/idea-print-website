@@ -105,10 +105,24 @@ export interface QuoteRequest {
   preferred_completion_date?: string | null;
   fulfilment_preference?: string | null;
   additional_requirements?: string | null;
-  status: "new" | "under_review" | "awaiting_customer" | "responded" | "closed" | "spam";
+  status: "new" | "under_review" | "awaiting_customer" | "responded" | "closed" | "spam" | "paid" | "confirmed";
   admin_notes?: string | null;
   assigned_admin_id?: string | null;
   attachments?: MediaAsset[];
+  order_type?: "quote" | "order";
+  delivery_address?: {
+    street?: string;
+    venue_or_apt?: string;
+    city?: string;
+    state?: string;
+    postcode?: string;
+    notes?: string;
+  } | null;
+  payment_method?: "bank_transfer" | "upi_qr" | null;
+  payment_reference?: string | null;
+  payment_receipt_filename?: string | null;
+  payment_amount?: number | null;
+  email_verified?: boolean;
   created_at?: string;
   updated_at?: string;
 }
