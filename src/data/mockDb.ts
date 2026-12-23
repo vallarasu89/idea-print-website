@@ -301,7 +301,7 @@ const SEED_QUOTES: QuoteRequest[] = [
     printing_sides: "double_sided",
     colour_preference: "Full Colour CMYK",
     finishing_options: ["Matte Lamination", "Spot UV Varnish"],
-    fulfilment_preference: "Standard Australia-Wide Delivery",
+    fulfilment_preference: "Standard Nationwide Delivery",
     status: "confirmed",
     order_type: "order",
     payment_method: "bank_transfer",

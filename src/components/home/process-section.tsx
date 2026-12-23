@@ -28,7 +28,7 @@ export function ProcessSection() {
       step: "04",
       icon: Truck,
       title: "Fast Production & Delivery",
-      desc: "Printed with precision offset & digital presses, carefully packed, and dispatched Australia-wide.",
+      desc: "Printed with precision offset & digital presses, carefully packed, and dispatched Nationwide.",
     },
   ];
 

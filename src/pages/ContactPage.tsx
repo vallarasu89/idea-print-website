@@ -42,7 +42,7 @@ export default function ContactPage() {
   return (
     <div className="bg-slate-50 min-h-screen py-8">
       <PageMeta
-        title="Contact Us | Idea Print Australia"
+        title="Contact Us | Idea Print USA"
         description="Contact Idea Print's Houston & Austin print consultants for custom paper stocks, rush timelines, or special finishing enquiries."
         canonicalPath="/contact"
       />
@@ -177,7 +177,7 @@ export default function ContactPage() {
                   </div>
                   <div>
                     <strong className="block text-slate-900 text-xs">Telephone</strong>
-                    <span>(713) 555-0192 (Toll Free Australia-Wide)</span>
+                    <span>(713) 555-0192 (Toll Free Nationwide)</span>
                   </div>
                 </div>
 

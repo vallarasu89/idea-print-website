@@ -49,7 +49,7 @@ export default function MyOrdersPage() {
   return (
     <div className="bg-slate-50 min-h-screen py-8">
       <PageMeta
-        title="My Orders & Quotes | Idea Print Australia"
+        title="My Orders & Quotes | Idea Print USA"
         description="Look up your commercial print orders and quote requests passwordlessly using your email address, mobile number, or reference ID."
         canonicalPath="/my-orders"
       />

@@ -14,7 +14,7 @@ export function Footer() {
           <div className="lg:col-span-2 space-y-4 pr-4">
             <Logo isDark={true} />
             <p className="text-sm text-slate-400 max-w-sm leading-relaxed">
-              Premium quality printing for businesses and creatives across Australia. Fast turnaround, vivid offset & digital colours, and guaranteed satisfaction — every single time.
+              Premium quality printing for businesses and creatives across USA. Fast turnaround, vivid offset & digital colours, and guaranteed satisfaction — every single time.
             </p>
 
             <div className="space-y-2 text-xs text-slate-400 pt-2">
@@ -154,7 +154,7 @@ export function Footer() {
         </div>
 
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-4">
-          <p>© 2026 Idea Print Australia. All rights reserved. ABN 12 345 678 901.</p>
+          <p>© 2026 Idea Print USA. All rights reserved. ABN 12 345 678 901.</p>
           <div className="flex gap-6">
             <Link to="/privacy-policy" className="hover:text-slate-400">Privacy Policy</Link>
             <Link to="/terms" className="hover:text-slate-400">Terms of Service</Link>

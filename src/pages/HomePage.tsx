@@ -10,9 +10,9 @@ import { CtaBanner } from "@/components/home/cta-banner";
 const HOME_JSON_LD = {
   "@context": "https://schema.org",
   "@type": "LocalBusiness",
-  name: "Idea Print Australia",
+  name: "Idea Print USA",
   description:
-    "Commercial printing services in Australia. Business cards, flyers, banners, stickers, packaging, and stationery with vivid CMYK offset & digital printing.",
+    "Commercial printing services in USA. Business cards, flyers, banners, stickers, packaging, and stationery with vivid CMYK offset & digital printing.",
   telephone: "(713) 555-0192",
   email: "quotes@ideaprint.com",
   address: {
@@ -29,8 +29,8 @@ export default function HomePage() {
   return (
     <>
       <PageMeta
-        title="Idea Print — Commercial & Creative Printing Services Australia"
-        description="Australia's premier commercial printing services. Business cards, flyers, banners, stickers, packaging, and stationery with vivid CMYK offset & digital printing."
+        title="Idea Print — Commercial & Creative Printing Services USA"
+        description="USA's premier commercial printing services. Business cards, flyers, banners, stickers, packaging, and stationery with vivid CMYK offset & digital printing."
         canonicalPath="/"
         jsonLd={HOME_JSON_LD}
       />

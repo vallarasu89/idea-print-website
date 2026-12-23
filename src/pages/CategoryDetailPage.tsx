@@ -223,11 +223,11 @@ export default function CategoryDetailPage() {
   return (
     <div className="bg-slate-50 min-h-screen py-8">
       <PageMeta
-        title={category.meta_title || `${category.name} | Idea Print Australia`}
+        title={category.meta_title || `${category.name} | Idea Print USA`}
         description={
           category.meta_description ||
           category.short_description ||
-          `Explore ${category.name} printing services at Idea Print Australia.`
+          `Explore ${category.name} printing services at Idea Print USA.`
         }
         canonicalPath={`/categories/${category.slug}`}
       />

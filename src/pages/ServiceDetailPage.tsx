@@ -114,11 +114,11 @@ export default function ServiceDetailPage() {
   return (
     <div className="bg-slate-50 min-h-screen py-8">
       <PageMeta
-        title={service.meta_title || `${service.name} | Idea Print Australia`}
+        title={service.meta_title || `${service.name} | Idea Print USA`}
         description={
           service.meta_description ||
           service.short_description ||
-          `Request a custom commercial printing quote for ${service.name} at Idea Print Australia.`
+          `Request a custom commercial printing quote for ${service.name} at Idea Print USA.`
         }
         canonicalPath={`/services/${service.slug}`}
       />

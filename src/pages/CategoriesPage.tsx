@@ -10,7 +10,7 @@ export default function CategoriesPage() {
   return (
     <div className="bg-slate-50 min-h-screen py-8">
       <PageMeta
-        title="Print Service Categories | Idea Print Australia"
+        title="Print Service Categories | Idea Print USA"
         description="Browse our specialized commercial print departments: business cards, flyers, banners, stickers, packaging, letterheads, and promotional merch."
         canonicalPath="/categories"
       />

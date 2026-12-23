@@ -122,7 +122,7 @@ export default function TermsPage() {
             <div className="flex items-center gap-3">
               <ShieldCheck className="w-6 h-6 text-emerald-600" />
               <span className="text-xs text-slate-500">
-                Adheres to Australian Graphic Arts Industry Standard Practices (BCA & PrintNet Australia).
+                Adheres to USAn Graphic Arts Industry Standard Practices (BCA & PrintNet USA).
               </span>
             </div>
             <Link

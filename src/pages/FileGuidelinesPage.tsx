@@ -7,7 +7,7 @@ export default function FileGuidelinesPage() {
   return (
     <div className="bg-slate-50 min-h-screen py-8">
       <PageMeta
-        title="File Preparation Guidelines | Idea Print Australia"
+        title="File Preparation Guidelines | Idea Print USA"
         description="Commercial prepress artwork preparation guidelines: 3mm bleed, safe zone, CMYK colour space, 300 DPI resolution, and font outlining."
         canonicalPath="/file-guidelines"
       />

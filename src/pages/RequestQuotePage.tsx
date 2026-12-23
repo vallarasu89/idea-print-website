@@ -174,7 +174,7 @@ export default function RequestQuotePage() {
   return (
     <div className="bg-slate-50 min-h-screen py-8">
       <PageMeta
-        title="Request a Quote | Idea Print Australia"
+        title="Request a Quote | Idea Print USA"
         description="Submit your commercial print specifications and upload artwork for a fast, obligation-free quotation and free digital soft proof."
         canonicalPath="/request-a-quote"
       />
@@ -627,7 +627,7 @@ export default function RequestQuotePage() {
                       {...register("fulfilment_preference")}
                       className="w-full px-3.5 py-2.5 text-xs rounded-xl border border-slate-200 bg-slate-50/50"
                     >
-                      <option value="Standard Australia-Wide Delivery">Standard Courier Delivery (Free over $50)</option>
+                      <option value="Standard Nationwide Delivery">Standard Courier Delivery (Free over $50)</option>
                       <option value="Express Courier Delivery">Express Courier Delivery</option>
                       <option value="Houston Store Pickup">Houston Workshop Collection</option>
                       <option value="Austin Store Pickup">Austin Workshop Collection</option>

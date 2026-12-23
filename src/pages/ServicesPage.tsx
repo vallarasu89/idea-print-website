@@ -189,7 +189,7 @@ export default function ServicesPage() {
   return (
     <div className="bg-slate-50 min-h-screen py-8">
       <PageMeta
-        title="Printing Services Catalogue | Idea Print Australia"
+        title="Printing Services Catalogue | Idea Print USA"
         description="Explore our comprehensive range of commercial, corporate, and creative print products. Select any service to customize options and request a quote."
         canonicalPath="/services"
       />

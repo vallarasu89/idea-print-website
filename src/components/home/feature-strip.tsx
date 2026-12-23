@@ -11,7 +11,7 @@ export function FeatureStrip() {
     {
       icon: Truck,
       iconColor: "text-blue-500 bg-blue-50",
-      title: "Fast Delivery Australia-Wide",
+      title: "Fast Delivery Nationwide",
       desc: "Same-day dispatch on orders approved before 12 PM",
     },
     {

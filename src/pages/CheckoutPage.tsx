@@ -158,7 +158,7 @@ export default function CheckoutPage() {
         printing_sides: "double_sided",
         colour_preference: "Full Colour CMYK",
         finishing_options: [size, turnaround],
-        fulfilment_preference: "Standard Australia-Wide Delivery",
+        fulfilment_preference: "Standard Nationwide Delivery",
         additional_requirements: deliveryNotes || undefined,
         delivery_address: {
           street,
@@ -186,7 +186,7 @@ export default function CheckoutPage() {
   return (
     <div className="bg-slate-50 min-h-screen py-8">
       <PageMeta
-        title="Checkout & Payment | Idea Print Australia"
+        title="Checkout & Payment | Idea Print USA"
         description="Complete your commercial print order with delivery details, email verification, and secure bank transfer or PayID / UPI payment."
         canonicalPath="/checkout"
       />
@@ -592,7 +592,7 @@ export default function CheckoutPage() {
                     </div>
                     <div className="flex justify-between">
                       <span className="text-slate-500">Account Holder:</span>
-                      <span className="font-semibold text-slate-900">Idea Print Australia Pty Ltd</span>
+                      <span className="font-semibold text-slate-900">Idea Print USA Pty Ltd</span>
                     </div>
                     <div className="flex justify-between items-center">
                       <span className="text-slate-500">BSB / Branch:</span>
@@ -729,7 +729,7 @@ export default function CheckoutPage() {
                     <span className="font-semibold text-emerald-600">Included ($0)</span>
                   </div>
                   <div className="flex justify-between">
-                    <span>Australia-Wide Shipping:</span>
+                    <span>Nationwide Shipping:</span>
                     <span className="font-semibold text-emerald-600">FREE</span>
                   </div>
                   <div className="border-t border-slate-200 pt-3 mt-2 flex justify-between text-base font-black text-slate-900">

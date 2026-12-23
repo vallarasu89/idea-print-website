@@ -7,7 +7,7 @@ export default function AboutPage() {
   return (
     <div className="bg-slate-50 min-h-screen py-8">
       <PageMeta
-        title="About Us | Idea Print Commercial Printing Australia"
+        title="About Us | Idea Print Commercial Printing USA"
         description="Learn about Idea Print's Heidelberg offset presses, HP Indigo digital presses, FSC-certified sustainable stocks, and prepress hubs in Houston & Austin."
         canonicalPath="/about"
       />
@@ -23,7 +23,7 @@ export default function AboutPage() {
               Crafting Print That Makes Brands Unforgettable
             </h1>
             <p className="text-sm sm:text-base text-slate-300 mt-4 leading-relaxed">
-              Founded by passionate printcraft artisans and graphic designers, Idea Print bridges the gap between digital creativity and tangible, tactile paper craft across Australia.
+              Founded by passionate printcraft artisans and graphic designers, Idea Print bridges the gap between digital creativity and tangible, tactile paper craft across USA.
             </p>
           </div>
         </div>
@@ -64,7 +64,7 @@ export default function AboutPage() {
           <div className="max-w-xl space-y-2">
             <h3 className="text-2xl font-black text-slate-900">Dual Production Hubs in Houston & Austin</h3>
             <p className="text-xs text-slate-500 leading-relaxed">
-              With production hubs strategically located on the east coast, we offer prompt courier dispatch and local click-and-collect across metropolitan and regional Australia.
+              With production hubs strategically located on the east coast, we offer prompt courier dispatch and local click-and-collect across metropolitan and regional USA.
             </p>
           </div>
 

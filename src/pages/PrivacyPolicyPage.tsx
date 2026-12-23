@@ -5,8 +5,8 @@ export default function PrivacyPolicyPage() {
   return (
     <div className="bg-slate-50 min-h-screen py-8">
       <PageMeta
-        title="Privacy Policy | Idea Print Australia"
-        description="Privacy policy for Idea Print Australia covering customer contact data, private artwork file storage, and data retention."
+        title="Privacy Policy | Idea Print USA"
+        description="Privacy policy for Idea Print USA covering customer contact data, private artwork file storage, and data retention."
         canonicalPath="/privacy-policy"
       />
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -18,7 +18,7 @@ export default function PrivacyPolicyPage() {
               Privacy Policy
             </h1>
             <p className="text-slate-400 text-[11px] mt-1">
-              Last updated: October 2026 · Idea Print Australia (ABN 12 345 678 901)
+              Last updated: October 2026 · Idea Print USA (ABN 12 345 678 901)
             </p>
           </div>
 
@@ -46,7 +46,7 @@ export default function PrivacyPolicyPage() {
           <section className="space-y-2">
             <h2 className="text-sm font-bold text-slate-900">4. Contacting Customer Care</h2>
             <p>
-              For privacy enquiries or to exercise data access rights, please contact our Privacy Officer at quotes@ideaprint.com or write to Idea Print Australia, Level 4, 120 Design District, Houston TX 2000.
+              For privacy enquiries or to exercise data access rights, please contact our Privacy Officer at quotes@ideaprint.com or write to Idea Print USA, Level 4, 120 Design District, Houston TX 2000.
             </p>
           </section>
         </div>
