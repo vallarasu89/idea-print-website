@@ -120,23 +120,23 @@ export default function ServiceDetailPage() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 mt-6">
           <div className="lg:col-span-7 space-y-8">
             <div className="relative bg-white rounded-3xl p-8 border border-slate-200 shadow-sm overflow-hidden flex flex-col items-center justify-center min-h-[380px]">
-              <div className="absolute top-4 left-4 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-semibold">
+              <div className="absolute top-4 left-4 z-10 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-semibold">
                 <span className="w-2 h-2 rounded-full bg-slate-400"></span>
                 Matte Finish & Offset CMYK
               </div>
 
-              <div className="relative w-72 sm:w-96 h-56 sm:h-64 my-6 flex items-center justify-center">
+              <div className="relative w-full max-w-md h-64 sm:h-72 my-6 flex items-center justify-center overflow-hidden rounded-2xl">
                 <OptimizedImage
                   src={service.cover_image_url || "/images/products/matte-cards.svg"}
                   alt={service.name}
                   width={380}
                   height={260}
-                  className="rounded-2xl object-contain drop-shadow-2xl"
+                  className="w-full h-full rounded-2xl object-contain drop-shadow-2xl"
                   priority
                 />
               </div>
 
-              <div className="absolute bottom-4 right-4 inline-flex items-center gap-1 text-[11px] font-semibold text-slate-500 bg-slate-100/90 px-3 py-1.5 rounded-full">
+              <div className="absolute bottom-4 right-4 z-10 inline-flex items-center gap-1 text-[11px] font-semibold text-slate-500 bg-slate-100/90 px-3 py-1.5 rounded-full">
                 🔍 300 DPI Vector CMYK Specimen
               </div>
             </div>
@@ -604,13 +604,13 @@ export default function ServiceDetailPage() {
                   to={`/services/${rel.slug}`}
                   className="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm hover:shadow-md transition-all group flex flex-col justify-between"
                 >
-                  <div className="relative h-36 bg-slate-100 rounded-xl p-4 flex items-center justify-center mb-4">
+                  <div className="relative h-36 bg-slate-100 rounded-xl overflow-hidden flex items-center justify-center mb-4">
                     <OptimizedImage
-                      src={rel.cover_image_url || "/images/products/matte-cards.svg"}
+                      src={getFallbackImage(rel.slug)}
                       alt={rel.name}
-                      width={120}
-                      height={90}
-                      className="object-contain group-hover:scale-105 transition-transform"
+                      width={240}
+                      height={160}
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform"
                     />
                   </div>
                   <div>
