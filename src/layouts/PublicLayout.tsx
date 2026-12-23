@@ -1,7 +1,7 @@
 import { Outlet } from "react-router-dom";
 import { AnnouncementBar } from "@/components/layout/announcement-bar";
 import { Navbar } from "@/components/layout/Navbar";
-import { Footer } from "@/components/layout/footer";
+import { Footer } from "@/components/layout/Footer";
 
 export function PublicLayout() {
   return (
