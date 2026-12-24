@@ -1,7 +1,5 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Star } from 'lucide-react';
-import { QuoteButton } from './QuoteButton';
 
 export interface PrintProductCardProps {
   title: string;
@@ -25,7 +23,10 @@ export const PrintProductCard: React.FC<PrintProductCardProps> = ({
   quoteTo = '/request-a-quote',
 }) => {
   return (
-    <div className="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col group">
+    <Link
+      to={detailsTo}
+      className="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-xl hover:border-[#0284c7] transition-all duration-300 flex flex-col group cursor-pointer"
+    >
       {/* Image Header */}
       <div className="relative h-48 bg-slate-900 overflow-hidden">
         <img
@@ -47,16 +48,6 @@ export const PrintProductCard: React.FC<PrintProductCardProps> = ({
             {title}
           </h3>
           <p className="text-xs text-slate-500 mt-1 line-clamp-1">{specs}</p>
-
-          {/* Rating */}
-          <div className="flex items-center gap-1.5 mt-2.5">
-            <div className="flex items-center gap-0.5 text-[#0284c7]">
-              {[...Array(5)].map((_, i) => (
-                <Star key={i} className="w-3.5 h-3.5 fill-current" />
-              ))}
-            </div>
-            <span className="text-xs font-medium text-slate-500">({ratingCount})</span>
-          </div>
         </div>
 
         {/* Price & Actions */}
@@ -66,17 +57,11 @@ export const PrintProductCard: React.FC<PrintProductCardProps> = ({
             <span className="text-sm font-extrabold text-slate-900">{price}</span>
           </div>
 
-          <div className="grid grid-cols-2 gap-2.5">
-            <Link
-              to={detailsTo}
-              className="inline-flex items-center justify-center py-2 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold transition-colors"
-            >
-              Details
-            </Link>
-            <QuoteButton to={quoteTo} label="Quote" />
-          </div>
+          <span className="w-full py-2.5 inline-flex items-center justify-center gap-1.5 px-4 rounded-xl bg-[#0284c7] group-hover:bg-[#0369a1] text-white text-xs font-bold transition-colors shadow-sm">
+            View Details &amp; Quote
+          </span>
         </div>
       </div>
-    </div>
+    </Link>
   );
 };

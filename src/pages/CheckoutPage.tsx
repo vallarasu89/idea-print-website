@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 import { Breadcrumbs } from "@/components/layout/breadcrumb";
 import { PageMeta } from "@/components/seo/PageMeta";
+import { SearchableSelect } from "@/components/common/SearchableSelect";
 import {
   useGetPublicServicesQuery,
   useSubmitQuoteRequestMutation,
@@ -130,18 +131,22 @@ export default function CheckoutPage() {
 
     if (!street.trim() || !city.trim() || !postcode.trim()) {
       setErrorMsg("Please complete your delivery street address, city, and postcode.");
+      window.scrollTo({ top: 0, behavior: "smooth" });
       return;
     }
     if (!fullName.trim() || !phone.trim() || !email.trim()) {
       setErrorMsg("Please fill in your full name, phone number, and email address.");
+      window.scrollTo({ top: 0, behavior: "smooth" });
       return;
     }
     if (!emailVerified) {
       setErrorMsg("Please verify your email address before placing your order.");
+      window.scrollTo({ top: 0, behavior: "smooth" });
       return;
     }
     if (!paymentRef.trim()) {
       setErrorMsg("Please enter your Bank / UPI Transaction Reference ID.");
+      window.scrollTo({ top: 0, behavior: "smooth" });
       return;
     }
 
@@ -212,7 +217,7 @@ export default function CheckoutPage() {
               <span className="text-xs text-slate-400 font-bold uppercase tracking-wider block mb-1">
                 Order Reference Number
               </span>
-              <div className="text-2xl font-black text-blue-600 tracking-wider flex items-center justify-center gap-3">
+              <div className="text-2xl font-black text-[#0284c7] tracking-wider flex items-center justify-center gap-3">
                 {orderSuccess.reference_number}
                 <button
                   type="button"
@@ -232,7 +237,7 @@ export default function CheckoutPage() {
             <div className="flex flex-col sm:flex-row gap-3 justify-center">
               <Link
                 to={`/my-orders?query=${encodeURIComponent(orderSuccess.customer_email)}`}
-                className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shadow"
+                className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-[#0284c7] hover:bg-[#0369a1] text-white text-xs font-bold shadow"
               >
                 Track in My Orders →
               </Link>
@@ -257,7 +262,7 @@ export default function CheckoutPage() {
               {/* STEP 1: Confirmed Service & Specs */}
               <div className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-4">
                 <div className="flex items-center gap-3 pb-3 border-b border-slate-100">
-                  <span className="w-7 h-7 rounded-full bg-blue-600 text-white font-black text-xs flex items-center justify-center">
+                  <span className="w-7 h-7 rounded-full bg-[#0284c7] text-white font-black text-xs flex items-center justify-center">
                     1
                   </span>
                   <h2 className="text-lg font-bold text-slate-900">Confirmed Print Service & Specs</h2>
@@ -268,38 +273,45 @@ export default function CheckoutPage() {
                     <label className="text-[11px] font-bold text-slate-700 uppercase block mb-1">
                       Print Product
                     </label>
-                    <select
+                    <SearchableSelect
                       value={serviceName}
-                      onChange={(e) => {
-                        setServiceName(e.target.value);
-                        const found = services.find((s) => s.name === e.target.value);
+                      onChange={(val) => {
+                        setServiceName(val);
+                        const found = services.find((s) => s.name === val);
                         if (found) setServiceId(found.id);
                       }}
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 font-semibold text-slate-900"
-                    >
-                      {services.length === 0 && <option value={serviceName}>{serviceName}</option>}
-                      {services.map((s) => (
-                        <option key={s.id} value={s.name}>
-                          {s.name}
-                        </option>
-                      ))}
-                    </select>
+                      placeholder="Select print product..."
+                      searchPlaceholder="Search print products..."
+                      options={
+                        services.length > 0
+                          ? services.map((s) => ({ value: s.name, label: s.name }))
+                          : [
+                              { value: serviceName, label: serviceName },
+                              { value: "16pt Matte Business Cards", label: "16pt Matte Business Cards" },
+                              { value: "A5 Full Colour Flyers", label: "A5 Full Colour Flyers" },
+                              { value: "Vinyl Outdoor Banners", label: "Vinyl Outdoor Banners" },
+                              { value: "Custom Die-Cut Stickers", label: "Custom Die-Cut Stickers" },
+                            ]
+                      }
+                    />
                   </div>
 
                   <div>
                     <label className="text-[11px] font-bold text-slate-700 uppercase block mb-1">
                       Quantity
                     </label>
-                    <select
-                      value={quantity}
-                      onChange={(e) => setQuantity(Number(e.target.value))}
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 font-semibold text-slate-900"
-                    >
-                      <option value={100}>100 units</option>
-                      <option value={250}>250 units</option>
-                      <option value={500}>500 units</option>
-                      <option value={1000}>1,000 units</option>
-                    </select>
+                    <SearchableSelect
+                      value={String(quantity)}
+                      onChange={(val) => setQuantity(Number(val))}
+                      placeholder="Select quantity..."
+                      searchPlaceholder="Search quantity..."
+                      options={[
+                        { value: "100", label: "100 units" },
+                        { value: "250", label: "250 units" },
+                        { value: "500", label: "500 units" },
+                        { value: "1000", label: "1,000 units" },
+                      ]}
+                    />
                   </div>
 
                   <div>
@@ -323,16 +335,19 @@ export default function CheckoutPage() {
                         type="text"
                         value={stock}
                         onChange={(e) => setStock(e.target.value)}
-                        className="w-2/3 px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50"
+                        className="w-3/5 px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50"
                       />
-                      <select
+                      <SearchableSelect
                         value={turnaround}
-                        onChange={(e) => setTurnaround(e.target.value)}
-                        className="w-1/3 px-2 py-2.5 rounded-xl border border-slate-200 bg-slate-50 font-semibold"
-                      >
-                        <option value="Standard">Standard</option>
-                        <option value="Rush">Rush (+$25)</option>
-                      </select>
+                        onChange={(val) => setTurnaround(val)}
+                        placeholder="Turnaround..."
+                        searchPlaceholder="Search..."
+                        className="w-2/5"
+                        options={[
+                          { value: "Standard", label: "Standard" },
+                          { value: "Rush", label: "Rush (+$25)" },
+                        ]}
+                      />
                     </div>
                   </div>
                 </div>
@@ -341,18 +356,18 @@ export default function CheckoutPage() {
               {/* STEP 2: Delivery Address */}
               <div className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-4">
                 <div className="flex items-center gap-3 pb-3 border-b border-slate-100">
-                  <span className="w-7 h-7 rounded-full bg-blue-600 text-white font-black text-xs flex items-center justify-center">
+                  <span className="w-7 h-7 rounded-full bg-[#0284c7] text-white font-black text-xs flex items-center justify-center">
                     2
                   </span>
                   <h2 className="text-lg font-bold text-slate-900 flex items-center gap-2">
-                    <MapPin className="w-4 h-4 text-blue-600" /> Delivery / Shipping Address
+                    <MapPin className="w-4 h-4 text-[#0284c7]" /> Delivery / Shipping Address
                   </h2>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
                   <div className="sm:col-span-2">
                     <label className="text-[11px] font-bold text-slate-700 uppercase block mb-1">
-                      Street Address *
+                      Street Address <span className="text-red-500">*</span>
                     </label>
                     <input
                       type="text"
@@ -360,7 +375,7 @@ export default function CheckoutPage() {
                       placeholder="120 Design District Rd"
                       value={street}
                       onChange={(e) => setStreet(e.target.value)}
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-600"
+                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0284c7]"
                     />
                   </div>
 
@@ -373,13 +388,13 @@ export default function CheckoutPage() {
                       placeholder="Level 4, Studio B"
                       value={venueOrApt}
                       onChange={(e) => setVenueOrApt(e.target.value)}
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50/50"
+                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white focus:outline-none focus:border-[#0284c7] focus:ring-1 focus:ring-[#0284c7]"
                     />
                   </div>
 
                   <div>
                     <label className="text-[11px] font-bold text-slate-700 uppercase block mb-1">
-                      City / Suburb *
+                      City <span className="text-red-500">*</span>
                     </label>
                     <input
                       type="text"
@@ -387,30 +402,29 @@ export default function CheckoutPage() {
                       placeholder="Houston"
                       value={city}
                       onChange={(e) => setCity(e.target.value)}
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50/50"
+                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white focus:outline-none focus:border-[#0284c7] focus:ring-1 focus:ring-[#0284c7]"
                     />
                   </div>
 
                   <div className="grid grid-cols-2 gap-3">
                     <div>
                       <label className="text-[11px] font-bold text-slate-700 uppercase block mb-1">
-                        State *
+                        State <span className="text-red-500">*</span>
                       </label>
-                      <select
+                      <SearchableSelect
                         value={stateCode}
-                        onChange={(e) => setStateCode(e.target.value)}
-                        className="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50/50"
-                      >
-                        {["TX", "TX", "QLD", "WA", "SA", "TAS", "ACT", "NT"].map((st) => (
-                          <option key={st} value={st}>
-                            {st}
-                          </option>
-                        ))}
-                      </select>
+                        onChange={(val) => setStateCode(val)}
+                        placeholder="Select state..."
+                        searchPlaceholder="Search US state..."
+                        options={[
+                          "TX", "CA", "NY", "FL", "IL", "PA", "OH", "GA", "NC", "MI",
+                          "NJ", "VA", "WA", "AZ", "MA", "TN", "IN", "MO", "MD", "CO",
+                        ].map((st) => ({ value: st, label: st }))}
+                      />
                     </div>
                     <div>
                       <label className="text-[11px] font-bold text-slate-700 uppercase block mb-1">
-                        Postcode *
+                        Postcode <span className="text-red-500">*</span>
                       </label>
                       <input
                         type="text"
@@ -442,7 +456,7 @@ export default function CheckoutPage() {
               <div className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-4">
                 <div className="flex items-center justify-between pb-3 border-b border-slate-100">
                   <div className="flex items-center gap-3">
-                    <span className="w-7 h-7 rounded-full bg-blue-600 text-white font-black text-xs flex items-center justify-center">
+                    <span className="w-7 h-7 rounded-full bg-[#0284c7] text-white font-black text-xs flex items-center justify-center">
                       3
                     </span>
                     <h2 className="text-lg font-bold text-slate-900">Contact & Email Verification</h2>
@@ -461,7 +475,7 @@ export default function CheckoutPage() {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
                   <div>
                     <label className="text-[11px] font-bold text-slate-700 uppercase block mb-1">
-                      Full Name *
+                      Full Name <span className="text-red-500">*</span>
                     </label>
                     <input
                       type="text"
@@ -469,27 +483,28 @@ export default function CheckoutPage() {
                       placeholder="Sarah Mitchell"
                       value={fullName}
                       onChange={(e) => setFullName(e.target.value)}
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50/50"
+                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white focus:outline-none focus:border-[#0284c7] focus:ring-1 focus:ring-[#0284c7]"
                     />
                   </div>
 
                   <div>
                     <label className="text-[11px] font-bold text-slate-700 uppercase block mb-1">
-                      Mobile / Phone Number *
+                      Mobile / Phone Number <span className="text-red-500">*</span>
                     </label>
                     <input
                       type="tel"
+                      inputMode="numeric"
                       required
-                      placeholder="+61 412 345 678"
+                      placeholder="(713) 555-0192"
                       value={phone}
-                      onChange={(e) => setPhone(e.target.value)}
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50/50"
+                      onChange={(e) => setPhone(e.target.value.replace(/\D/g, ""))}
+                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white focus:outline-none focus:border-[#0284c7] focus:ring-1 focus:ring-[#0284c7]"
                     />
                   </div>
 
                   <div className="sm:col-span-2">
                     <label className="text-[11px] font-bold text-slate-700 uppercase block mb-1">
-                      Email Address *
+                      Email Address <span className="text-red-500">*</span>
                     </label>
                     <div className="flex gap-2">
                       <div className="relative flex-1">
@@ -510,7 +525,7 @@ export default function CheckoutPage() {
                         type="button"
                         onClick={handleStartEmailVerify}
                         disabled={emailVerified}
-                        className="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-blue-600 disabled:bg-emerald-600 text-white font-bold text-xs transition-colors shrink-0"
+                        className="px-4 py-2.5 rounded-xl bg-[#0284c7] hover:bg-[#0369a1] disabled:bg-emerald-600 text-white font-bold text-xs transition-colors shrink-0"
                       >
                         {emailVerified ? "Verified ✓" : "Verify"}
                       </button>
@@ -530,7 +545,7 @@ export default function CheckoutPage() {
                         <button
                           type="button"
                           onClick={handleConfirmOtp}
-                          className="px-4 py-1.5 rounded-lg bg-blue-600 text-white text-xs font-bold hover:bg-blue-700"
+                          className="px-4 py-1.5 rounded-lg bg-[#0284c7] text-white text-xs font-bold hover:bg-[#0369a1]"
                         >
                           Confirm Code
                         </button>
@@ -543,7 +558,7 @@ export default function CheckoutPage() {
               {/* STEP 4: Payment Selection & Proof */}
               <div className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-5">
                 <div className="flex items-center gap-3 pb-3 border-b border-slate-100">
-                  <span className="w-7 h-7 rounded-full bg-blue-600 text-white font-black text-xs flex items-center justify-center">
+                  <span className="w-7 h-7 rounded-full bg-[#0284c7] text-white font-black text-xs flex items-center justify-center">
                     4
                   </span>
                   <h2 className="text-lg font-bold text-slate-900">Payment Selection & Receipt</h2>
@@ -555,11 +570,11 @@ export default function CheckoutPage() {
                     onClick={() => setPaymentMethod("bank_transfer")}
                     className={`p-4 rounded-2xl border text-left transition-all flex items-start gap-3 ${
                       paymentMethod === "bank_transfer"
-                        ? "border-blue-600 bg-blue-50/60 ring-1 ring-blue-600"
+                        ? "border-[#0284c7] bg-blue-50/60 ring-1 ring-[#0284c7]"
                         : "border-slate-200 hover:border-slate-300"
                     }`}
                   >
-                    <Building2 className="w-5 h-5 text-blue-600 shrink-0 mt-0.5" />
+                    <Building2 className="w-5 h-5 text-[#0284c7] shrink-0 mt-0.5" />
                     <div>
                       <div className="text-xs font-bold text-slate-900">Corporate Bank Transfer</div>
                       <div className="text-[11px] text-slate-500">EFT / NEFT / RTGS / Instant Pay</div>
@@ -571,7 +586,7 @@ export default function CheckoutPage() {
                     onClick={() => setPaymentMethod("upi_qr")}
                     className={`p-4 rounded-2xl border text-left transition-all flex items-start gap-3 ${
                       paymentMethod === "upi_qr"
-                        ? "border-blue-600 bg-blue-50/60 ring-1 ring-blue-600"
+                        ? "border-[#0284c7] bg-blue-50/60 ring-1 ring-[#0284c7]"
                         : "border-slate-200 hover:border-slate-300"
                     }`}
                   >
@@ -588,20 +603,20 @@ export default function CheckoutPage() {
                     <div className="font-bold text-slate-900 mb-1">Bank Account Details</div>
                     <div className="flex justify-between">
                       <span className="text-slate-500">Bank Name:</span>
-                      <span className="font-semibold text-slate-900">Commonwealth Bank (Business)</span>
+                      <span className="font-semibold text-slate-900">Chase Business Banking</span>
                     </div>
                     <div className="flex justify-between">
                       <span className="text-slate-500">Account Holder:</span>
-                      <span className="font-semibold text-slate-900">Idea Print USA Pty Ltd</span>
+                      <span className="font-semibold text-slate-900">Idea Print USA LLC</span>
                     </div>
                     <div className="flex justify-between items-center">
-                      <span className="text-slate-500">BSB / Branch:</span>
+                      <span className="text-slate-500">Routing (ABA):</span>
                       <button
                         type="button"
-                        onClick={() => handleCopy("bsb", "062-000")}
-                        className="inline-flex items-center gap-1.5 font-mono font-bold text-blue-600 hover:underline"
+                        onClick={() => handleCopy("bsb", "021000021")}
+                        className="inline-flex items-center gap-1.5 font-mono font-bold text-[#0284c7] hover:underline"
                       >
-                        062-000 <Copy className="w-3 h-3" />
+                        021000021 <Copy className="w-3 h-3" />
                         {copiedKey === "bsb" && <span className="text-emerald-600 text-[10px]">Copied</span>}
                       </button>
                     </div>
@@ -610,7 +625,7 @@ export default function CheckoutPage() {
                       <button
                         type="button"
                         onClick={() => handleCopy("acc", "10458821")}
-                        className="inline-flex items-center gap-1.5 font-mono font-bold text-blue-600 hover:underline"
+                        className="inline-flex items-center gap-1.5 font-mono font-bold text-[#0284c7] hover:underline"
                       >
                         1045 8821 <Copy className="w-3 h-3" />
                         {copiedKey === "acc" && <span className="text-emerald-600 text-[10px]">Copied</span>}
@@ -632,7 +647,7 @@ export default function CheckoutPage() {
                         <button
                           type="button"
                           onClick={() => handleCopy("upi", "ideaprint@payid")}
-                          className="inline-flex items-center gap-1.5 font-mono font-bold text-blue-600 hover:underline"
+                          className="inline-flex items-center gap-1.5 font-mono font-bold text-[#0284c7] hover:underline"
                         >
                           ideaprint@payid <Copy className="w-3 h-3" />
                           {copiedKey === "upi" && <span className="text-emerald-600 text-[10px]">Copied</span>}
@@ -671,7 +686,7 @@ export default function CheckoutPage() {
                         disabled={isUploading}
                         className="absolute inset-0 opacity-0 cursor-pointer"
                       />
-                      <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-600">
+                      <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0284c7]">
                         <UploadCloud className="w-4 h-4" />
                         {isUploading ? "Uploading..." : "Upload Payment Receipt"}
                       </span>
@@ -679,7 +694,7 @@ export default function CheckoutPage() {
                     {receiptFile && (
                       <div className="mt-2 flex items-center justify-between text-[11px] bg-slate-100 px-2.5 py-1.5 rounded-lg">
                         <span className="flex items-center gap-1 truncate">
-                          <FileText className="w-3.5 h-3.5 text-blue-600" />
+                          <FileText className="w-3.5 h-3.5 text-[#0284c7]" />
                           {receiptFile.originalFilename} ({formatBytes(receiptFile.sizeBytes)})
                         </span>
                         <button type="button" onClick={() => setReceiptFile(null)} className="text-slate-400 hover:text-red-500">
@@ -704,7 +719,7 @@ export default function CheckoutPage() {
 
                 <div className="p-3.5 bg-slate-50 rounded-2xl border border-slate-100 space-y-1 text-xs">
                   <div className="font-bold text-slate-900 flex items-center gap-1.5">
-                    <Printer className="w-3.5 h-3.5 text-blue-600" /> {serviceName}
+                    <Printer className="w-3.5 h-3.5 text-[#0284c7]" /> {serviceName}
                   </div>
                   <div className="text-slate-500 text-[11px]">
                     {quantity} units · {stock} · {size}
@@ -734,14 +749,14 @@ export default function CheckoutPage() {
                   </div>
                   <div className="border-t border-slate-200 pt-3 mt-2 flex justify-between text-base font-black text-slate-900">
                     <span>Total Payable:</span>
-                    <span className="text-blue-600">${totalAmount.toFixed(2)}</span>
+                    <span className="text-[#0284c7]">${totalAmount.toFixed(2)}</span>
                   </div>
                 </div>
 
                 <button
                   type="submit"
                   disabled={isSubmitting || isUploading}
-                  className="w-full py-4 rounded-2xl bg-blue-600 hover:bg-blue-700 disabled:opacity-60 text-white font-bold text-sm shadow-xl transition-all glow-blue flex items-center justify-center gap-2 cursor-pointer"
+                  className="w-full py-4 rounded-2xl bg-[#0284c7] hover:bg-[#0369a1] disabled:opacity-60 text-white font-bold text-sm shadow-xl transition-all glow-blue flex items-center justify-center gap-2 cursor-pointer"
                 >
                   {emailVerified ? (
                     <>

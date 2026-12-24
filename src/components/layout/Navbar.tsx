@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import {
   Search,
@@ -19,6 +19,16 @@ export function Navbar() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const [categoriesOpen, setCategoriesOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 20);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  const isTransparent = pathname === "/" && !scrolled;
 
   const { data: categories = [] } = useGetPublicCategoriesQuery();
 
@@ -72,11 +82,11 @@ export function Navbar() {
               </Link>
 
               {categoriesOpen && categories.length > 0 && (
-                <div className="absolute top-full left-0 pt-2.5 w-[560px] z-50">
-                  <div className="bg-white rounded-2xl shadow-2xl shadow-slate-900/10 border border-slate-200/80 overflow-hidden">
-                    <div className="px-4 py-2.5 bg-slate-50/80 border-b border-slate-100 flex items-center justify-between">
-                      <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider flex items-center gap-1.5">
-                        <Layers className="w-3.5 h-3.5 text-[#0284c7]" />
+                <div className="absolute top-full left-0 pt-2.5 w-[580px] z-50">
+                  <div className="bg-[#0a0f1f] text-white rounded-2xl shadow-2xl shadow-slate-950/50 border border-slate-800 overflow-hidden">
+                    <div className="px-4 py-3 bg-slate-900/90 border-b border-slate-800 flex items-center justify-between">
+                      <span className="text-[11px] font-bold text-sky-400 uppercase tracking-wider flex items-center gap-1.5">
+                        <Layers className="w-3.5 h-3.5 text-sky-400" />
                         Print Categories
                       </span>
                       <span className="text-[11px] text-slate-400">
@@ -84,15 +94,15 @@ export function Navbar() {
                       </span>
                     </div>
 
-                    <div className="p-2.5 grid grid-cols-2 gap-1.5">
+                    <div className="p-3 grid grid-cols-2 gap-2">
                       {categories.map((cat) => (
                         <Link
                           key={cat.id}
                           to={`/categories/${cat.slug}`}
                           onClick={() => setCategoriesOpen(false)}
-                          className="group flex items-center gap-3 p-2 rounded-xl hover:bg-sky-50/70 border border-transparent hover:border-sky-100 transition-all"
+                          className="group flex items-center gap-3 p-2.5 rounded-xl bg-slate-900/50 hover:bg-[#0284c7]/20 border border-slate-800/80 hover:border-[#0284c7] transition-all"
                         >
-                          <div className="w-11 h-11 rounded-lg bg-slate-50 border border-slate-200/70 overflow-hidden flex-shrink-0 flex items-center justify-center p-1 group-hover:bg-white group-hover:border-sky-200 transition-colors">
+                          <div className="w-11 h-11 rounded-lg bg-slate-950 border border-slate-800 overflow-hidden flex-shrink-0 flex items-center justify-center p-1 group-hover:border-[#0284c7] transition-colors">
                             {cat.image_url ? (
                               <img
                                 src={cat.image_url}
@@ -101,15 +111,15 @@ export function Navbar() {
                                 loading="lazy"
                               />
                             ) : (
-                              <Layers className="w-5 h-5 text-slate-400" />
+                              <Layers className="w-5 h-5 text-sky-400" />
                             )}
                           </div>
                           <div className="min-w-0 flex-1">
-                            <div className="text-[13px] font-semibold text-slate-800 group-hover:text-[#0284c7] truncate transition-colors">
+                            <div className="text-[13px] font-semibold text-white group-hover:text-sky-300 truncate transition-colors">
                               {cat.name}
                             </div>
                             {cat.short_description && (
-                              <div className="text-[11px] text-slate-500 truncate">
+                              <div className="text-[11px] text-slate-400 truncate">
                                 {cat.short_description}
                               </div>
                             )}

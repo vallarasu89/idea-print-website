@@ -14,18 +14,16 @@ export default function FileGuidelinesPage() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <Breadcrumbs items={[{ label: "File Preparation Guidelines" }]} />
 
-        <div className="my-8 rounded-3xl bg-[#0b101d] text-white p-8 sm:p-12 relative overflow-hidden shadow-xl border border-slate-800">
-          <div className="max-w-2xl relative z-10">
-            <span className="px-3 py-1 rounded-full bg-blue-500/20 text-cyan-400 text-xs font-bold uppercase tracking-wider">
-              PREPRESS STANDARDS
-            </span>
-            <h1 className="text-3xl sm:text-4xl font-black tracking-tight mt-3">
-              Artwork Preparation Guidelines
-            </h1>
-            <p className="text-sm text-slate-300 mt-2 leading-relaxed">
-              Follow our commercial prepress specifications to guarantee that your finished cards, brochures, and packaging look razor-sharp with spot-on colour fidelity.
-            </p>
-          </div>
+        <div className="my-8 text-center max-w-2xl mx-auto">
+          <span className="px-3 py-1 rounded-full bg-[#0284c7]/10 text-[#0284c7] text-xs font-bold uppercase tracking-wider">
+            PREPRESS STANDARDS
+          </span>
+          <h1 className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight mt-3">
+            Artwork Preparation Guidelines
+          </h1>
+          <p className="text-sm text-slate-500 mt-2 leading-relaxed">
+            Follow our commercial prepress specifications to guarantee that your finished cards, brochures, and packaging look razor-sharp with spot-on colour fidelity.
+          </p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">

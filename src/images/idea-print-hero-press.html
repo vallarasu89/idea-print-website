@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Idea Print hero, carousel design</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Bricolage Grotesque',Arial,sans-serif;color:#fff;background:#0a0f1f}
+.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;text-align:center;padding:48px 20px;overflow:hidden;background:radial-gradient(ellipse at 50% 100%,#14306e,#0a0f1f 65%)}
+.top{color:#1ed0ff;font-weight:600}
+h1{font-size:clamp(40px,6.4vw,96px);line-height:1.02;font-weight:800;letter-spacing:-.02em;margin:20px 0;max-width:13em}
+p{color:#cbd5e6;font-size:clamp(16px,1.4vw,20px);line-height:1.6;max-width:40em}
+.btns{display:flex;flex-wrap:wrap;justify-content:center;gap:16px;margin-top:28px}
+button{font:600 17px 'Bricolage Grotesque',Arial,sans-serif;padding:16px 32px;border-radius:10px;border:1px solid #fff5;background:none;color:#fff;cursor:pointer}
+button:first-child{background:#ffd000;border-color:#ffd000;color:#0a0f1f}
+button:focus-visible{outline:3px solid #1ed0ff;outline-offset:3px}
+.scene{width:100%;height:380px;perspective:1300px;margin-top:auto;padding-top:60px}
+.ring{position:relative;width:180px;height:250px;margin:auto;transform-style:preserve-3d;animation:spin 28s linear infinite}
+.scene:hover .ring{animation-play-state:paused}
+.item{position:absolute;inset:0;border-radius:12px;padding:20px;display:flex;flex-direction:column;justify-content:space-between;text-align:left;font-weight:800;font-size:25px;line-height:1.05;color:#0a0f1f;background:var(--c);transform:rotateY(calc(var(--i)*45deg)) translateZ(330px)}
+.item small{font-size:14px;font-weight:600}
+.item i{height:80px;border-radius:50%;width:80px;background:conic-gradient(#06c8ff 33%,#ff3d9a 0 66%,#ffd000 0)}
+@keyframes spin{from{transform:rotateX(-7deg) rotateY(0)}to{transform:rotateX(-7deg) rotateY(-360deg)}}
+@media(prefers-reduced-motion:reduce){.ring{animation:none;transform:rotateX(-7deg)}}
+.hero{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:24px;text-align:left;padding:48px}
+h1{font-size:clamp(40px,4.8vw,80px)}
+.btns{justify-content:flex-start}
+.scene{margin:0;padding-top:135px;height:520px}
+@media(max-width:1300px){.ring{scale:.75}}
+@media(max-width:900px){.hero{grid-template-columns:1fr;padding:40px 20px}.scene{height:380px;padding-top:80px}.ring{scale:.55}}
+.hero{position:relative;isolation:isolate}
+#press{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+</style>
+</head>
+<body>
+<section class="hero">
+  <canvas id="press" aria-hidden="true"></canvas>
+  <div class="copy">
+  <div class="top">United States' #1 online print shop</div>
+  <h1>Print That Makes Your Brand Unforgettable</h1>
+  <p>Premium quality printing for businesses, brands, and creatives. Tell us what you need, share your artwork, and receive a fast, personalized quote from our Austin &amp; Houston prepress teams.</p>
+  <div class="btns"><button>Request a Quote</button><button>Upload Your Design</button></div>
+  </div>
+  <div class="scene">
+    <div class="ring">
+      <div class="item" style="--i:0;--c:#fff">Business cards<i></i><small>From $14.99 / 250 cards</small></div>
+      <div class="item" style="--i:1;--c:#06c8ff">Flyers<i></i><small>16pt premium stock and more</small></div>
+      <div class="item" style="--i:2;--c:#ff6aae">Posters<i></i><small>Big, bold colour</small></div>
+      <div class="item" style="--i:3;--c:#ffd000">Brochures<i></i><small>Folded and finished</small></div>
+      <div class="item" style="--i:4;--c:#fff">Banners<i></i><small>For events and storefronts</small></div>
+      <div class="item" style="--i:5;--c:#ff8a1f">Stickers<i></i><small>Any shape you like</small></div>
+      <div class="item" style="--i:6;--c:#7ee0a8">Packaging<i></i><small>Boxes with your brand</small></div>
+      <div class="item" style="--i:7;--c:#b7a4ff">Postcards<i></i><small>Ready to mail</small></div>
+    </div>
+  </div>
+</section>
+<script>
+(()=>{
+const hero=document.querySelector('.hero'),c=document.getElementById('press'),g=c.getContext('2d');
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let W,H;
+function size(){const r=devicePixelRatio||1;W=hero.clientWidth;H=hero.clientHeight;c.width=W*r;c.height=H*r;g.setTransform(r,0,0,r,0,0);if(still)draw(0)}
+function draw(ms){
+  const t=ms/1000;g.clearRect(0,0,W,H);
+  // two faint, slow ink waves along the bottom
+  ['#06c8ff','#ff3d9a'].forEach((ink,k)=>{
+    g.beginPath();
+    for(let x=-20;x<=W+20;x+=16)g.lineTo(x,H*(.82+k*.07)+Math.sin(x*.004+k*2-t*.25)*28);
+    g.strokeStyle=ink;g.globalAlpha=.07;g.lineWidth=34;g.stroke();
+    g.globalAlpha=.18;g.lineWidth=1.5;g.stroke();
+  });
+  g.globalAlpha=1;
+  if(!still)requestAnimationFrame(draw);
+}
+addEventListener('resize',size);size();if(!still)requestAnimationFrame(draw);
+})();
+</script>
+</body>
+</html>

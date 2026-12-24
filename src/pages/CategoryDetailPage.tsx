@@ -1,8 +1,18 @@
-import { Link, useParams } from "react-router-dom";
-import { Sparkles, Star } from "lucide-react";
+import { useParams } from "react-router-dom";
 import { Breadcrumbs } from "@/components/layout/breadcrumb";
-import { OptimizedImage } from "@/components/ui/optimized-image";
 import { PageMeta } from "@/components/seo/PageMeta";
+import { PrintProductCard } from "@/components/common/PrintProductCard";
+
+const getServiceImage = (slug: string) => {
+  if (slug.includes("card")) return "/images/business-cards.jpg";
+  if (slug.includes("flyer") || slug.includes("brochure")) return "/images/flyers-brochures.jpg";
+  if (slug.includes("banner") || slug.includes("poster")) return "/images/banners-posters.jpg";
+  if (slug.includes("sticker") || slug.includes("label")) return "/images/stickers-labels.jpg";
+  if (slug.includes("packaging") || slug.includes("box")) return "/images/categories/packaging.svg";
+  if (slug.includes("tumbler") || slug.includes("merch") || slug.includes("promo")) return "/images/promotional.jpg";
+  if (slug.includes("letterhead")) return "/images/categories/letterheads.svg";
+  return "/images/business-cards.jpg";
+};
 import { useGetCategoryBySlugQuery } from "@/store/api/public-api";
 import NotFoundPage from "./NotFoundPage";
 
@@ -239,18 +249,16 @@ export default function CategoryDetailPage() {
           ]}
         />
 
-        <div className="my-8 rounded-3xl bg-gradient-to-r from-[#0b101d] to-[#121c38] text-white p-8 sm:p-12 relative overflow-hidden shadow-xl border border-slate-800">
-          <div className="max-w-2xl relative z-10">
-            <span className="px-3 py-1 rounded-full bg-blue-500/20 text-cyan-400 text-xs font-bold uppercase tracking-wider">
-              PRINT CATEGORY
-            </span>
-            <h1 className="text-3xl sm:text-4xl font-black tracking-tight mt-3">
-              {category.name}
-            </h1>
-            <p className="text-sm text-slate-300 mt-2 leading-relaxed">
-              {category.description || category.short_description}
-            </p>
-          </div>
+        <div className="my-8 text-center max-w-2xl mx-auto">
+          <span className="px-3 py-1 rounded-full bg-[#0284c7]/10 text-[#0284c7] text-xs font-bold uppercase tracking-wider">
+            PRINT CATEGORY
+          </span>
+          <h1 className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight mt-3">
+            {category.name}
+          </h1>
+          <p className="text-sm text-slate-500 mt-2 leading-relaxed">
+            {category.description || category.short_description}
+          </p>
         </div>
 
         <div className="mb-12">
@@ -263,54 +271,19 @@ export default function CategoryDetailPage() {
               No published services currently in this category.
             </div>
           ) : (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
               {services.map((svc: any) => (
-                <div
+                <PrintProductCard
                   key={svc.id}
-                  className="bg-white rounded-2xl border border-slate-200 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between overflow-hidden group"
-                >
-                  <div className="relative bg-slate-100 p-6 flex items-center justify-center h-48">
-                    <OptimizedImage
-                      src={svc.cover_image_url || "/images/products/matte-cards.svg"}
-                      alt={svc.name}
-                      width={160}
-                      height={120}
-                      className="object-contain group-hover:scale-105 transition-transform"
-                    />
-                  </div>
-
-                  <div className="p-5 flex-1 flex flex-col justify-between">
-                    <div>
-                      <h3 className="text-base font-bold text-slate-900 group-hover:text-[#0284c7] transition-colors">
-                        {svc.name}
-                      </h3>
-                      <p className="text-xs text-slate-500 mt-1 line-clamp-2">
-                        {svc.short_description || "Custom finishes, stocks, and formats available."}
-                      </p>
-                      <div className="flex items-center gap-1 text-amber-400 mt-2">
-                        {[1, 2, 3, 4, 5].map((s) => (
-                          <Star key={s} className="w-3 h-3 fill-current" />
-                        ))}
-                      </div>
-                    </div>
-
-                    <div className="pt-4 mt-4 border-t border-slate-100 flex items-center gap-2">
-                      <Link
-                        to={`/services/${svc.slug}`}
-                        className="flex-1 py-2 text-center text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-xl transition-colors"
-                      >
-                        Specs
-                      </Link>
-                      <Link
-                        to={`/request-a-quote?serviceId=${svc.id}`}
-                        className="flex-1 py-2 text-center text-xs font-bold text-white bg-[#0284c7] hover:bg-[#0369a1] rounded-xl transition-colors flex items-center justify-center gap-1 shadow-sm"
-                      >
-                        <Sparkles className="w-3.5 h-3.5 text-amber-300" />
-                        Quote
-                      </Link>
-                    </div>
-                  </div>
-                </div>
+                  title={svc.name}
+                  specs={svc.short_description || "Custom finishes, stocks, and formats available."}
+                  image={getServiceImage(svc.slug)}
+                  price={svc.indicative_price_text || "From $14.99"}
+                  ratingCount={svc.rating_count || "1.2k"}
+                  badge={svc.is_bestseller ? "🔥 BESTSELLER" : undefined}
+                  detailsTo={`/services/${svc.slug}`}
+                  quoteTo={`/request-a-quote?serviceId=${svc.id}`}
+                />
               ))}
             </div>
           )}

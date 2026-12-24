@@ -67,7 +67,7 @@ export function CategoryGrid() {
             </div>
             <h2 className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight">
               Everything You Need <br />
-              <span className="text-[#0284c7]">to Print & Impress</span>
+              <span className="text-[#0284c7]">to Print &amp; Impress</span>
             </h2>
           </div>
 
@@ -109,8 +109,8 @@ export function CategoryGrid() {
               <h3 className="text-2xl font-black tracking-tight text-white mt-1 group-hover:text-cyan-400 transition-colors">
                 Business Cards
               </h3>
-              <p className="text-xs text-slate-400 mt-2">
-                16pt & 18pt luxury card stocks, velvet soft-touch, foil accents, and vivid offset CMYK printing.
+              <p className="text-xs text-slate-300 mt-2">
+                16pt &amp; 18pt luxury card stocks, velvet soft-touch, foil accents, and vivid offset CMYK printing.
               </p>
               <div className="mt-4 flex items-center justify-between">
                 <span className="text-xs font-semibold text-slate-300">
@@ -118,7 +118,7 @@ export function CategoryGrid() {
                 </span>
                 <Link
                   to="/categories/business-cards"
-                  className="inline-flex items-center gap-1 text-xs font-bold text-cyan-400 hover:text-cyan-300 transition-colors"
+                  className="text-xs font-bold text-cyan-400 hover:text-cyan-300 inline-flex items-center gap-1"
                 >
                   Explore Cards →
                 </Link>
@@ -126,12 +126,12 @@ export function CategoryGrid() {
             </div>
           </div>
 
-          <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+          <div className="lg:col-span-7 grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-5">
             {secondaryCategories.map((cat, idx) => (
               <Link
                 key={idx}
                 to={`/categories/${cat.slug}`}
-                className={`${cat.bgClass} rounded-2xl p-5 text-white flex flex-col justify-between group border border-slate-800/80 hover:border-slate-600 shadow-md hover:shadow-xl transition-all relative overflow-hidden min-h-[210px]`}
+                className={`${cat.bgClass} rounded-2xl p-4 sm:p-5 text-white flex flex-col justify-between group border border-slate-800/80 hover:border-slate-600 shadow-md hover:shadow-xl transition-all relative overflow-hidden min-h-[165px] sm:min-h-[210px]`}
               >
                 <OptimizedImage
                   src={cat.image}
@@ -158,12 +158,12 @@ export function CategoryGrid() {
                 </div>
 
                 <div className="pt-2 relative z-10 mt-auto">
-                  <h4 className="text-sm font-bold text-white group-hover:text-blue-400 transition-colors">
+                  <h4 className="text-sm font-bold text-white group-hover:text-sky-400 transition-colors">
                     {cat.name}
                   </h4>
                   <div className="flex items-center justify-between mt-2 text-[11px] text-slate-400">
                     <span>{cat.price}</span>
-                    <span className="text-blue-400 group-hover:translate-x-1 transition-transform">
+                    <span className="text-sky-400 group-hover:translate-x-1 transition-transform">
                       →
                     </span>
                   </div>

@@ -29,7 +29,6 @@ export function CtaBanner() {
                 to="/request-a-quote"
                 label="Request a Quote"
                 className="px-8 py-3.5 rounded-full text-sm shadow-xl"
-                iconClassName="w-4 h-4 text-[#ffe600]"
               />
               <Link
                 to="/contact"

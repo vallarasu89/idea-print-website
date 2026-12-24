@@ -355,18 +355,6 @@ export default function ServiceDetailPage() {
                 <h2 className="text-2xl sm:text-3xl font-black text-slate-900 mt-1">
                   {service.name}
                 </h2>
-
-                <div className="flex items-center gap-2 mt-2">
-                  <div className="flex text-amber-400">
-                    {[1, 2, 3, 4, 5].map((s) => (
-                      <Star key={s} className="w-3.5 h-3.5 fill-current" />
-                    ))}
-                  </div>
-                  <span className="text-xs font-bold text-slate-700">4.9</span>
-                  <span className="px-2 py-0.5 rounded-full bg-pink-100 text-pink-700 text-[10px] font-bold">
-                    🔥 Bestseller
-                  </span>
-                </div>
               </div>
 
               <div className="p-3 bg-emerald-50 rounded-xl border border-emerald-200 flex items-center gap-2.5 text-xs text-emerald-900">
@@ -435,7 +423,6 @@ export default function ServiceDetailPage() {
                     { qty: "100", label: "Cards", tag: "" },
                     { qty: "250", label: "Cards", tag: "" },
                     { qty: "500", label: "Cards", tag: "BEST VALUE" },
-                    { qty: "1,000", label: "Cards", tag: "POPULAR" },
                   ].map((q) => (
                     <button
                       key={q.qty}
@@ -443,7 +430,7 @@ export default function ServiceDetailPage() {
                       onClick={() => setSelectedQty(q.qty)}
                       className={`py-2.5 px-2 text-center rounded-xl border transition-all relative ${
                         selectedQty === q.qty
-                          ? "border-[#0284c7] bg-blue-50/80 text-blue-800 font-black shadow-sm ring-1 ring-[#0284c7]"
+                          ? "border-[#0284c7] bg-sky-50/80 text-[#0284c7] font-black shadow-sm ring-1 ring-[#0284c7]"
                           : "border-slate-200 hover:border-slate-300 text-slate-700"
                       }`}
                     >
@@ -456,6 +443,38 @@ export default function ServiceDetailPage() {
                       <div className="text-[10px] text-slate-400">{q.label}</div>
                     </button>
                   ))}
+                  <div
+                    className={`py-2 px-2 text-center rounded-xl border transition-all flex flex-col items-center justify-center ${
+                      !["100", "250", "500"].includes(selectedQty)
+                        ? "border-[#0284c7] bg-sky-50/80 text-[#0284c7] ring-1 ring-[#0284c7]"
+                        : "border-dashed border-slate-300 bg-slate-50/60 hover:border-[#0284c7] hover:bg-sky-50/40 text-slate-700"
+                    }`}
+                  >
+                    {["100", "250", "500"].includes(selectedQty) ? (
+                      <button
+                        type="button"
+                        onClick={() => setSelectedQty("1000")}
+                        className="flex flex-col items-center justify-center w-full cursor-pointer"
+                      >
+                        <span className="w-5 h-5 rounded-full bg-[#0284c7] text-white text-xs font-black flex items-center justify-center mb-0.5">
+                          +
+                        </span>
+                        <span className="text-[10px] text-slate-500 font-semibold">Custom</span>
+                      </button>
+                    ) : (
+                      <div className="flex flex-col items-center w-full">
+                        <input
+                          type="number"
+                          min={1}
+                          autoFocus
+                          value={selectedQty}
+                          onChange={(e) => setSelectedQty(e.target.value || "250")}
+                          className="w-full text-center text-xs font-bold bg-transparent focus:outline-none"
+                        />
+                        <span className="text-[10px] text-slate-400">Custom</span>
+                      </div>
+                    )}
+                  </div>
                 </div>
               </div>
 
@@ -535,7 +554,7 @@ export default function ServiceDetailPage() {
                   onClick={handleOrderNow}
                   className="w-full py-4 px-6 rounded-2xl bg-[#0284c7] hover:bg-[#0369a1] text-white font-bold text-sm shadow-xl hover:shadow-2xl transition-all glow-blue flex items-center justify-center gap-2 group cursor-pointer"
                 >
-                  <Sparkles className="w-4 h-4 text-amber-300 group-hover:scale-110 transition-transform" />
+                  {/* <Sparkles className="w-4 h-4 text-amber-300 group-hover:scale-110 transition-transform" /> */}
                   Order & Pay Now
                 </button>
 

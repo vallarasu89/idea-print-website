@@ -14,18 +14,16 @@ export default function UploadArtworkPage() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <Breadcrumbs items={[{ label: "Upload Artwork" }]} />
 
-        <div className="my-8 rounded-3xl bg-[#0b101d] text-white p-8 sm:p-12 relative overflow-hidden shadow-xl border border-slate-800">
-          <div className="max-w-2xl relative z-10">
-            <span className="px-3 py-1 rounded-full bg-blue-500/20 text-cyan-400 text-xs font-bold uppercase tracking-wider">
-              PREPRESS & ARTWORK
-            </span>
-            <h1 className="text-3xl sm:text-4xl font-black tracking-tight mt-3">
-              Upload Your Print Artwork
-            </h1>
-            <p className="text-sm text-slate-300 mt-2 leading-relaxed">
-              Attach your files for prepress inspection and an obligation-free quote. Every file is reviewed by our qualified prepress team to ensure bleed, resolution, and colour profiles are 100% print-ready before output.
-            </p>
-          </div>
+        <div className="my-8 text-center max-w-2xl mx-auto">
+          <span className="px-3 py-1 rounded-full bg-[#0284c7]/10 text-[#0284c7] text-xs font-bold uppercase tracking-wider">
+            PREPRESS &amp; ARTWORK
+          </span>
+          <h1 className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight mt-3">
+            Upload Your Print Artwork
+          </h1>
+          <p className="text-sm text-slate-500 mt-2 leading-relaxed">
+            Attach your files for prepress inspection and an obligation-free quote. Every file is reviewed by our qualified prepress team to ensure bleed, resolution, and colour profiles are 100% print-ready before output.
+          </p>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-16">

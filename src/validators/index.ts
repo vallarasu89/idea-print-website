@@ -17,7 +17,10 @@ export const quoteRequestSchema = z.object({
   service_id: z.string().uuid("Invalid service selection").optional().nullable(),
   service_name: z.string().min(2, "Service name is required").max(150),
   category_name: z.string().max(100).optional().nullable(),
-  quantity: z.coerce.number().int().positive("Quantity must be a positive number").optional().nullable(),
+  quantity: z.preprocess(
+    (v) => (v === "" || v === null || v === undefined ? undefined : Number(v)),
+    z.number().int().positive("Quantity must be a positive number").optional()
+  ),
   width: z.coerce.number({ invalid_type_error: "Width is required" }).positive("Width must be greater than 0"),
   height: z.coerce.number({ invalid_type_error: "Height is required" }).positive("Height must be greater than 0"),
   measurement_unit: z.enum(["mm", "cm", "in"]).default("mm").optional().nullable(),

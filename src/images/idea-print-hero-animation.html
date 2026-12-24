@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Idea Print hero animation</title>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0a0f1f;font-family:Geist,Arial,sans-serif;color:#fff}
+.hero{min-height:100vh;display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:32px;padding:60px 48px;overflow:hidden;background:radial-gradient(ellipse at 50% 0,#10204a,#0a0f1f 70%)}
+.pill{display:inline-block;border:1px solid #0b5c86;border-radius:99px;padding:11px 20px;color:#1ed0ff;font-weight:600;font-size:15px}
+h1{font-size:clamp(40px,5.6vw,92px);line-height:1.08;font-weight:900;letter-spacing:-.02em;margin:34px 0 28px}
+.line{display:block;overflow:hidden;padding-bottom:.08em;margin-bottom:-.08em}
+.line span{display:block;animation:rise .8s cubic-bezier(.2,.8,.2,1) both}
+.line:nth-child(2) span{animation-delay:.12s}
+.line:nth-child(3) span{animation-delay:.24s;background:linear-gradient(90deg,#06c8ff,#1f5bef,#06c8ff);background-size:200%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:rise .8s .24s both,flow 5s linear infinite}
+p{font-size:clamp(16px,1.6vw,26px);line-height:1.65;color:#cbd5e6;max-width:34em}
+.btns{display:flex;flex-wrap:wrap;gap:20px;margin-top:36px}
+button{font:600 18px Geist,Arial,sans-serif;color:#fff;border-radius:99px;padding:20px 38px;border:1px solid #334160;background:transparent;cursor:pointer;transition:transform .2s}
+button:first-child{background:#0284c7;border-color:#0284c7}
+button:hover{transform:translateY(-3px)}
+button:focus-visible{outline:3px solid #1ed0ff;outline-offset:3px}
+
+.stage{position:relative;height:520px;perspective:1200px}
+.rig{position:absolute;left:50%;top:50%;width:500px;height:300px;margin:-140px 0 0 -250px;transform-style:preserve-3d;transition:transform .25s ease-out}
+.sheet,.card{position:absolute;inset:0;border-radius:24px}
+.sheet{background:linear-gradient(160deg,#ffa000,#ff5a00);animation:fan 1s .3s cubic-bezier(.2,.9,.2,1.2) both}
+.sheet.b{background:linear-gradient(160deg,#ff3d9a,#b3126a);opacity:.85;--r:9deg}
+.sheet.a{--r:-12deg}
+.card{background:#fff;color:#0f172a;box-shadow:0 30px 60px #0008;overflow:hidden;transform:rotate(4deg);animation:float 6s ease-in-out infinite}
+.art{position:absolute;inset:0;padding:40px 46px;animation:print 7s linear infinite}
+.bar{width:100px;height:8px;border-radius:8px;background:linear-gradient(90deg,#06c8ff,#ff3d9a,#ffb000)}
+h2{font-size:30px;margin-top:42px}
+.role{color:#64748b;font-size:20px;margin-top:4px}
+.skel{height:9px;width:220px;background:#eef2f7;margin-top:24px;border-radius:9px}
+.skel+.skel{width:145px;margin-top:9px}
+.stock{position:absolute;right:34px;bottom:28px;background:#0284c7;color:#fff;font-weight:600;padding:10px 18px;border-radius:99px}
+/* print head: C M Y K inks travelling with the reveal edge */
+.head{position:absolute;top:0;bottom:0;left:0;width:20px;display:flex;animation:head 7s linear infinite}
+.head i{flex:1;box-shadow:0 0 18px currentColor;background:currentColor}
+.price{position:absolute;right:2%;top:30px;background:#f4f6f9;color:#0f172a;border-radius:18px;padding:16px 26px;box-shadow:0 14px 30px #0006;animation:float2 4s ease-in-out infinite}
+.price small{display:block;color:#64748b;font-weight:600}
+.price b{font-size:22px}
+.swatches{position:absolute;bottom:20px;left:50%;translate:-50%;display:flex;gap:14px}
+.swatches i{width:18px;height:18px;border-radius:50%;animation:dot 1.75s ease-in-out infinite}
+
+@keyframes rise{from{transform:translateY(110%)}to{transform:none}}
+@keyframes flow{to{background-position:-200% 0}}
+@keyframes fan{from{transform:none;opacity:0}to{transform:rotate(var(--r))}}
+@keyframes float{50%{transform:rotate(1deg) translateY(-14px)}}
+@keyframes float2{50%{transform:translateY(12px)}}
+@keyframes print{0%{clip-path:inset(0 100% 0 0)}40%,90%{clip-path:inset(0 0 0 0);opacity:1}100%{clip-path:inset(0 0 0 0);opacity:0}}
+@keyframes head{0%{left:-20px;opacity:1}40%{left:100%;opacity:1}41%,100%{left:100%;opacity:0}}
+@keyframes dot{15%{transform:scale(1.6)}30%{transform:none}}
+
+@media(max-width:1000px){.hero{grid-template-columns:1fr;padding:40px 20px}.stage{height:420px}.rig{scale:.75}}
+@media(max-width:520px){.rig{scale:.6}.stage{height:360px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.head{display:none}.sheet{transform:rotate(var(--r))}}
+</style>
+</head>
+<body>
+<section class="hero">
+  <div>
+    <span class="pill">● UNITED STATES' #1 ONLINE PRINT SHOP</span>
+    <h1>
+      <span class="line"><span>Print That Makes</span></span>
+      <span class="line"><span>Your Brand</span></span>
+      <span class="line"><span>Unforgettable</span></span>
+    </h1>
+    <p>Premium quality printing for businesses, brands, and creatives. Tell us what you need, share your artwork, and receive a fast, personalized quote from our Austin &amp; Houston prepress teams.</p>
+    <div class="btns"><button>✨ Request a Quote</button><button>Upload Your Design</button></div>
+  </div>
+  <div class="stage">
+    <div class="price"><small>STARTING FROM</small><b>$14.99</b> / 250 cards</div>
+    <div class="rig">
+      <div class="sheet a"></div>
+      <div class="sheet b"></div>
+      <div class="card">
+        <div class="art">
+          <div class="bar"></div>
+          <h2>Alexandra Chen</h2>
+          <div class="role">Creative Director · Idea Print</div>
+          <div class="skel"></div><div class="skel"></div>
+          <span class="stock">16pt PREMIUM STOCK</span>
+        </div>
+        <div class="head"><i style="color:#06c8ff"></i><i style="color:#ff3d9a"></i><i style="color:#ffd000"></i><i style="color:#111"></i></div>
+      </div>
+    </div>
+    <div class="swatches" aria-hidden="true">
+      <i style="background:#06c8ff"></i><i style="background:#ff3d9a;animation-delay:.15s"></i><i style="background:#ffd000;animation-delay:.3s"></i><i style="background:#fff;animation-delay:.45s"></i>
+    </div>
+  </div>
+</section>
+<script>
+const hero=document.querySelector('.hero'),rig=document.querySelector('.rig');
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  hero.addEventListener('pointermove',e=>{
+    const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;
+    rig.style.transform=`rotateY(${x*18}deg) rotateX(${-y*14}deg)`;
+  });
+  hero.addEventListener('pointerleave',()=>rig.style.transform='');
+}
+</script>
+</body>
+</html>

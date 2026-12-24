@@ -11,24 +11,28 @@ export function ProcessSection() {
       icon: ShoppingBag,
       title: "Choose Your Service",
       desc: "Browse our catalogue and choose the product, dimensions, stock, and finishing options for your brand.",
+      image: "/images/business-cards.jpg",
     },
     {
       step: "02",
       icon: FileUp,
       title: "Upload Artwork & Details",
       desc: "Attach your PDF, AI, or high-res artwork. Specify quantities and any custom finishing requirements.",
+      image: "/images/flyers-brochures.jpg",
     },
     {
       step: "03",
       icon: Eye,
       title: "Approve Your Free Proof",
       desc: "Our prepress experts inspect bleed, trim, and CMYK gamut, sending you a free digital soft proof for sign-off.",
+      image: "/images/banners-posters.jpg",
     },
     {
       step: "04",
       icon: Truck,
       title: "Fast Production & Delivery",
       desc: "Printed with precision offset & digital presses, carefully packed, and dispatched Nationwide.",
+      image: "/images/promotional.jpg",
     },
   ];
 
@@ -52,28 +56,38 @@ export function ProcessSection() {
               </h2>
             </div>
 
-            <div className="rounded-3xl bg-gradient-to-br from-slate-900 to-[#0c1e35] border border-slate-800 p-7 shadow-2xl relative overflow-hidden">
-              <span className="absolute -right-4 -bottom-6 text-[110px] font-black text-white/5 select-none leading-none">
-                {current.step}
-              </span>
-              <div className="w-12 h-12 rounded-2xl bg-[#0284c7] text-white flex items-center justify-center mb-5 shadow-lg shadow-sky-950/60">
-                <CurrentIcon className="w-6 h-6" />
+            <div className="rounded-3xl bg-gradient-to-br from-slate-900 to-[#0c1e35] border border-slate-800 overflow-hidden shadow-2xl relative">
+              <div className="relative h-44 overflow-hidden">
+                <img
+                  src={current.image}
+                  alt={current.title}
+                  className="w-full h-full object-cover"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/30 to-transparent" />
+                <div className="absolute bottom-3 left-6 w-11 h-11 rounded-2xl bg-[#0284c7] text-white flex items-center justify-center shadow-lg shadow-sky-950/60">
+                  <CurrentIcon className="w-5 h-5" />
+                </div>
               </div>
-              <div className="text-xs font-bold text-sky-400 uppercase tracking-wider">
-                Step {current.step}
+              <div className="p-7 pt-4 relative">
+                <span className="absolute -right-4 -bottom-6 text-[110px] font-black text-white/5 select-none leading-none">
+                  {current.step}
+                </span>
+                <div className="text-xs font-bold text-sky-400 uppercase tracking-wider">
+                  Step {current.step}
+                </div>
+                <h3 className="text-xl font-extrabold text-white mt-1">
+                  {current.title}
+                </h3>
+                <p className="text-sm text-slate-300 mt-2 leading-relaxed">
+                  {current.desc}
+                </p>
+                <Link
+                  to="/request-a-quote"
+                  className="inline-flex items-center gap-2 mt-5 text-xs font-bold text-sky-400 hover:text-sky-300 transition-colors"
+                >
+                  Start Your Order <ArrowRight className="w-4 h-4" />
+                </Link>
               </div>
-              <h3 className="text-xl font-extrabold text-white mt-1">
-                {current.title}
-              </h3>
-              <p className="text-sm text-slate-300 mt-2 leading-relaxed">
-                {current.desc}
-              </p>
-              <Link
-                to="/request-a-quote"
-                className="inline-flex items-center gap-2 mt-6 text-xs font-bold text-sky-400 hover:text-sky-300 transition-colors"
-              >
-                Start Your Order <ArrowRight className="w-4 h-4" />
-              </Link>
             </div>
           </div>
 

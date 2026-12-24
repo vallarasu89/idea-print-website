@@ -17,11 +17,11 @@ export default function CategoriesPage() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <Breadcrumbs items={[{ label: "Print Categories" }]} />
 
-        <div className="my-8">
+        <div className="my-8 text-center">
           <h1 className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight">
             Print Service Categories
           </h1>
-          <p className="text-sm text-slate-500 mt-2 max-w-2xl leading-relaxed">
+          <p className="text-sm text-slate-500 mt-2 max-w-2xl mx-auto leading-relaxed">
             Browse through our specialized print departments. We offer commercial offset printing, high-speed digital short runs, wide-format displays, custom packaging, and branded merchandise.
           </p>
         </div>
@@ -41,13 +41,13 @@ export default function CategoriesPage() {
                 className="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between group overflow-hidden"
               >
                 <div>
-                  <div className="relative h-44 bg-slate-100 rounded-2xl p-4 flex items-center justify-center mb-5 overflow-hidden">
+                  <div className="relative h-44 bg-slate-900 rounded-2xl mb-5 overflow-hidden">
                     <OptimizedImage
                       src={cat.image_url || "/images/categories/business-cards.svg"}
                       alt={cat.name}
-                      width={180}
-                      height={120}
-                      className="object-contain group-hover:scale-105 transition-transform duration-500"
+                      width={400}
+                      height={260}
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                     />
                   </div>
 

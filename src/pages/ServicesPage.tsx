@@ -196,11 +196,11 @@ export default function ServicesPage() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <Breadcrumbs items={[{ label: "Printing Services Catalogue" }]} />
 
-        <div className="my-6">
+        <div className="my-6 text-center">
           <h1 className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight">
             Printing Services Catalogue
           </h1>
-          <p className="text-sm text-slate-500 mt-2 max-w-2xl leading-relaxed">
+          <p className="text-sm text-slate-500 mt-2 max-w-2xl mx-auto leading-relaxed">
             Explore our comprehensive range of commercial, corporate, and creative print products. Select any service to customize options, review artwork requirements, and request a personalized quote.
           </p>
         </div>
