@@ -480,40 +480,47 @@ export default function ServiceDetailPage() {
 
               <div>
                 <div className="text-xs font-bold text-slate-800 mb-2">TURNAROUND</div>
-                <div className="space-y-2">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                   {[
                     {
                       id: "Standard",
-                      name: "Standard Turnaround",
-                      desc: "Dispatches in 3–5 business days",
+                      name: "Standard Print",
+                      desc: "3–5 business days",
                       badge: "INCLUDED",
+                      badgeStyle: "bg-emerald-100 text-emerald-700",
                     },
                     {
                       id: "Rush",
-                      name: "⚡ Rush Production",
-                      desc: "Next business day dispatch",
-                      badge: "PRIORITY",
+                      name: "⚡ Rush Print",
+                      desc: "Next business day",
+                      badge: "+$25",
+                      badgeStyle: "bg-amber-100 text-amber-800",
                     },
-                  ].map((t) => (
-                    <button
-                      key={t.id}
-                      type="button"
-                      onClick={() => setSelectedTurnaround(t.id)}
-                      className={`w-full p-3 rounded-xl border text-left flex items-center justify-between transition-all ${
-                        selectedTurnaround === t.id
-                          ? "border-[#0284c7] bg-blue-50/50"
-                          : "border-slate-200 hover:border-slate-300"
-                      }`}
-                    >
-                      <div>
-                        <div className="text-xs font-bold text-slate-900">{t.name}</div>
-                        <div className="text-[10px] text-slate-500">{t.desc}</div>
-                      </div>
-                      <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-700">
-                        {t.badge}
-                      </span>
-                    </button>
-                  ))}
+                  ].map((t) => {
+                    const active = selectedTurnaround === t.id;
+                    return (
+                      <button
+                        key={t.id}
+                        type="button"
+                        onClick={() => setSelectedTurnaround(t.id)}
+                        className={`p-3 rounded-xl border text-left transition-all flex flex-col justify-between gap-2 ${
+                          active
+                            ? "border-[#0284c7] bg-sky-50/70 ring-1 ring-[#0284c7] shadow-sm"
+                            : "border-slate-200 hover:border-slate-300 bg-white"
+                        }`}
+                      >
+                        <div className="flex items-center justify-between w-full">
+                          <span className={`text-xs font-bold ${active ? "text-[#0284c7]" : "text-slate-900"}`}>
+                            {t.name}
+                          </span>
+                          <span className={`text-[9px] font-black px-2 py-0.5 rounded-full ${t.badgeStyle}`}>
+                            {t.badge}
+                          </span>
+                        </div>
+                        <div className="text-[11px] text-slate-500">{t.desc}</div>
+                      </button>
+                    );
+                  })}
                 </div>
               </div>
 
@@ -556,14 +563,6 @@ export default function ServiceDetailPage() {
                 >
                   {/* <Sparkles className="w-4 h-4 text-amber-300 group-hover:scale-110 transition-transform" /> */}
                   Order & Pay Now
-                </button>
-
-                <button
-                  type="button"
-                  onClick={handleStartQuote}
-                  className="w-full py-3 px-6 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs transition-all flex items-center justify-center gap-2 cursor-pointer"
-                >
-                  Request a Quote with These Specs
                 </button>
               </div>
 

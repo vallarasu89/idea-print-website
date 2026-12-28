@@ -1,117 +1,130 @@
 import { Link } from "react-router-dom";
+import { Layers, Maximize2, Palette, Type, UploadCloud, CheckCircle2 } from "lucide-react";
 import { Breadcrumbs } from "@/components/layout/breadcrumb";
-import { CheckCircle2 } from "lucide-react";
 import { PageMeta } from "@/components/seo/PageMeta";
+import { QuoteButton } from "@/components/common/QuoteButton";
 
 export default function FileGuidelinesPage() {
+  const specs = [
+    {
+      num: "01",
+      icon: Maximize2,
+      title: 'Bleed & Trim (0.125" / 3mm)',
+      desc: 'Extend background colours and images at least 0.125" (3mm) past the final trim edge on all four sides to prevent white borders.',
+    },
+    {
+      num: "02",
+      icon: Layers,
+      title: "300 DPI Resolution",
+      desc: "All raster images, photos, and embedded artwork must be at least 300 DPI at 100% print size for crisp, sharp output.",
+    },
+    {
+      num: "03",
+      icon: Palette,
+      title: "CMYK Colour Profile",
+      desc: "Convert all RGB or Pantone colours to CMYK before exporting. Rich black: C60 M40 Y40 K100 for large solid areas.",
+    },
+    {
+      num: "04",
+      icon: Type,
+      title: "Outlined Fonts & PDF/X-1a",
+      desc: "Convert all text to outlines/curves and export as a high-resolution PDF/X-1a (or AI, EPS, PSD, TIFF, PNG).",
+    },
+  ];
+
   return (
     <div className="bg-slate-50 min-h-screen py-8">
       <PageMeta
-        title="File Preparation Guidelines | Idea Print USA"
-        description="Commercial prepress artwork preparation guidelines: 3mm bleed, safe zone, CMYK colour space, 300 DPI resolution, and font outlining."
+        title="Artwork Preparation Guidelines | Idea Print USA"
+        description="Follow our commercial prepress specifications to guarantee that your finished cards, brochures, and packaging look razor-sharp with spot-on colour fidelity."
         canonicalPath="/file-guidelines"
       />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <Breadcrumbs items={[{ label: "File Preparation Guidelines" }]} />
+        <Breadcrumbs items={[{ label: "File Guidelines" }]} />
 
-        <div className="my-8 text-center max-w-2xl mx-auto">
-          <span className="px-3 py-1 rounded-full bg-[#0284c7]/10 text-[#0284c7] text-xs font-bold uppercase tracking-wider">
+        <div className="my-10 text-center max-w-2xl mx-auto">
+          <span className="px-3.5 py-1 rounded-full bg-[#0284c7]/10 text-[#0284c7] text-xs font-bold uppercase tracking-wider">
             PREPRESS STANDARDS
           </span>
           <h1 className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight mt-3">
-            Artwork Preparation Guidelines
+            Artwork Preparation <span className="text-[#0284c7]">Guidelines</span>
           </h1>
           <p className="text-sm text-slate-500 mt-2 leading-relaxed">
             Follow our commercial prepress specifications to guarantee that your finished cards, brochures, and packaging look razor-sharp with spot-on colour fidelity.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
-          <div className="bg-white rounded-3xl p-8 border border-slate-200 shadow-sm space-y-4">
-            <h3 className="text-lg font-bold text-slate-900">1. Bleed & Safe Margin</h3>
-            <p className="text-xs text-slate-500 leading-relaxed">
-              Guillotine cutting machines cut stacks of paper under immense pressure, which causes microscopic shifts. To prevent unsightly white paper slivers at the cut edge:
-            </p>
+        {/* 4 Spec Cards */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-12">
+          {specs.map((item) => {
+            const Icon = item.icon;
+            return (
+              <div
+                key={item.num}
+                className="group bg-white hover:bg-sky-50/50 rounded-2xl p-6 border border-slate-200 hover:border-[#0284c7] hover:-translate-y-2 hover:scale-[1.02] hover:shadow-xl transition-all duration-300 ease-out"
+              >
+                <div className="flex items-center justify-between mb-4">
+                  <div className="w-11 h-11 rounded-xl bg-[#0284c7]/10 text-[#0284c7] group-hover:bg-[#0284c7] group-hover:text-white transition-colors flex items-center justify-center">
+                    <Icon className="w-5 h-5" />
+                  </div>
+                  <span className="text-xl font-black text-slate-200 group-hover:text-[#0284c7]/40 transition-colors">
+                    {item.num}
+                  </span>
+                </div>
+                <h3 className="text-sm font-bold text-slate-900">{item.title}</h3>
+                <p className="text-xs text-slate-500 mt-2 leading-relaxed">{item.desc}</p>
+              </div>
+            );
+          })}
+        </div>
 
-            <div className="p-4 bg-slate-50 rounded-2xl border border-slate-100 space-y-2 text-xs">
-              <div className="flex items-center justify-between font-bold text-slate-800">
-                <span>Exterior Bleed:</span>
-                <span className="text-[#0284c7]">3mm on all 4 sides</span>
+        {/* Visual Bleed / Trim / Safe-Zone Diagram */}
+        <div className="bg-white rounded-3xl p-6 sm:p-10 border border-slate-200 shadow-sm mb-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div className="lg:col-span-6">
+            <div className="rounded-2xl border-2 border-dashed border-red-400 bg-red-50/40 p-5 relative">
+              <span className="text-[10px] font-bold text-red-500 uppercase tracking-wider block mb-2">
+                Bleed Area (+0.125&quot; / 3mm)
+              </span>
+              <div className="rounded-xl border-2 border-slate-900 bg-white p-5">
+                <span className="text-[10px] font-bold text-slate-700 uppercase tracking-wider block mb-2">
+                  Trim Line (Final Cut Size)
+                </span>
+                <div className="rounded-lg border-2 border-dashed border-emerald-500 bg-emerald-50/40 p-6 text-center">
+                  <span className="text-xs font-extrabold text-emerald-700 block">
+                    Safe Zone (-0.125&quot; / 3mm)
+                  </span>
+                  <span className="text-[11px] text-emerald-600 mt-1 block">
+                    Keep all logos, text &amp; important graphics inside this box.
+                  </span>
+                </div>
               </div>
-              <div className="flex items-center justify-between font-bold text-slate-800">
-                <span>Interior Safe Zone:</span>
-                <span className="text-emerald-600">3mm inside trim line</span>
-              </div>
-              <p className="text-[11px] text-slate-400 pt-1">
-                Example: A standard business card (89 × 51mm) requires artwork sized at <strong>95 × 57mm</strong>.
-              </p>
             </div>
           </div>
 
-          <div className="bg-white rounded-3xl p-8 border border-slate-200 shadow-sm space-y-4">
-            <h3 className="text-lg font-bold text-slate-900">2. CMYK Colour Mode</h3>
-            <p className="text-xs text-slate-500 leading-relaxed">
-              Computer screens display in RGB (additive light), whereas commercial printing presses print in CMYK (subtractive ink: Cyan, Magenta, Yellow, Key/Black).
+          <div className="lg:col-span-6 space-y-4">
+            <h2 className="text-xl sm:text-2xl font-black text-slate-900">
+              Free Prepress Check on Every Order
+            </h2>
+            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              Not sure if your file is print-ready? Upload your artwork anyway—our Austin &amp; Houston prepress specialists inspect every file manually and send you a free digital soft proof before printing.
             </p>
-
-            <div className="p-4 bg-amber-50 rounded-2xl border border-amber-200 space-y-2 text-xs text-amber-900">
-              <strong className="block text-[11px]">Important Gamut Warning:</strong>
-              <p className="text-[11px] leading-relaxed">
-                Neon or ultra-bright RGB screen colours cannot be reproduced with standard printing inks. Convert files to CMYK before saving to preview true press output.
-              </p>
-            </div>
-          </div>
-
-          <div className="bg-white rounded-3xl p-8 border border-slate-200 shadow-sm space-y-4">
-            <h3 className="text-lg font-bold text-slate-900">3. Resolution (300 DPI)</h3>
-            <p className="text-xs text-slate-500 leading-relaxed">
-              Standard web graphics are 72 DPI, which looks pixelated and blurry when printed on paper.
-            </p>
-
-            <ul className="text-xs text-slate-600 space-y-2">
+            <ul className="space-y-2 text-xs text-slate-700">
               <li className="flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-                <span>Small formats (Cards, Flyers, Brochures): <strong>300 DPI minimum</strong></span>
+                <CheckCircle2 className="w-4 h-4 text-[#0284c7] shrink-0" />
+                Bleed, trim, and safe-zone verification
               </li>
               <li className="flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-                <span>Large formats (Pull-up Banners, Posters): <strong>150 DPI minimum at 100%</strong></span>
+                <CheckCircle2 className="w-4 h-4 text-[#0284c7] shrink-0" />
+                Image resolution &amp; CMYK gamut check
+              </li>
+              <li className="flex items-center gap-2">
+                <CheckCircle2 className="w-4 h-4 text-[#0284c7] shrink-0" />
+                Font embedding &amp; die-line alignment
               </li>
             </ul>
           </div>
-
-          <div className="bg-white rounded-3xl p-8 border border-slate-200 shadow-sm space-y-4">
-            <h3 className="text-lg font-bold text-slate-900">4. Font Outlining & Vector Art</h3>
-            <p className="text-xs text-slate-500 leading-relaxed">
-              If your file contains live fonts that our prepress workstations do not possess, system font substitution will alter your layout and kerning.
-            </p>
-
-            <div className="p-4 bg-slate-50 rounded-2xl border border-slate-100 text-xs text-slate-700">
-              <strong className="block mb-1">How to Outline:</strong>
-              <span className="text-[11px] text-slate-500 block">
-                • In Illustrator: Select All → Type → Create Outlines (Ctrl+Shift+O / Cmd+Shift+O)
-              </span>
-              <span className="text-[11px] text-slate-500 block mt-1">
-                • In Photoshop: Convert text layers to Smart Objects or rasterize with 300 DPI
-              </span>
-            </div>
-          </div>
         </div>
 
-        <div className="p-8 rounded-3xl bg-[#0284c7] text-white flex flex-col sm:flex-row items-center justify-between gap-6 mb-16">
-          <div>
-            <h3 className="text-xl font-bold">Unsure if your file is print-ready?</h3>
-            <p className="text-xs text-blue-100 mt-1">
-              Upload your file with a quote request and our prepress team will verify it free of charge.
-            </p>
-          </div>
-          <Link
-            to="/request-a-quote"
-            className="px-6 py-3 rounded-full bg-white text-[#0284c7] font-bold text-xs hover:bg-slate-100 transition-colors shadow shrink-0"
-          >
-            Submit for Free Prepress Check →
-          </Link>
-        </div>
       </div>
     </div>
   );

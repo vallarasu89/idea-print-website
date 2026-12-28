@@ -760,7 +760,7 @@ export default function CheckoutPage() {
                 >
                   {emailVerified ? (
                     <>
-                      <Sparkles className="w-4 h-4 text-amber-300" />
+                      {/* <Sparkles className="w-4 h-4 text-amber-300" /> */}
                       {isSubmitting
                         ? "Confirming Order..."
                         : `Confirm & Place Order ($${totalAmount.toFixed(2)})`}

@@ -82,62 +82,31 @@ export function Navbar() {
               </Link>
 
               {categoriesOpen && categories.length > 0 && (
-                <div className="absolute top-full left-0 pt-2.5 w-[580px] z-50">
-                  <div className="bg-[#0a0f1f] text-white rounded-2xl shadow-2xl shadow-slate-950/50 border border-slate-800 overflow-hidden">
-                    <div className="px-4 py-3 bg-slate-900/90 border-b border-slate-800 flex items-center justify-between">
-                      <span className="text-[11px] font-bold text-sky-400 uppercase tracking-wider flex items-center gap-1.5">
-                        <Layers className="w-3.5 h-3.5 text-sky-400" />
-                        Print Categories
-                      </span>
-                      <span className="text-[11px] text-slate-400">
-                        {categories.length} collections
-                      </span>
+                <div className="absolute top-full left-0 pt-2 w-72 z-50">
+                  <div className="bg-white rounded-2xl shadow-xl shadow-slate-900/10 border border-slate-200/90 overflow-hidden py-2">
+                    <div className="px-4 py-1.5 text-[10px] font-bold text-slate-400 uppercase tracking-widest">
+                      Print Categories
                     </div>
-
-                    <div className="p-3 grid grid-cols-2 gap-2">
+                    <div className="px-2 space-y-0.5">
                       {categories.map((cat) => (
                         <Link
                           key={cat.id}
                           to={`/categories/${cat.slug}`}
                           onClick={() => setCategoriesOpen(false)}
-                          className="group flex items-center gap-3 p-2.5 rounded-xl bg-slate-900/50 hover:bg-[#0284c7]/20 border border-slate-800/80 hover:border-[#0284c7] transition-all"
+                          className="group flex items-center justify-between px-3 py-2 rounded-xl text-[13px] font-semibold text-slate-700 hover:bg-sky-50 hover:text-[#0284c7] transition-colors"
                         >
-                          <div className="w-11 h-11 rounded-lg bg-slate-950 border border-slate-800 overflow-hidden flex-shrink-0 flex items-center justify-center p-1 group-hover:border-[#0284c7] transition-colors">
-                            {cat.image_url ? (
-                              <img
-                                src={cat.image_url}
-                                alt={cat.name}
-                                className="w-full h-full object-contain"
-                                loading="lazy"
-                              />
-                            ) : (
-                              <Layers className="w-5 h-5 text-sky-400" />
-                            )}
-                          </div>
-                          <div className="min-w-0 flex-1">
-                            <div className="text-[13px] font-semibold text-white group-hover:text-sky-300 truncate transition-colors">
-                              {cat.name}
-                            </div>
-                            {cat.short_description && (
-                              <div className="text-[11px] text-slate-400 truncate">
-                                {cat.short_description}
-                              </div>
-                            )}
-                          </div>
+                          <span className="truncate">{cat.name}</span>
+                          <ArrowRight className="w-3.5 h-3.5 opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all text-[#0284c7]" />
                         </Link>
                       ))}
                     </div>
-
-                    <div className="px-4 py-2.5 bg-slate-50/80 border-t border-slate-100 flex items-center justify-between">
-                      <span className="text-[11px] text-slate-500">
-                        Need custom specs or bulk pricing?
-                      </span>
+                    <div className="mt-2 pt-2 border-t border-slate-100 px-4">
                       <Link
                         to="/categories"
                         onClick={() => setCategoriesOpen(false)}
-                        className="inline-flex items-center gap-1 text-xs font-semibold text-[#0284c7] hover:text-[#0369a1]"
+                        className="text-xs font-bold text-[#0284c7] hover:underline flex items-center justify-between"
                       >
-                        View all categories
+                        <span>View all categories</span>
                         <ArrowRight className="w-3.5 h-3.5" />
                       </Link>
                     </div>
