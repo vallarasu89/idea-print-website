@@ -5,7 +5,6 @@ import { CategoryGrid } from "@/components/home/category-grid";
 import { FeaturedPrintCards } from "@/components/home/FeaturedPrintCards";
 import { ProcessSection } from "@/components/home/process-section";
 import { FeaturedServices } from "@/components/home/featured-services";
-import { CtaBanner } from "@/components/home/cta-banner";
 
 const HOME_JSON_LD = {
   "@context": "https://schema.org",
@@ -40,7 +39,6 @@ export default function HomePage() {
       <FeaturedPrintCards />
       <ProcessSection />
       <FeaturedServices />
-      <CtaBanner />
     </>
   );
 }

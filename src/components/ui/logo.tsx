@@ -23,7 +23,7 @@ export function Logo({
         src="/images/idea-print-logo.avif"
         alt="Idea Print — Print your imagination"
         className={`${heightClass} w-auto object-contain transition-transform duration-300 group-hover:scale-105 ${
-          textLight ? "bg-white/95 rounded-lg px-2 py-1 shadow-sm" : ""
+          textLight ? "bg-white/95 rounded-lg px-2 py-1 shadow-sm" : "mix-blend-multiply"
         }`}
       />
     </Link>

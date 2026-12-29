@@ -13,10 +13,10 @@ export function Footer() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 0.5, ease: "easeOut" }}
-        className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16"
+        className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 sm:pt-16"
       >
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 pb-12 border-b border-slate-800/80">
-          <div className="lg:col-span-2 space-y-4 pr-4">
+        <div className="grid grid-cols-2 lg:grid-cols-5 gap-8 lg:gap-10 pb-10 sm:pb-12 border-b border-slate-800/80">
+          <div className="col-span-2 space-y-4 sm:pr-4">
             <Logo isDark={true} />
             <p className="text-sm text-slate-400 max-w-sm leading-relaxed">
               Premium quality printing for businesses and creatives across USA. Fast turnaround, vivid offset &amp; digital colours, and guaranteed satisfaction — every single time.
@@ -64,7 +64,7 @@ export function Footer() {
             </ul>
           </div>
 
-          <div>
+          <div className="col-span-2 sm:col-span-1">
             <h4 className="text-xs font-bold uppercase tracking-wider text-white mb-4">
               Company
             </h4>

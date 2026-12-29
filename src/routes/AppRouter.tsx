@@ -1,6 +1,7 @@
 import { lazy, Suspense, useEffect } from "react";
 import { BrowserRouter, Route, Routes, useLocation } from "react-router-dom";
 import { PublicLayout } from "@/layouts/PublicLayout";
+import { PrinterLoader } from "@/components/common/PrinterLoader";
 
 const HomePage = lazy(() => import("@/pages/HomePage"));
 const ServicesPage = lazy(() => import("@/pages/ServicesPage"));
@@ -27,7 +28,7 @@ function ScrollToTop() {
 }
 
 function PageLoader() {
-  return null;
+  return <PrinterLoader autoHideMs={0} />;
 }
 
 export function AppRouter() {

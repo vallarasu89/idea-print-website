@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import {
   Star,
@@ -23,6 +23,15 @@ import NotFoundPage from "./NotFoundPage";
 export default function ServiceDetailPage() {
   const { slug = "" } = useParams<{ slug: string }>();
   const navigate = useNavigate();
+  const [activeSlide, setActiveSlide] = useState(0);
+  const [customSize, setCustomSize] = useState("");
+
+  useEffect(() => {
+    const timer = window.setInterval(() => {
+      setActiveSlide((prev) => (prev + 1) % 6);
+    }, 3000);
+    return () => window.clearInterval(timer);
+  }, []);
 
   const { data: apiService, isLoading } = useGetServiceBySlugQuery(slug, { skip: !slug });
   const { data: relatedData } = useGetPublicServicesQuery({ limit: 4 });
@@ -156,27 +165,67 @@ export default function ServiceDetailPage() {
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 mt-6">
           <div className="lg:col-span-7 space-y-8">
-            <div className="relative bg-white rounded-3xl p-8 border border-slate-200 shadow-sm overflow-hidden flex flex-col items-center justify-center min-h-[380px]">
-              <div className="absolute top-4 left-4 z-10 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-semibold">
-                <span className="w-2 h-2 rounded-full bg-slate-400"></span>
-                Matte Finish & Offset CMYK
-              </div>
+            {(() => {
+              const primaryImg = service.cover_image_url || "/images/products/matte-cards.svg";
+              const relatedPool = [
+                "/images/business-cards.jpg",
+                "/images/flyers-brochures.jpg",
+                "/images/banners-posters.jpg",
+                "/images/stickers-labels.jpg",
+                "/images/letterheads.jpg",
+                "/images/promotional.jpg",
+              ];
+              const galleryImages = [primaryImg, ...relatedPool.filter((img) => img !== primaryImg)].slice(0, 6);
+              const currentIndex = activeSlide % galleryImages.length;
 
-              <div className="relative w-full max-w-md h-64 sm:h-72 my-6 flex items-center justify-center overflow-hidden rounded-2xl">
-                <OptimizedImage
-                  src={service.cover_image_url || "/images/products/matte-cards.svg"}
-                  alt={service.name}
-                  width={380}
-                  height={260}
-                  className="w-full h-full rounded-2xl object-contain drop-shadow-2xl"
-                  priority
-                />
-              </div>
+              return (
+                <div className="relative bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm overflow-hidden flex flex-col items-center justify-center">
+                  <div className="w-full flex items-center justify-between mb-2">
+                    <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-semibold">
+                      <span className="w-2 h-2 rounded-full bg-slate-400"></span>
+                      Matte Finish &amp; Offset CMYK
+                    </div>
+                    <span className="text-xs font-semibold text-slate-400">
+                      {currentIndex + 1} / {galleryImages.length}
+                    </span>
+                  </div>
 
-              <div className="absolute bottom-4 right-4 z-10 inline-flex items-center gap-1 text-[11px] font-semibold text-slate-500 bg-slate-100/90 px-3 py-1.5 rounded-full">
-                🔍 300 DPI Vector CMYK Specimen
-              </div>
-            </div>
+                  <div className="relative w-full max-w-lg h-64 sm:h-80 my-4 flex items-center justify-center overflow-hidden rounded-2xl bg-slate-50">
+                    <OptimizedImage
+                      src={galleryImages[currentIndex]}
+                      alt={`${service.name} view ${currentIndex + 1}`}
+                      width={480}
+                      height={320}
+                      className="w-full h-full rounded-2xl object-contain drop-shadow-xl transition-all duration-300"
+                      priority
+                    />
+                  </div>
+
+                  <div className="w-full flex items-center justify-between gap-4 mt-2">
+                    <div className="flex items-center gap-2 overflow-x-auto py-1">
+                      {galleryImages.map((img, idx) => (
+                        <button
+                          key={img}
+                          type="button"
+                          onClick={() => setActiveSlide(idx)}
+                          className={`relative w-14 h-11 rounded-lg overflow-hidden border-2 transition-all shrink-0 ${
+                            idx === currentIndex
+                              ? "border-[#0284c7] ring-2 ring-[#0284c7]/20"
+                              : "border-slate-200 opacity-65 hover:opacity-100"
+                          }`}
+                        >
+                          <img src={img} alt="" className="w-full h-full object-cover" />
+                        </button>
+                      ))}
+                    </div>
+
+                    <div className="hidden sm:inline-flex items-center gap-1 text-[11px] font-semibold text-slate-500 bg-slate-100/90 px-3 py-1.5 rounded-full shrink-0">
+                      🔍 300 DPI CMYK
+                    </div>
+                  </div>
+                </div>
+              );
+            })()}
 
             <div className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
               <div className="flex border-b border-slate-200 bg-slate-50 text-xs font-semibold">
@@ -368,28 +417,57 @@ export default function ServiceDetailPage() {
               <div>
                 <div className="flex items-center justify-between text-xs font-bold text-slate-800 mb-2 mt-5">
                   <span>SIZE</span>
-                  <Link to="/file-guidelines" className="text-[#0284c7] hover:underline font-normal text-[11px]">
-                    View size guide →
-                  </Link>
                 </div>
                 <div className="grid grid-cols-2 gap-2">
-                  {['3.5" × 2" Standard', '2.5" × 2.5" Square', '2" × 2" Mini', '4" × 3.5" Folded'].map(
-                    (size) => (
-                      <button
-                        key={size}
-                        type="button"
-                        onClick={() => setSelectedSize(size)}
-                        className={`py-2 px-3 text-xs font-medium rounded-xl border text-center transition-all ${
-                          selectedSize === size
-                            ? "border-[#0284c7] bg-blue-50/70 text-blue-700 font-bold shadow-sm"
-                            : "border-slate-200 hover:border-slate-300 text-slate-700"
-                        }`}
-                      >
-                        {size}
-                      </button>
-                    )
+                  {['3.5" × 2" Standard', '2.5" × 2.5" Square', '2" × 2" Mini', '4" × 3.5" Folded', 'Custom'].map(
+                    (size) => {
+                      const isCustomSelected =
+                        size === "Custom" &&
+                        !['3.5" × 2" Standard', '2.5" × 2.5" Square', '2" × 2" Mini', '4" × 3.5" Folded'].includes(
+                          selectedSize
+                        );
+                      const isActive = size === "Custom" ? isCustomSelected : selectedSize === size;
+                      return (
+                        <button
+                          key={size}
+                          type="button"
+                          onClick={() => {
+                            if (size === "Custom") {
+                              setSelectedSize(customSize.trim() || "Custom");
+                            } else {
+                              setSelectedSize(size);
+                            }
+                          }}
+                          className={`py-2 px-3 text-xs font-medium rounded-xl border text-center transition-all ${
+                            size === "Custom" ? "col-span-2 " : ""
+                          }${
+                            isActive
+                              ? "border-[#0284c7] bg-blue-50/80 text-blue-700 font-bold shadow-sm ring-2 ring-[#0284c7]/20"
+                              : size === "Custom"
+                                ? "border-dashed border-sky-400 bg-sky-50/50 text-[#0284c7] font-semibold hover:bg-sky-50"
+                                : "border-slate-200 hover:border-slate-300 text-slate-700"
+                          }`}
+                        >
+                          {size === "Custom" ? "Custom Size" : size}
+                        </button>
+                      );
+                    }
                   )}
                 </div>
+                {!['3.5" × 2" Standard', '2.5" × 2.5" Square', '2" × 2" Mini', '4" × 3.5" Folded'].includes(
+                  selectedSize
+                ) && (
+                  <input
+                    type="text"
+                    placeholder='Enter custom size (e.g. 5" × 7" or 210 × 297mm)'
+                    value={customSize}
+                    onChange={(e) => {
+                      setCustomSize(e.target.value);
+                      setSelectedSize(e.target.value.trim() || "Custom");
+                    }}
+                    className="mt-2.5 w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:border-[#0284c7] focus:outline-none text-xs text-slate-900 placeholder-slate-400"
+                  />
+                )}
               </div>
 
               <div>

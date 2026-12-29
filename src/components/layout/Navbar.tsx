@@ -42,18 +42,28 @@ export function Navbar() {
 
   const navLinkClass = (active: boolean) =>
     `px-3 py-2 rounded-lg text-[13.5px] font-medium transition-colors whitespace-nowrap ${
-      active
-        ? "text-[#0284c7] bg-sky-50/80 font-semibold"
-        : "text-slate-600 hover:text-slate-900 hover:bg-slate-100/70"
+      scrolled
+        ? active
+          ? "text-[#0284c7] bg-sky-50 font-semibold"
+          : "text-slate-700 hover:text-slate-900 hover:bg-slate-100/80"
+        : active
+          ? "text-[#38bdf8] bg-white/10 font-semibold"
+          : "text-slate-200 hover:text-white hover:bg-white/10"
     }`;
 
   return (
-    <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-[0_1px_12px_-2px_rgba(15,23,42,0.06)] transition-all">
+    <header
+      className={`transition-all duration-300 border-b ${
+        scrolled
+          ? "bg-white/95 backdrop-blur-md border-slate-200/80 shadow-[0_1px_12px_-2px_rgba(15,23,42,0.06)]"
+          : "bg-[#0b101d]/95 backdrop-blur-md border-slate-800/80 shadow-[0_1px_12px_-2px_rgba(0,0,0,0.4)]"
+      }`}
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-20 gap-6">
           {/* Brand Logo */}
           <div className="flex-shrink-0">
-            <Logo />
+            <Logo isDark={!scrolled} />
           </div>
 
           {/* Single-row Desktop Navigation */}
@@ -82,33 +92,31 @@ export function Navbar() {
               </Link>
 
               {categoriesOpen && categories.length > 0 && (
-                <div className="absolute top-full left-0 pt-2 w-72 z-50">
-                  <div className="bg-white rounded-2xl shadow-xl shadow-slate-900/10 border border-slate-200/90 overflow-hidden py-2">
-                    <div className="px-4 py-1.5 text-[10px] font-bold text-slate-400 uppercase tracking-widest">
-                      Print Categories
+                <div className="absolute top-full left-0 pt-2.5 w-[440px] z-50">
+                  <div className="bg-white/95 backdrop-blur-xl rounded-2xl shadow-2xl shadow-slate-900/12 border border-slate-200/80 overflow-hidden">
+                    <div className="px-4 pt-3.5 pb-2 flex items-center justify-between">
+                      <span className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">
+                        Print Categories
+                      </span>
+                      <span className="text-[10px] font-semibold text-[#0284c7] bg-sky-50 px-2 py-0.5 rounded-full">
+                        {categories.length}
+                      </span>
                     </div>
-                    <div className="px-2 space-y-0.5">
+                    <div className="grid grid-cols-2 gap-1 px-2.5 pb-3">
                       {categories.map((cat) => (
                         <Link
                           key={cat.id}
                           to={`/categories/${cat.slug}`}
                           onClick={() => setCategoriesOpen(false)}
-                          className="group flex items-center justify-between px-3 py-2 rounded-xl text-[13px] font-semibold text-slate-700 hover:bg-sky-50 hover:text-[#0284c7] transition-colors"
+                          className="group flex items-center justify-between px-3 py-2.5 rounded-xl text-[13px] font-semibold text-slate-700 hover:bg-sky-50/90 hover:text-[#0284c7] transition-all"
                         >
-                          <span className="truncate">{cat.name}</span>
-                          <ArrowRight className="w-3.5 h-3.5 opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all text-[#0284c7]" />
+                          <span className="flex items-center gap-2 truncate">
+                            <span className="w-1.5 h-1.5 rounded-full bg-slate-300 group-hover:bg-[#0284c7] transition-colors shrink-0" />
+                            <span className="truncate">{cat.name}</span>
+                          </span>
+                          <ArrowRight className="w-3.5 h-3.5 opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all text-[#0284c7] shrink-0" />
                         </Link>
                       ))}
-                    </div>
-                    <div className="mt-2 pt-2 border-t border-slate-100 px-4">
-                      <Link
-                        to="/categories"
-                        onClick={() => setCategoriesOpen(false)}
-                        className="text-xs font-bold text-[#0284c7] hover:underline flex items-center justify-between"
-                      >
-                        <span>View all categories</span>
-                        <ArrowRight className="w-3.5 h-3.5" />
-                      </Link>
                     </div>
                   </div>
                 </div>
@@ -143,7 +151,7 @@ export function Navbar() {
                 placeholder="Search products..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-9 pr-3 py-2 text-[13px] bg-slate-100/80 border border-slate-200/80 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#0284c7]/25 focus:border-[#0284c7] focus:bg-white transition-all text-slate-800 placeholder:text-slate-400"
+                className="w-full pl-9 pr-3 py-2 text-[13px] bg-white border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#0284c7]/25 focus:border-[#0284c7] transition-all text-slate-800 placeholder:text-slate-400"
               />
             </form>
 
@@ -157,14 +165,6 @@ export function Navbar() {
             >
               <PackageSearch className="w-4 h-4 text-[#0284c7]" />
               My Orders
-            </Link>
-
-            <Link
-              to="/upload-artwork"
-              className="inline-flex items-center gap-1.5 px-4 py-2 text-[13px] font-semibold text-white bg-[#0284c7] hover:bg-[#0369a1] rounded-lg shadow-sm shadow-sky-600/20 transition-all whitespace-nowrap"
-            >
-              <FileUp className="w-4 h-4" />
-              Upload Artwork
             </Link>
           </div>
 
@@ -201,14 +201,6 @@ export function Navbar() {
             >
               <PackageSearch className="w-3.5 h-3.5 text-[#0284c7]" />
               My Orders
-            </Link>
-            <Link
-              to="/upload-artwork"
-              onClick={() => setIsMobileMenuOpen(false)}
-              className="flex items-center justify-center gap-1.5 px-4 py-2.5 text-xs font-bold text-white bg-[#0284c7] rounded-lg text-center shadow"
-            >
-              <FileUp className="w-3.5 h-3.5" />
-              Upload Artwork
             </Link>
           </div>
 

@@ -38,10 +38,10 @@ export default function CategoriesPage() {
               <Link
                 key={cat.id}
                 to={`/categories/${cat.slug}`}
-                className="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between group overflow-hidden"
+                className="bg-white rounded-3xl border border-slate-200 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between group overflow-hidden"
               >
                 <div>
-                  <div className="relative h-44 bg-slate-900 rounded-2xl mb-5 overflow-hidden">
+                  <div className="relative h-52 w-full bg-slate-900 overflow-hidden">
                     <OptimizedImage
                       src={cat.image_url || "/images/categories/business-cards.svg"}
                       alt={cat.name}
@@ -51,15 +51,17 @@ export default function CategoriesPage() {
                     />
                   </div>
 
-                  <h3 className="text-xl font-bold text-slate-900 group-hover:text-[#0284c7] transition-colors">
-                    {cat.name}
-                  </h3>
-                  <p className="text-xs text-slate-500 mt-2 leading-relaxed">
-                    {cat.short_description || cat.description}
-                  </p>
+                  <div className="p-6 pb-0">
+                    <h3 className="text-xl font-bold text-slate-900 group-hover:text-[#0284c7] transition-colors">
+                      {cat.name}
+                    </h3>
+                    <p className="text-xs text-slate-500 mt-2 leading-relaxed">
+                      {cat.short_description || cat.description}
+                    </p>
+                  </div>
                 </div>
 
-                <div className="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-[#0284c7]">
+                <div className="mx-6 mb-6 mt-5 pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-[#0284c7]">
                   <span>Browse Products ({cat.services?.length || 0})</span>
                   <span className="group-hover:translate-x-1 transition-transform">→</span>
                 </div>
