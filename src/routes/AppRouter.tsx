@@ -1,6 +1,5 @@
 import { lazy, Suspense, useEffect } from "react";
 import { BrowserRouter, Route, Routes, useLocation } from "react-router-dom";
-import { Loader2 } from "lucide-react";
 import { PublicLayout } from "@/layouts/PublicLayout";
 
 const HomePage = lazy(() => import("@/pages/HomePage"));
@@ -28,12 +27,7 @@ function ScrollToTop() {
 }
 
 function PageLoader() {
-  return (
-    <div className="min-h-[60vh] flex flex-col items-center justify-center p-8">
-      <Loader2 className="w-8 h-8 animate-spin text-[#0284c7] mb-2" />
-      <p className="text-xs text-slate-500 font-mono">Loading...</p>
-    </div>
-  );
+  return null;
 }
 
 export function AppRouter() {

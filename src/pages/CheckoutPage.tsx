@@ -34,6 +34,8 @@ export default function CheckoutPage() {
   const initialStock = searchParams.get("stock") || "16pt Matte";
   const initialQty = searchParams.get("quantity") || "250";
   const initialTurnaround = searchParams.get("turnaround") || "Standard";
+  const artworkName = searchParams.get("artworkName") || "";
+  const artworkUrl = searchParams.get("artworkUrl") || "";
 
   const { data: servicesData } = useGetPublicServicesQuery({ limit: 50 });
   const services = servicesData?.items || [];
@@ -265,7 +267,38 @@ export default function CheckoutPage() {
                   <span className="w-7 h-7 rounded-full bg-[#0284c7] text-white font-black text-xs flex items-center justify-center">
                     1
                   </span>
-                  <h2 className="text-lg font-bold text-slate-900">Confirmed Print Service & Specs</h2>
+                  <h2 className="text-lg font-bold text-slate-900">Confirmed Print Service &amp; Specs</h2>
+                </div>
+
+                {/* Selected Specs Badges + Artwork Image */}
+                <div className="flex flex-wrap items-center gap-2 p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80">
+                  {artworkUrl && (
+                    <img
+                      src={artworkUrl}
+                      alt={artworkName || "Uploaded Artwork"}
+                      className="w-12 h-12 rounded-xl object-cover border border-slate-200 shrink-0 mr-1"
+                    />
+                  )}
+                  <span className="px-3 py-1 rounded-full bg-[#0284c7]/10 text-[#0284c7] text-[11px] font-bold">
+                    {serviceName}
+                  </span>
+                  <span className="px-3 py-1 rounded-full bg-slate-200/80 text-slate-800 text-[11px] font-bold">
+                    {quantity} units
+                  </span>
+                  <span className="px-3 py-1 rounded-full bg-slate-200/80 text-slate-800 text-[11px] font-bold">
+                    {size}
+                  </span>
+                  <span className="px-3 py-1 rounded-full bg-slate-200/80 text-slate-800 text-[11px] font-bold">
+                    {stock}
+                  </span>
+                  <span className="px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-[11px] font-bold">
+                    {turnaround}
+                  </span>
+                  {artworkName && (
+                    <span className="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-bold">
+                      ✓ {artworkName}
+                    </span>
+                  )}
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">

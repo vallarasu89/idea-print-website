@@ -16,6 +16,7 @@ import {
 import { Breadcrumbs } from "@/components/layout/breadcrumb";
 import { OptimizedImage } from "@/components/ui/optimized-image";
 import { PageMeta } from "@/components/seo/PageMeta";
+import { ArtworkUploadField, type UploadedArtwork } from "@/components/common/ArtworkUploadField";
 import { useGetServiceBySlugQuery, useGetPublicServicesQuery } from "@/store/api/public-api";
 import NotFoundPage from "./NotFoundPage";
 
@@ -66,6 +67,9 @@ export default function ServiceDetailPage() {
   const [selectedQty, setSelectedQty] = useState("250");
   const [selectedTurnaround, setSelectedTurnaround] = useState("Standard");
   const [activeTab, setActiveTab] = useState<"specs" | "files" | "faq">("specs");
+  const [artworkFile, setArtworkFile] = useState<{ name: string; previewUrl?: string } | null>(null);
+  const [artworkError, setArtworkError] = useState(false);
+  const [showArtworkPreview, setShowArtworkPreview] = useState(false);
 
   if (isLoading) {
     return (
@@ -83,7 +87,23 @@ export default function ServiceDetailPage() {
     return <NotFoundPage />;
   }
 
+  const unitLabel = slug.includes("card")
+    ? "Cards"
+    : slug.includes("flyer") || slug.includes("brochure")
+    ? "Flyers"
+    : slug.includes("banner") || slug.includes("poster")
+    ? "Banners"
+    : slug.includes("sticker") || slug.includes("label")
+    ? "Stickers"
+    : slug.includes("box") || slug.includes("packaging")
+    ? "Boxes"
+    : "Units";
+
   const handleOrderNow = () => {
+    if (!artworkFile) {
+      setArtworkError(true);
+      return;
+    }
     const query = new URLSearchParams({
       serviceId: service.id,
       serviceName: service.name,
@@ -91,6 +111,8 @@ export default function ServiceDetailPage() {
       stock: selectedStock,
       quantity: selectedQty,
       turnaround: selectedTurnaround,
+      artworkName: artworkFile?.name || "",
+      artworkUrl: artworkFile?.previewUrl || "",
     }).toString();
 
     navigate(`/checkout?${query}`);
@@ -104,6 +126,8 @@ export default function ServiceDetailPage() {
       stock: selectedStock,
       quantity: selectedQty,
       turnaround: selectedTurnaround,
+      artworkName: artworkFile?.name || "",
+      artworkUrl: artworkFile?.previewUrl || "",
     }).toString();
 
     navigate(`/request-a-quote?${query}`);
@@ -151,40 +175,6 @@ export default function ServiceDetailPage() {
 
               <div className="absolute bottom-4 right-4 z-10 inline-flex items-center gap-1 text-[11px] font-semibold text-slate-500 bg-slate-100/90 px-3 py-1.5 rounded-full">
                 🔍 300 DPI Vector CMYK Specimen
-              </div>
-            </div>
-
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
-              <div className="flex items-center gap-2.5 p-2">
-                <Trophy className="w-5 h-5 text-amber-500 shrink-0" />
-                <div>
-                  <div className="text-xs font-bold text-slate-900 leading-tight">16pt Stock</div>
-                  <div className="text-[10px] text-slate-500">350gsm thick card</div>
-                </div>
-              </div>
-
-              <div className="flex items-center gap-2.5 p-2 border-l border-slate-100">
-                <Leaf className="w-5 h-5 text-emerald-500 shrink-0" />
-                <div>
-                  <div className="text-xs font-bold text-slate-900 leading-tight">FSC Certified</div>
-                  <div className="text-[10px] text-slate-500">Eco-friendly paper</div>
-                </div>
-              </div>
-
-              <div className="flex items-center gap-2.5 p-2 border-l border-slate-100">
-                <Palette className="w-5 h-5 text-blue-500 shrink-0" />
-                <div>
-                  <div className="text-xs font-bold text-slate-900 leading-tight">Full Bleed</div>
-                  <div className="text-[10px] text-slate-500">Vivid offset printing</div>
-                </div>
-              </div>
-
-              <div className="flex items-center gap-2.5 p-2 border-l border-slate-100">
-                <CheckCircle2 className="w-5 h-5 text-indigo-500 shrink-0" />
-                <div>
-                  <div className="text-xs font-bold text-slate-900 leading-tight">Free Soft Proof</div>
-                  <div className="text-[10px] text-slate-500">Approved before print</div>
-                </div>
               </div>
             </div>
 
@@ -346,7 +336,7 @@ export default function ServiceDetailPage() {
           </div>
 
           <div className="lg:col-span-5">
-            <div className="sticky top-28 bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-xl space-y-6">
+            <div className="sticky top-28 bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-xl flex flex-col gap-7">
               <div>
                 <div className="flex items-center gap-2 text-[10px] font-bold text-[#0284c7] uppercase tracking-widest">
                   <span>• {service.category?.name || "CATALOGUE"}</span>
@@ -365,7 +355,18 @@ export default function ServiceDetailPage() {
               </div>
 
               <div>
-                <div className="flex items-center justify-between text-xs font-bold text-slate-800 mb-2">
+              <ArtworkUploadField
+                required
+                value={artworkFile}
+                onChange={(file) => {
+                  setArtworkFile(file);
+                  if (file) setArtworkError(false);
+                }}
+                error={artworkError ? "Please upload your artwork/design file before ordering." : undefined}
+              />
+
+              <div>
+                <div className="flex items-center justify-between text-xs font-bold text-slate-800 mb-2 mt-5">
                   <span>SIZE</span>
                   <Link to="/file-guidelines" className="text-[#0284c7] hover:underline font-normal text-[11px]">
                     View size guide →
@@ -392,7 +393,7 @@ export default function ServiceDetailPage() {
               </div>
 
               <div>
-                <div className="text-xs font-bold text-slate-800 mb-2">PAPER STOCK</div>
+                <div className="text-xs font-bold text-slate-800 mb-2 mt-5">PAPER STOCK</div>
                 <div className="grid grid-cols-2 gap-2">
                   {["16pt Matte", "18pt Gloss", "16pt Kraft", "Black Soft Touch"].map((stock) => (
                     <button
@@ -412,7 +413,7 @@ export default function ServiceDetailPage() {
               </div>
 
               <div>
-                <div className="flex items-center justify-between text-xs font-bold text-slate-800 mb-2">
+                <div className="flex items-center justify-between text-xs font-bold text-slate-800 mb-2 mt-5">
                   <span>QUANTITY</span>
                   <span className="text-[10px] text-emerald-600 font-semibold">
                     ↑ Bigger quantity = higher volume savings
@@ -420,9 +421,9 @@ export default function ServiceDetailPage() {
                 </div>
                 <div className="grid grid-cols-4 gap-2">
                   {[
-                    { qty: "100", label: "Cards", tag: "" },
-                    { qty: "250", label: "Cards", tag: "" },
-                    { qty: "500", label: "Cards", tag: "BEST VALUE" },
+                    { qty: "100", label: unitLabel, tag: "" },
+                    { qty: "250", label: unitLabel, tag: "" },
+                    { qty: "500", label: unitLabel, tag: "BEST VALUE" },
                   ].map((q) => (
                     <button
                       key={q.qty}
@@ -479,7 +480,7 @@ export default function ServiceDetailPage() {
               </div>
 
               <div>
-                <div className="text-xs font-bold text-slate-800 mb-2">TURNAROUND</div>
+                <div className="text-xs font-bold text-slate-800 mb-2 mt-5">TURNAROUND</div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                   {[
                     {
@@ -524,15 +525,7 @@ export default function ServiceDetailPage() {
                 </div>
               </div>
 
-              <div className="p-3.5 bg-slate-50 rounded-2xl border border-dashed border-slate-300 text-center">
-                <UploadCloud className="w-5 h-5 text-[#0284c7] mx-auto mb-1" />
-                <div className="text-xs font-bold text-slate-800">Have Artwork Ready?</div>
-                <p className="text-[11px] text-slate-500 mt-0.5">
-                  You can attach PDF, AI, PSD, or PNG files directly in the quote form.
-                </p>
-              </div>
-
-              <div className="bg-slate-50 p-4 rounded-2xl border border-slate-200 text-xs space-y-1.5">
+              <div className="bg-slate-50 p-4 rounded-2xl border border-slate-200 text-xs space-y-1.5 mt-4">
                 <div className="flex justify-between text-slate-600">
                   <span>Selected Size:</span>
                   <span className="font-semibold text-slate-900">{selectedSize}</span>
@@ -583,6 +576,7 @@ export default function ServiceDetailPage() {
             </div>
           </div>
         </div>
+        </div>
 
         {relatedData && relatedData.items && (
           <div className="mt-20 pt-12 border-t border-slate-200">
@@ -615,11 +609,6 @@ export default function ServiceDetailPage() {
                     <h4 className="text-xs font-bold text-slate-900 group-hover:text-[#0284c7] transition-colors">
                       {rel.name}
                     </h4>
-                    <div className="flex items-center gap-1 text-amber-400 mt-1">
-                      {[1, 2, 3, 4, 5].map((s) => (
-                        <Star key={s} className="w-2.5 h-2.5 fill-current" />
-                      ))}
-                    </div>
                   </div>
                 </Link>
               ))}
@@ -627,6 +616,30 @@ export default function ServiceDetailPage() {
           </div>
         )}
       </div>
+      {showArtworkPreview && artworkFile?.previewUrl && (
+        <div
+          onClick={() => setShowArtworkPreview(false)}
+          className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="relative max-w-3xl max-h-[85vh] bg-white rounded-2xl p-2 shadow-2xl"
+          >
+            <button
+              type="button"
+              onClick={() => setShowArtworkPreview(false)}
+              className="absolute -top-3 -right-3 w-8 h-8 rounded-full bg-slate-900 text-white flex items-center justify-center hover:bg-red-500 transition-colors shadow-lg text-xs font-bold"
+            >
+              ✕
+            </button>
+            <img
+              src={artworkFile.previewUrl}
+              alt={artworkFile.name}
+              className="max-h-[80vh] w-auto rounded-xl object-contain"
+            />
+          </div>
+        </div>
+      )}
     </div>
   );
 }

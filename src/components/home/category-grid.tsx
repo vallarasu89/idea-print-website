@@ -52,7 +52,7 @@ export function CategoryGrid() {
       tag: "OFFICE ESSENTIALS",
       price: "From $22.99",
       bgClass: "bg-[#0a1120]",
-      image: "/images/categories/letterheads.svg",
+      image: "/images/letterheads.jpg",
     },
   ];
 

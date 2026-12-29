@@ -56,18 +56,20 @@ export default function MyOrdersPage() {
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         <Breadcrumbs items={[{ label: "My Orders & Quotes" }]} />
 
-        <div className="my-8 rounded-3xl bg-[#0b101d] text-white p-8 sm:p-10 border border-slate-800 shadow-xl">
-          <span className="px-3 py-1 rounded-full bg-blue-500/20 text-cyan-400 text-xs font-bold uppercase tracking-wider">
+        <div className="my-10 text-center max-w-2xl mx-auto">
+          <span className="px-3.5 py-1 rounded-full bg-[#0284c7]/10 text-[#0284c7] text-xs font-bold uppercase tracking-wider">
             VERIFIED CUSTOMER ACCESS
           </span>
-          <h1 className="text-3xl sm:text-4xl font-black tracking-tight mt-3">
-            Track Your Orders & Print Quotes
+          <h1 className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight mt-3">
+            Track Your Orders &amp; <span className="text-[#0284c7]">Print Quotes</span>
           </h1>
-          <p className="text-sm text-slate-300 mt-2 max-w-2xl">
-            No password needed. Enter your booking email address, mobile number, or reference ID (e.g. <code className="text-cyan-300">IP-2026-6FHZB</code>) to view live prepress status and payment details.
+          <p className="text-sm text-slate-500 mt-2 leading-relaxed">
+            No password needed. Enter your booking email address, mobile number, or reference ID (e.g. <code className="text-[#0284c7] font-bold">IP-2026-6FHZB</code>) to view live prepress status and payment details.
           </p>
+        </div>
 
-          <form onSubmit={handleSearch} className="mt-6 flex flex-col sm:flex-row gap-3">
+        <div className="bg-white rounded-3xl p-4 sm:p-6 border border-slate-200 shadow-lg mb-10">
+          <form onSubmit={handleSearch} className="flex flex-col sm:flex-row gap-3">
             <div className="relative flex-1">
               <Search className="w-4 h-4 text-slate-400 absolute left-4 top-1/2 -translate-y-1/2" />
               <input
@@ -75,31 +77,31 @@ export default function MyOrdersPage() {
                 placeholder="Enter email address (e.g. name@domain.com) or mobile number"
                 value={queryInput}
                 onChange={(e) => setQueryInput(e.target.value)}
-                className="w-full pl-11 pr-4 py-3.5 rounded-2xl bg-slate-900 border border-slate-700 text-sm text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-cyan-400"
+                className="w-full pl-11 pr-4 py-3.5 rounded-2xl bg-slate-50 border border-slate-200 text-sm text-slate-900 placeholder-slate-400"
               />
             </div>
             <button
               type="submit"
               disabled={isFetching}
-              className="px-7 py-3.5 rounded-2xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-sm shadow-lg transition-all shrink-0 cursor-pointer"
+              className="px-7 py-3.5 rounded-2xl bg-[#0284c7] hover:bg-[#0369a1] text-white font-bold text-sm shadow-md transition-all shrink-0 cursor-pointer"
             >
               {isFetching ? "Searching..." : "Find Orders"}
             </button>
           </form>
 
-          <div className="mt-4 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-400">
+          <div className="mt-4 pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-500">
             <div className="flex flex-wrap items-center gap-4">
               <span className="flex items-center gap-1.5">
-                <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" /> Passwordless Lookup
+                <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" /> Passwordless Lookup
               </span>
               <span className="flex items-center gap-1.5">
-                <Clock className="w-3.5 h-3.5 text-cyan-400" /> Live Real-Time Status
+                <Clock className="w-3.5 h-3.5 text-[#0284c7]" /> Live Real-Time Status
               </span>
             </div>
             <button
               type="button"
               onClick={handleTryDemo}
-              className="text-cyan-400 hover:text-cyan-300 font-semibold underline cursor-pointer"
+              className="text-[#0284c7] hover:underline font-bold cursor-pointer"
             >
               Try Demo: sarah@studiomitchell.com
             </button>
